@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
+  <!-- Simplified logo: at 24 px only the eye in the hexagon stays readable. -->
+  <polygon points="12,1.5 21.5,7 21.5,17 12,22.5 2.5,17 2.5,7" fill="#2a1a5e" stroke="#9f7bff" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M5 12 Q12 5.5 19 12 Q12 18.5 5 12 Z" fill="#0f0b1e" stroke="#e7e3f4" stroke-width="1.3" stroke-linejoin="round"/>
+  <circle cx="12" cy="12" r="3" fill="#9f7bff"/>
+  <circle cx="12" cy="12" r="1.2" fill="#0f0b1e"/>
+</svg>

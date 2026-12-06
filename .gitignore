@@ -1,0 +1,4 @@
+# The extension secret signs messages to Twitch; it never goes into git.
+.env
+*.secret
+secrets/
