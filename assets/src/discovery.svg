@@ -1,24 +1,123 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="300" height="200" viewBox="0 0 300 200">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="300" height="200" viewBox="0 0 300 200">
+  <!-- The emblem over the Nexus: night sky, a glowing floor grid and a chrome title. -->
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#2a1a5e"/>
-      <stop offset="1" stop-color="#0f0b1e"/>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#06041a"/>
+      <stop offset="0.5" stop-color="#150b40"/>
+      <stop offset="0.6" stop-color="#1d1052"/>
+      <stop offset="1" stop-color="#0a0722"/>
     </linearGradient>
-    <radialGradient id="iris" cx="0.5" cy="0.5" r="0.5">
-      <stop offset="0" stop-color="#e9ddff"/>
-      <stop offset="0.55" stop-color="#9f7bff"/>
-      <stop offset="1" stop-color="#5b3bd1"/>
+    <radialGradient id="aura" cx="150" cy="64" r="105" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#6a3cff" stop-opacity="0.6"/>
+      <stop offset="1" stop-color="#6a3cff" stop-opacity="0"/>
     </radialGradient>
+    <linearGradient id="floor" x1="0" y1="116" x2="0" y2="200" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#3fa9ff" stop-opacity="0"/>
+      <stop offset="1" stop-color="#3fa9ff" stop-opacity="0.4"/>
+    </linearGradient>
+    <linearGradient id="horizon" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#7fd0ff" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#7fd0ff" stop-opacity="0.7"/>
+      <stop offset="1" stop-color="#7fd0ff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="streak" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#9fdcff" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#d8f3ff" stop-opacity="0.8"/>
+      <stop offset="1" stop-color="#9fdcff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="chrome" x1="0" y1="130" x2="0" y2="152" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.42" stop-color="#e9efff"/>
+      <stop offset="0.5" stop-color="#a9b8e8"/>
+      <stop offset="0.58" stop-color="#c4d1fb"/>
+      <stop offset="1" stop-color="#eef3ff"/>
+    </linearGradient>
+    <linearGradient id="rule-left" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#6fc4ff" stop-opacity="0"/>
+      <stop offset="1" stop-color="#6fc4ff"/>
+    </linearGradient>
+    <linearGradient id="rule-right" x1="1" y1="0" x2="0" y2="0">
+      <stop offset="0" stop-color="#6fc4ff" stop-opacity="0"/>
+      <stop offset="1" stop-color="#6fc4ff"/>
+    </linearGradient>
+    <filter id="soft" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="12"/>
+    </filter>
+    <filter id="blur" x="-30%" y="-100%" width="160%" height="300%">
+      <feGaussianBlur stdDeviation="4"/>
+    </filter>
+    <path id="star" d="M0 -4 L0.6 -0.6 L4 0 L0.6 0.6 L0 4 L-0.6 0.6 L-4 0 L-0.6 -0.6 Z"/>
+    <!-- Text converted to paths, so the render needs no fonts installed.
+         Kanit (SIL Open Font License): "TALENT PEEK", Bold 34 px, letter-spacing 1;
+         "LIVE TALENTS & MATCH STATS", Medium 10.5 px, letter-spacing 1.6. -->
+    <path id="title" d="M47.06 152L47.06 134.86L40.91 134.86L40.91 130.1L59.61 130.1L59.61 134.86L53.45 134.86L53.45 152L47.06 152ZM58.74 152L67.14 130.1L73.9 130.1L82.3 152L75.64 152L73.8 147.34L67.2 147.34L65.4 152L58.74 152ZM68.05 142.75L72.95 142.75L70.5 136.33L68.05 142.75ZM85.68 152L85.68 130.1L92.07 130.1L92.07 147.1L101.93 147.1L101.93 152L85.68 152ZM104.63 152L104.63 130.1L121.22 130.1L121.22 135L111.03 135L111.03 138.57L119.97 138.57L119.97 143.53L111.03 143.53L111.03 147.1L121.22 147.1L121.22 152L104.63 152ZM124.27 152L124.27 130.1L129.71 130.1L137.97 141.7L137.97 130.1L144.36 130.1L144.36 152L138.89 152L130.66 140.44L130.66 152L124.27 152ZM153.21 152L153.21 134.86L147.06 134.86L147.06 130.1L165.76 130.1L165.76 134.86L159.61 134.86L159.61 152L153.21 152ZM176.43 152L176.43 130.1L187.72 130.1Q190.4 130.1 192.15 131.18Q193.91 132.25 194.75 134.08Q195.61 135.92 195.61 138.16Q195.61 140.47 194.62 142.28Q193.63 144.08 191.83 145.1Q190.03 146.12 187.58 146.12L182.82 146.12L182.82 152L176.43 152ZM182.82 141.22L186.12 141.22Q187.62 141.22 188.35 140.37Q189.08 139.52 189.08 138.16Q189.08 136.7 188.4 135.85Q187.72 135 186.29 135L182.82 135L182.82 141.22ZM198.31 152L198.31 130.1L214.9 130.1L214.9 135L204.7 135L204.7 138.57L213.64 138.57L213.64 143.53L204.7 143.53L204.7 147.1L214.9 147.1L214.9 152L198.31 152ZM217.94 152L217.94 130.1L234.53 130.1L234.53 135L224.33 135L224.33 138.57L233.27 138.57L233.27 143.53L224.33 143.53L224.33 147.1L234.53 147.1L234.53 152L217.94 152ZM237.57 152L237.57 130.1L243.96 130.1L243.96 137.82L250.59 130.1L257.87 130.1L250.15 139.08L258.41 152L251.61 152L246.21 143.16L243.96 145.68L243.96 152L237.57 152Z"/>
+    <path id="subtitle" d="M59.54 174L59.54 167.24L60.96 167.24L60.96 172.91L64.29 172.91L64.29 174L59.54 174ZM66.66 174L66.66 167.24L68.08 167.24L68.08 174L66.66 174ZM73.09 174L70.51 167.24L71.99 167.24L73.86 172.41L75.74 167.24L77.22 167.24L74.65 174L73.09 174ZM79.54 174L79.54 167.24L84.39 167.24L84.39 168.34L80.96 168.34L80.96 170.07L84.01 170.07L84.01 171.16L80.96 171.16L80.96 172.91L84.39 172.91L84.39 174L79.54 174ZM92.55 174L92.55 168.33L90.47 168.33L90.47 167.24L96.04 167.24L96.04 168.33L93.97 168.33L93.97 174L92.55 174ZM97.31 174L99.89 167.24L101.45 167.24L104.02 174L102.55 174L101.91 172.37L99.42 172.37L98.79 174L97.31 174ZM99.63 171.28L101.7 171.28L100.66 168.56L99.63 171.28ZM106.61 174L106.61 167.24L108.03 167.24L108.03 172.91L111.35 172.91L111.35 174L106.61 174ZM113.73 174L113.73 167.24L118.58 167.24L118.58 168.34L115.15 168.34L115.15 170.07L118.19 170.07L118.19 171.16L115.15 171.16L115.15 172.91L118.58 172.91L118.58 174L113.73 174ZM121.17 174L121.17 167.24L122.4 167.24L125.6 171.74L125.6 167.24L127.02 167.24L127.02 174L125.79 174L122.59 169.5L122.59 174L121.17 174ZM131.47 174L131.47 168.33L129.39 168.33L129.39 167.24L134.96 167.24L134.96 168.33L132.89 168.33L132.89 174L131.47 174ZM139.23 174.1Q138.58 174.1 138.01 174.01Q137.45 173.92 137.04 173.74L137.04 172.49Q137.5 172.68 138.04 172.79Q138.58 172.91 139.09 172.91Q139.82 172.91 140.17 172.77Q140.52 172.63 140.52 172.15Q140.52 171.85 140.37 171.67Q140.22 171.49 139.86 171.35Q139.5 171.21 138.84 171.03Q137.78 170.73 137.35 170.29Q136.92 169.85 136.92 169.08Q136.92 168.14 137.6 167.64Q138.28 167.13 139.58 167.13Q140.19 167.13 140.72 167.22Q141.24 167.3 141.57 167.42L141.57 168.67Q140.71 168.34 139.77 168.34Q139.11 168.34 138.73 168.48Q138.35 168.62 138.35 169.08Q138.35 169.34 138.49 169.5Q138.63 169.65 138.96 169.78Q139.29 169.91 139.89 170.06Q140.72 170.28 141.17 170.59Q141.62 170.89 141.79 171.28Q141.97 171.67 141.97 172.15Q141.97 173.03 141.29 173.57Q140.62 174.1 139.23 174.1ZM153.72 174.13L152.96 173.35Q152.6 173.71 152.03 173.91Q151.47 174.1 150.76 174.1Q149.62 174.1 148.94 173.62Q148.25 173.13 148.25 172.3Q148.25 171.6 148.66 171.11Q149.06 170.63 149.77 170.23Q149.41 169.86 149.17 169.53Q148.94 169.2 148.94 168.74Q148.94 168.04 149.44 167.58Q149.94 167.13 150.82 167.13Q151.69 167.13 152.19 167.57Q152.7 168 152.7 168.74Q152.7 169.28 152.43 169.65Q152.17 170.03 151.67 170.4L153.12 171.88Q153.26 171.59 153.26 171.19L153.26 170.98L154.33 170.98L154.33 171.22Q154.33 171.62 154.22 171.99Q154.1 172.37 153.91 172.65L154.6 173.34L153.72 174.13ZM150.77 169.83Q151.15 169.59 151.35 169.38Q151.55 169.17 151.55 168.8Q151.55 168.49 151.38 168.28Q151.2 168.08 150.83 168.08Q150.44 168.08 150.26 168.29Q150.08 168.51 150.08 168.8Q150.08 169.13 150.26 169.35Q150.45 169.57 150.77 169.83ZM150.76 173.13Q151.69 173.13 152.1 172.58L150.62 171.08Q150.12 171.3 149.87 171.57Q149.62 171.84 149.62 172.27Q149.62 172.69 149.94 172.91Q150.26 173.13 150.76 173.13ZM161.07 174L161.07 167.24L162.5 167.24L164.48 171.3L166.47 167.24L167.89 167.24L167.89 174L166.47 174L166.47 169.6L164.89 172.83L164.07 172.83L162.49 169.6L162.49 174L161.07 174ZM170.47 174L173.06 167.24L174.61 167.24L177.18 174L175.71 174L175.07 172.37L172.58 172.37L171.95 174L170.47 174ZM172.79 171.28L174.86 171.28L173.82 168.56L172.79 171.28ZM180.54 174L180.54 168.33L178.46 168.33L178.46 167.24L184.02 167.24L184.02 168.33L181.95 168.33L181.95 174L180.54 174ZM189.49 174.1Q187.79 174.1 186.88 173.19Q185.98 172.27 185.98 170.68Q185.98 169 186.86 168.07Q187.73 167.13 189.48 167.13Q190.08 167.13 190.57 167.22Q191.06 167.31 191.49 167.47L191.49 168.71Q190.6 168.34 189.58 168.34Q188.43 168.34 187.92 168.92Q187.42 169.5 187.42 170.68Q187.42 172.91 189.6 172.91Q190.1 172.91 190.58 172.82Q191.06 172.73 191.5 172.55L191.5 173.8Q191.07 173.94 190.58 174.02Q190.1 174.1 189.49 174.1ZM194.09 174L194.09 167.24L195.51 167.24L195.51 170.07L198.46 170.07L198.46 167.24L199.87 167.24L199.87 174L198.46 174L198.46 171.16L195.51 171.16L195.51 174L194.09 174ZM208.68 174.1Q208.03 174.1 207.47 174.01Q206.91 173.92 206.5 173.74L206.5 172.49Q206.96 172.68 207.5 172.79Q208.03 172.91 208.55 172.91Q209.28 172.91 209.63 172.77Q209.97 172.63 209.97 172.15Q209.97 171.85 209.83 171.67Q209.68 171.49 209.32 171.35Q208.95 171.21 208.29 171.03Q207.23 170.73 206.8 170.29Q206.37 169.85 206.37 169.08Q206.37 168.14 207.05 167.64Q207.74 167.13 209.04 167.13Q209.65 167.13 210.17 167.22Q210.7 167.3 211.02 167.42L211.02 168.67Q210.16 168.34 209.23 168.34Q208.57 168.34 208.19 168.48Q207.81 168.62 207.81 169.08Q207.81 169.34 207.95 169.5Q208.08 169.65 208.41 169.78Q208.74 169.91 209.34 170.06Q210.17 170.28 210.62 170.59Q211.08 170.89 211.25 171.28Q211.42 171.67 211.42 172.15Q211.42 173.03 210.75 173.57Q210.08 174.1 208.68 174.1ZM215.35 174L215.35 168.33L213.27 168.33L213.27 167.24L218.84 167.24L218.84 168.33L216.77 168.33L216.77 174L215.35 174ZM220.11 174L222.7 167.24L224.25 167.24L226.82 174L225.35 174L224.71 172.37L222.22 172.37L221.59 174L220.11 174ZM222.43 171.28L224.5 171.28L223.46 168.56L222.43 171.28ZM230.18 174L230.18 168.33L228.1 168.33L228.1 167.24L233.66 167.24L233.66 168.33L231.59 168.33L231.59 174L230.18 174ZM237.93 174.1Q237.28 174.1 236.72 174.01Q236.16 173.92 235.75 173.74L235.75 172.49Q236.21 172.68 236.74 172.79Q237.28 172.91 237.79 172.91Q238.53 172.91 238.87 172.77Q239.22 172.63 239.22 172.15Q239.22 171.85 239.07 171.67Q238.93 171.49 238.56 171.35Q238.2 171.21 237.54 171.03Q236.48 170.73 236.05 170.29Q235.62 169.85 235.62 169.08Q235.62 168.14 236.3 167.64Q236.98 167.13 238.29 167.13Q238.9 167.13 239.42 167.22Q239.95 167.3 240.27 167.42L240.27 168.67Q239.41 168.34 238.48 168.34Q237.81 168.34 237.44 168.48Q237.06 168.62 237.06 169.08Q237.06 169.34 237.19 169.5Q237.33 169.65 237.66 169.78Q237.99 169.91 238.59 170.06Q239.42 170.28 239.87 170.59Q240.32 170.89 240.5 171.28Q240.67 171.67 240.67 172.15Q240.67 173.03 240 173.57Q239.33 174.1 237.93 174.1Z"/>
   </defs>
+
   <!-- Opaque on purpose: the discovery image must not be transparent. -->
-  <rect width="300" height="200" fill="url(#bg)"/>
-  <g transform="translate(100 18) scale(1)">
-    <polygon points="50,12 83,31 83,69 50,88 17,69 17,31" fill="none" stroke="#9f7bff" stroke-width="4" stroke-linejoin="round"/>
-    <path d="M24 50 Q50 26 76 50 Q50 74 24 50 Z" fill="#0f0b1e" stroke="#e7e3f4" stroke-width="3.5" stroke-linejoin="round"/>
-    <circle cx="50" cy="50" r="11" fill="url(#iris)"/>
-    <circle cx="50" cy="50" r="4.5" fill="#0f0b1e"/>
-    <circle cx="54" cy="46" r="2.2" fill="#ffffff"/>
+  <rect width="300" height="200" fill="url(#sky)"/>
+
+  <!-- Everything but the sky sits 3 px low, to even out the top and bottom margins -->
+  <g transform="translate(0 3)">
+    <!-- Nebula clouds and the aura behind the emblem -->
+    <ellipse cx="52" cy="46" rx="70" ry="28" fill="#3b2aa8" opacity="0.45" filter="url(#soft)"/>
+    <ellipse cx="252" cy="34" rx="62" ry="24" fill="#1d4fb8" opacity="0.35" filter="url(#soft)"/>
+    <!-- y="-3" cancels the shift, so the aura still covers the whole canvas -->
+    <rect y="-3" width="300" height="200" fill="url(#aura)"/>
+
+    <!-- Stars -->
+    <g fill="#ffffff">
+      <circle cx="18" cy="14" r="0.7" opacity="0.9"/>
+      <circle cx="36" cy="58" r="0.5" opacity="0.6"/>
+      <circle cx="52" cy="22" r="0.6" opacity="0.7"/>
+      <circle cx="70" cy="86" r="0.4" opacity="0.5"/>
+      <circle cx="24" cy="96" r="0.5" opacity="0.5"/>
+      <circle cx="84" cy="12" r="0.5" opacity="0.8"/>
+      <circle cx="98" cy="48" r="0.4" opacity="0.5"/>
+      <circle cx="8" cy="70" r="0.6" opacity="0.6"/>
+      <circle cx="62" cy="106" r="0.4" opacity="0.4"/>
+      <circle cx="44" cy="38" r="0.4" opacity="0.5"/>
+      <circle cx="282" cy="18" r="0.7" opacity="0.9"/>
+      <circle cx="264" cy="60" r="0.5" opacity="0.6"/>
+      <circle cx="248" cy="24" r="0.6" opacity="0.7"/>
+      <circle cx="230" cy="88" r="0.4" opacity="0.5"/>
+      <circle cx="278" cy="100" r="0.5" opacity="0.5"/>
+      <circle cx="216" cy="10" r="0.5" opacity="0.8"/>
+      <circle cx="202" cy="46" r="0.4" opacity="0.5"/>
+      <circle cx="292" cy="72" r="0.6" opacity="0.6"/>
+      <circle cx="238" cy="108" r="0.4" opacity="0.4"/>
+      <circle cx="258" cy="40" r="0.4" opacity="0.5"/>
+      <circle cx="128" cy="8" r="0.4" opacity="0.6"/>
+      <circle cx="174" cy="6" r="0.5" opacity="0.7"/>
+      <use xlink:href="#star" transform="translate(30 30)" opacity="0.85"/>
+      <use xlink:href="#star" transform="translate(268 80) scale(0.8)" opacity="0.7"/>
+    </g>
+
+    <!-- Light streaks -->
+    <ellipse cx="70" cy="52" rx="55" ry="0.7" fill="url(#streak)" opacity="0.6"/>
+    <ellipse cx="234" cy="96" rx="50" ry="0.6" fill="url(#streak)" opacity="0.5"/>
+    <ellipse cx="250" cy="20" rx="34" ry="0.5" fill="url(#streak)" opacity="0.5"/>
+
+    <!-- Floor grid in perspective, fading out towards the horizon -->
+    <g stroke="url(#floor)" stroke-width="0.8" fill="none">
+      <path d="M0 122.4 H300 M0 131.4 H300 M0 143.9 H300 M0 161.5 H300 M0 186.1 H300"/>
+      <path d="M150 116 V200 M159.6 116 L210 200 M140.4 116 L90 200 M169.2 116 L270 200 M130.8 116 L30 200 M178.8 116 L330 200 M121.2 116 L-30 200 M188.4 116 L390 200 M111.6 116 L-90 200"/>
+    </g>
+    <rect x="0" y="115.5" width="300" height="1" fill="url(#horizon)"/>
+    <!-- The emblem's glow pooling on the floor -->
+    <ellipse cx="150" cy="117" rx="72" ry="7" fill="#7a5cff" opacity="0.55" filter="url(#blur)"/>
+
+    <image x="87" y="1" width="126" height="126" xlink:href="emblem.svg"/>
+
+    <!-- Title: blue glow, dark outline, chrome fill -->
+    <use xlink:href="#title" fill="#4f5dff" opacity="0.9" filter="url(#blur)"/>
+    <use xlink:href="#title" fill="url(#chrome)" stroke="#0a0620" stroke-width="2.2" stroke-linejoin="round" paint-order="stroke"/>
+
+    <!-- Subtitle between two fading rules -->
+    <rect x="20" y="170.1" width="29" height="1" fill="url(#rule-left)"/>
+    <rect x="251" y="170.1" width="29" height="1" fill="url(#rule-right)"/>
+    <polygon points="53,168.6 55,170.6 53,172.6 51,170.6" fill="#9fdcff"/>
+    <polygon points="247,168.6 249,170.6 247,172.6 245,170.6" fill="#9fdcff"/>
+    <use xlink:href="#subtitle" fill="#a6cfff"/>
   </g>
-  <text x="150" y="146" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-weight="bold" font-size="30" fill="#e7e3f4">Talent Peek</text>
-  <text x="150" y="172" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="13" fill="#a59cc4">Live talents and match stats</text>
 </svg>

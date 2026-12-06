@@ -12,7 +12,9 @@ never reads the game's memory.
 - `docs/` — public pages served by GitHub Pages: the privacy policy and the terms
   of service the Twitch extension listing links to.
 - `assets/` — images for the Twitch listing (`src/` holds the SVG sources,
-  the PNGs next to it are rendered from them).
+  the PNGs next to it are rendered from them). `src/emblem.svg` is the shared
+  emblem that the logo and the discovery image embed; it is not rendered on its own.
+  The artwork is original and only imitates the style of the game's talent UI.
 
 ## Rendering the listing images
 

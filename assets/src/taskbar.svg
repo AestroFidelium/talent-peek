@@ -1,7 +1,51 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
-  <!-- Simplified logo: at 24 px only the eye in the hexagon stays readable. -->
-  <polygon points="12,1.5 21.5,7 21.5,17 12,22.5 2.5,17 2.5,7" fill="#2a1a5e" stroke="#9f7bff" stroke-width="1.5" stroke-linejoin="round"/>
-  <path d="M5 12 Q12 5.5 19 12 Q12 18.5 5 12 Z" fill="#0f0b1e" stroke="#e7e3f4" stroke-width="1.3" stroke-linejoin="round"/>
-  <circle cx="12" cy="12" r="3" fill="#9f7bff"/>
-  <circle cx="12" cy="12" r="1.2" fill="#0f0b1e"/>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="24" height="24" viewBox="0 0 24 24">
+  <!-- The logo's emblem cut down for 24 px: chrome hexagon, violet field and the eye.
+       The streak, glint, grid and iris fibres are dropped because they turn to mush
+       at this size. -->
+  <defs>
+    <radialGradient id="field" cx="0.5" cy="0.38" r="0.62">
+      <stop offset="0" stop-color="#8a5cff"/>
+      <stop offset="0.55" stop-color="#4a26b8"/>
+      <stop offset="1" stop-color="#1a0d4d"/>
+    </radialGradient>
+    <radialGradient id="iris" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.35" stop-color="#9eeaff"/>
+      <stop offset="0.75" stop-color="#36b6ff"/>
+      <stop offset="1" stop-color="#2356e8"/>
+    </radialGradient>
+    <filter id="glow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="0.7" result="blur"/>
+      <feFlood flood-color="#3fc8ff"/>
+      <feComposite in2="blur" operator="in" result="tinted"/>
+      <feMerge>
+        <feMergeNode in="tinted"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <!-- Upper-left side of the frame; see emblem.svg for how the facets are lit. -->
+    <path id="facet-outer" d="M2.041 6.25 L12 0.5 L12 2 L3.340 7 Z"/>
+    <path id="facet-inner" d="M3.340 7 L12 2 L12 3.5 L4.639 7.75 Z"/>
+  </defs>
+
+  <polygon points="12,3.5 19.361,7.75 19.361,16.25 12,20.5 4.639,16.25 4.639,7.75" fill="url(#field)"/>
+
+  <use xlink:href="#facet-outer" fill="#f4f7ff"/>
+  <use xlink:href="#facet-outer" fill="#aeb8d8" transform="rotate(60 12 12)"/>
+  <use xlink:href="#facet-outer" fill="#5f6a8e" transform="rotate(120 12 12)"/>
+  <use xlink:href="#facet-outer" fill="#3c4566" transform="rotate(180 12 12)"/>
+  <use xlink:href="#facet-outer" fill="#7c88ad" transform="rotate(240 12 12)"/>
+  <use xlink:href="#facet-outer" fill="#d2daf0" transform="rotate(300 12 12)"/>
+  <use xlink:href="#facet-inner" fill="#3a4263"/>
+  <use xlink:href="#facet-inner" fill="#6f7a9e" transform="rotate(60 12 12)"/>
+  <use xlink:href="#facet-inner" fill="#b9c4e4" transform="rotate(120 12 12)"/>
+  <use xlink:href="#facet-inner" fill="#e8eeff" transform="rotate(180 12 12)"/>
+  <use xlink:href="#facet-inner" fill="#9aa6ca" transform="rotate(240 12 12)"/>
+  <use xlink:href="#facet-inner" fill="#565f82" transform="rotate(300 12 12)"/>
+  <!-- Dark rim, so the lit top-left edge does not melt into a light background -->
+  <polygon points="12,0.5 21.959,6.25 21.959,17.75 12,23.5 2.041,17.75 2.041,6.25" fill="none" stroke="#0b0820" stroke-width="0.7" stroke-linejoin="round" opacity="0.8"/>
+
+  <path d="M5.5 12 C8.5 8 15.5 8 18.5 12 C15.5 16 8.5 16 5.5 12 Z" fill="#0b0725" stroke="#e6f9ff" stroke-width="1.1" filter="url(#glow)"/>
+  <circle cx="12" cy="12" r="2.8" fill="url(#iris)"/>
+  <circle cx="12" cy="12" r="1.15" fill="#07041a"/>
 </svg>

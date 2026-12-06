@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="120" height="120" viewBox="-10 -10 120 120">
+  <!-- Original artwork in the style of the Heroes of the Storm talent UI: a chrome
+       hexagon frame around a glowing eye. No game assets are used.
+       Shared by logo.svg and discovery.svg; not rendered on its own. The hexagon is
+       laid out on a 100 x 100 grid, and the 10-unit margin keeps the halo from being
+       cut off at the image edge. -->
+  <defs>
+    <radialGradient id="field" cx="0.5" cy="0.38" r="0.62">
+      <stop offset="0" stop-color="#8a5cff"/>
+      <stop offset="0.5" stop-color="#4a26b8"/>
+      <stop offset="1" stop-color="#1a0d4d"/>
+    </radialGradient>
+    <linearGradient id="sheen" x1="0.1" y1="0" x2="0.9" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="0.3" stop-color="#ffffff" stop-opacity="0.4"/>
+      <stop offset="0.42" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="0.68" stop-color="#ffffff" stop-opacity="0.18"/>
+      <stop offset="0.76" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="sclera" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#2a1a6e"/>
+      <stop offset="1" stop-color="#0a0624"/>
+    </radialGradient>
+    <radialGradient id="iris" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.3" stop-color="#b8f2ff"/>
+      <stop offset="0.64" stop-color="#36b6ff"/>
+      <stop offset="0.88" stop-color="#2356e8"/>
+      <stop offset="1" stop-color="#1b2896"/>
+    </radialGradient>
+    <radialGradient id="streak" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#e6faff" stop-opacity="0.95"/>
+      <stop offset="0.3" stop-color="#4cc3ff" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#4cc3ff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="spark" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.25" stop-color="#ffffff" stop-opacity="0.7"/>
+      <stop offset="1" stop-color="#bfe6ff" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="halo" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="3"/>
+    </filter>
+    <!-- Cyan glow under a shape, the way talent icons glow -->
+    <filter id="glow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="1.8" result="blur"/>
+      <feFlood flood-color="#3fc8ff"/>
+      <feComposite in2="blur" operator="in" result="tinted"/>
+      <feMerge>
+        <feMergeNode in="tinted"/>
+        <feMergeNode in="tinted"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <!-- One side of the frame, the upper-left one; the other five are this shape
+         rotated around the centre. Outer facets face away from the centre and inner
+         facets face towards it, so the frame reads as a raised chrome ridge lit from
+         the top left. -->
+    <path id="facet-outer" d="M11.895 28 L50 6 L50 10 L15.359 30 Z"/>
+    <path id="facet-inner" d="M15.359 30 L50 10 L50 14 L18.823 32 Z"/>
+    <path id="ring" fill-rule="evenodd" d="M50 6 L88.105 28 L88.105 72 L50 94 L11.895 72 L11.895 28 Z M50 14 L81.177 32 L81.177 68 L50 86 L18.823 68 L18.823 32 Z"/>
+    <path id="spark-ray" d="M0 -7 L0.9 -0.9 L7 0 L0.9 0.9 L0 7 L-0.9 0.9 L-7 0 L-0.9 -0.9 Z"/>
+  </defs>
+
+  <!-- Violet halo behind the frame -->
+  <polygon points="50,6 88.105,28 88.105,72 50,94 11.895,72 11.895,28" fill="none" stroke="#7a5cff" stroke-width="5" opacity="0.8" filter="url(#halo)"/>
+
+  <!-- Talent field -->
+  <polygon points="50,14 81.177,32 81.177,68 50,86 18.823,68 18.823,32" fill="url(#field)"/>
+  <polygon points="50,17.5 78.146,33.75 78.146,66.25 50,82.5 21.854,66.25 21.854,33.75" fill="none" stroke="#c9b8ff" stroke-width="0.8" opacity="0.5"/>
+
+  <!-- Chrome frame -->
+  <use xlink:href="#facet-outer" fill="#f4f7ff"/>
+  <use xlink:href="#facet-outer" fill="#aeb8d8" transform="rotate(60 50 50)"/>
+  <use xlink:href="#facet-outer" fill="#5f6a8e" transform="rotate(120 50 50)"/>
+  <use xlink:href="#facet-outer" fill="#3c4566" transform="rotate(180 50 50)"/>
+  <use xlink:href="#facet-outer" fill="#7c88ad" transform="rotate(240 50 50)"/>
+  <use xlink:href="#facet-outer" fill="#d2daf0" transform="rotate(300 50 50)"/>
+  <use xlink:href="#facet-inner" fill="#3a4263"/>
+  <use xlink:href="#facet-inner" fill="#6f7a9e" transform="rotate(60 50 50)"/>
+  <use xlink:href="#facet-inner" fill="#b9c4e4" transform="rotate(120 50 50)"/>
+  <use xlink:href="#facet-inner" fill="#e8eeff" transform="rotate(180 50 50)"/>
+  <use xlink:href="#facet-inner" fill="#9aa6ca" transform="rotate(240 50 50)"/>
+  <use xlink:href="#facet-inner" fill="#565f82" transform="rotate(300 50 50)"/>
+  <use xlink:href="#ring" fill="url(#sheen)"/>
+  <use xlink:href="#ring" fill="none" stroke="#0b0820" stroke-width="0.8" stroke-linejoin="round"/>
+
+  <!-- Light streak through the eye -->
+  <ellipse cx="50" cy="50" rx="34" ry="3" fill="url(#streak)"/>
+
+  <!-- Eye: almond outline, iris with fibres, hexagonal pupil -->
+  <path d="M22 50 C33 35 67 35 78 50 C67 65 33 65 22 50 Z" fill="url(#sclera)" stroke="#e6f9ff" stroke-width="2.2" stroke-linejoin="miter" filter="url(#glow)"/>
+  <circle cx="50" cy="50" r="10.5" fill="url(#iris)" filter="url(#glow)"/>
+  <g stroke="#ffffff" stroke-width="0.6" stroke-linecap="round" opacity="0.45">
+    <path d="M50 44 V41 M50 56 V59 M44 50 H41 M56 50 H59"/>
+    <path d="M54.24 45.76 L56.36 43.64 M45.76 54.24 L43.64 56.36 M45.76 45.76 L43.64 43.64 M54.24 54.24 L56.36 56.36"/>
+  </g>
+  <circle cx="50" cy="50" r="10.5" fill="none" stroke="#d6f6ff" stroke-width="0.8"/>
+  <polygon points="50,45.4 53.98,47.7 53.98,52.3 50,54.6 46.02,52.3 46.02,47.7" fill="#07041a"/>
+  <circle cx="53.6" cy="46.3" r="1.7" fill="#ffffff"/>
+
+  <!-- Glint on the lit corner of the frame -->
+  <circle cx="13.5" cy="28.5" r="5" fill="url(#spark)"/>
+  <use xlink:href="#spark-ray" fill="#ffffff" transform="translate(13.5 28.5)"/>
+</svg>
