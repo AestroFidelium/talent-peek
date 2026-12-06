@@ -1,0 +1,45 @@
+[package]
+name = "hots-live"
+description = "Follow a Heroes of the Storm match live from the game's files: players, talents, takedowns, damage."
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+authors.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+bzip2.workspace = true
+serde.workspace = true
+thiserror.workspace = true
+tracing.workspace = true
+
+[dev-dependencies]
+bolero.workspace = true
+divan.workspace = true
+serde_json.workspace = true
+tempfile.workspace = true
+tracing-subscriber.workspace = true
+
+[[test]]
+name = "property"
+path = "tests/property/main.rs"
+
+[[test]]
+name = "fuzz"
+path = "tests/fuzz/main.rs"
+
+[[test]]
+name = "integration"
+path = "tests/integration/main.rs"
+
+[[test]]
+name = "corpus"
+path = "tests/corpus/main.rs"
+
+[[bench]]
+name = "tracker"
+harness = false
