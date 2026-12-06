@@ -8,7 +8,10 @@
 //!   shared, so this public repository builds on its own.
 //! - The pure core: [`game`], a state machine over what those files report, and the
 //!   [`snapshot`] of it that is published.
+//! - The thin shell: [`watch`] polls the game's folders, [`follow`] feeds what it finds
+//!   to the game and hands out each new snapshot.
 
+pub mod follow;
 pub mod format;
 pub mod game;
 pub mod lobby;
@@ -17,3 +20,4 @@ pub mod save;
 pub mod snapshot;
 pub mod toon;
 pub mod tracker;
+pub mod watch;

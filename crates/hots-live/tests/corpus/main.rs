@@ -5,9 +5,18 @@
 #[path = "../support/corpus.rs"]
 mod corpus;
 #[cfg(test)]
+#[path = "../support/folders.rs"]
+#[expect(
+    dead_code,
+    reason = "the corpus only appends to the stream, as the game does"
+)]
+mod folders_support;
+#[cfg(test)]
 #[path = "../support/scoreboard.rs"]
 mod scoreboard_support;
 
+#[cfg(test)]
+mod follow;
 #[cfg(test)]
 mod game;
 #[cfg(test)]
