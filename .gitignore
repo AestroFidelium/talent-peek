@@ -2,3 +2,21 @@
 .env
 *.secret
 secrets/
+
+/target
+/result
+/result-*
+/.direnv
+
+# Real game files for the corpus tests: other players' names and account ids (CLAUDE.md).
+/corpus/
+
+# Night runs and ad-hoc `cargo mutants`.
+/crashes/
+/mutants/
+/mutants.out*
+
+# Profiler output (samply, perf, flamegraph).
+/profile.json*
+/perf.data*
+/flamegraph.svg

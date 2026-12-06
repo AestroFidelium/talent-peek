@@ -1,0 +1,6 @@
+[files]
+extend-exclude = ["flake.lock", "Cargo.lock"]
+
+[default.extend-identifiers]
+# The plural of PNG, which typos splits as "PN" + "Gs".
+PNGs = "PNGs"

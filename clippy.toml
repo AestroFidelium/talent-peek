@@ -1,0 +1,7 @@
+# "HotS" is the game's name, not an unformatted code identifier.
+doc-valid-idents = ["HotS", "BattleTag", "BattleTags", "PubSub", ".."]
+# Tests may unwrap, index and panic: a failing test is supposed to be loud.
+allow-unwrap-in-tests = true
+allow-expect-in-tests = true
+allow-panic-in-tests = true
+allow-indexing-slicing-in-tests = true
