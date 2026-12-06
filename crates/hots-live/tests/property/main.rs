@@ -4,6 +4,12 @@
 //! lets tests unwrap, index and panic).
 
 #[cfg(test)]
+#[path = "../support/ids.rs"]
+mod ids_support;
+#[cfg(test)]
+#[path = "../support/lobby.rs"]
+mod lobby_support;
+#[cfg(test)]
 #[path = "../support/mpq.rs"]
 #[expect(
     dead_code,
@@ -11,10 +17,24 @@
 )]
 mod mpq_support;
 #[cfg(test)]
+#[path = "../support/save.rs"]
+mod save_support;
+#[cfg(test)]
+#[path = "../support/tracker.rs"]
+mod tracker_support;
+#[cfg(test)]
 #[path = "../support/versioned.rs"]
 mod versioned_support;
 
 #[cfg(test)]
+mod ids;
+#[cfg(test)]
+mod lobby;
+#[cfg(test)]
 mod mpq;
+#[cfg(test)]
+mod save;
+#[cfg(test)]
+mod tracker;
 #[cfg(test)]
 mod versioned;
