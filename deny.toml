@@ -16,6 +16,8 @@ allow = [
   "CC0-1.0", "ISC", "MIT", "MIT-0", "Unicode-3.0", "Unlicense", "Zlib",
   # libbz2-rs-sys (via bzip2): the permissive BSD-style license of the original libbzip2.
   "bzip2-1.0.6",
+  # webpki-roots (via ureq): Mozilla's root certificates, under a permissive data license.
+  "CDLA-Permissive-2.0",
 ]
 
 [bans]

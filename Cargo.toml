@@ -12,16 +12,32 @@ repository = "https://github.com/AestroFidelium/talent-peek"
 
 [workspace.dependencies]
 anyhow = "1.0.105"
+base64 = "0.23.1"
 bzip2 = "0.6.1"
+hmac = "0.13.0"
+# DH-encrypted sessions, as libsecret opens them; the crate needs one crypto backend.
+secret-service = { version = "6.0.0", features = ["crypto-rust"] }
 serde = { version = "1.0.228", features = ["derive"] }
 serde_json = "1.0.150"
+sha2 = "0.11.3"
 thiserror = "2.0.21"
 tracing = "0.1.44"
 tracing-subscriber = { version = "0.3.23", features = ["env-filter"] }
+# rustls on aws-lc-rs with webpki roots (rustls deprecated its ring provider); no gzip.
+ureq = { version = "3.6.0", default-features = false, features = ["rustls"] }
 
 # ── tests ──
 bolero = "0.13.7"
 tempfile = "3.27.0"
+tiny_http = "0.12.0"
+# A fake Secret Service for the CLI tests: zbus serves it, the rest is its DH session
+# (the versions secret-service uses).
+aes = "0.9.4"
+cbc = { version = "0.2.1", features = ["alloc", "block-padding"] }
+hkdf = "0.13.0"
+num-bigint = "0.4.8"
+zbus = "6.6.0"
+zruntime = { version = "0.2.4", features = ["helper"] }
 # Benches: divan under CodSpeed. 5.0.0: 5.0.1+ macros need indexmap >= 2.11.4, and
 # bolero-generator-derive pins =2.11.2.
 divan = { package = "codspeed-divan-compat", version = "5.0.0" }

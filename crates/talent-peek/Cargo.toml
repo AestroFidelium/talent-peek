@@ -1,6 +1,6 @@
 [package]
 name = "talent-peek"
-description = "Follows the Heroes of the Storm match on this machine and prints it as JSON lines."
+description = "Follows the Heroes of the Storm match on this machine, prints it as JSON lines and sends it to the Talent Peek extension."
 version.workspace = true
 edition.workspace = true
 publish.workspace = true
@@ -14,12 +14,25 @@ workspace = true
 [dependencies]
 anyhow.workspace = true
 hots-live = { path = "../hots-live" }
+secret-service.workspace = true
 serde_json.workspace = true
 tracing.workspace = true
 tracing-subscriber.workspace = true
+twitch-ext = { path = "../twitch-ext" }
 
 [dev-dependencies]
+aes.workspace = true
+base64.workspace = true
+cbc.workspace = true
+hkdf.workspace = true
+hmac.workspace = true
+num-bigint.workspace = true
+serde.workspace = true
+sha2.workspace = true
 tempfile.workspace = true
+tiny_http.workspace = true
+zbus.workspace = true
+zruntime.workspace = true
 
 [[test]]
 name = "cli"
