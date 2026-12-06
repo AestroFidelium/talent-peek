@@ -1,5 +1,5 @@
 # "HotS" is the game's name, not an unformatted code identifier.
-doc-valid-idents = ["HotS", "BattleTag", "BattleTags", "PubSub", ".."]
+doc-valid-idents = ["HotS", "BattleTag", "BattleTags", "PubSub", "KeePassXC", "KWallet", ".."]
 # Tests may unwrap, index and panic: a failing test is supposed to be loud.
 allow-unwrap-in-tests = true
 allow-expect-in-tests = true

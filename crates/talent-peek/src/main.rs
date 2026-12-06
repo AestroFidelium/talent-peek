@@ -1,35 +1,39 @@
 //! talent-peek: follows the Heroes of the Storm match on this machine and prints what
-//! is known of it, as a JSON line on stdout, whenever that changes. Logs go to stderr
-//! (`RUST_LOG` filters them; `info` by default).
+//! is known of it, as a JSON line on stdout, whenever that changes. Given a channel,
+//! it also sends that to the viewers of the Talent Peek extension on Twitch, signed
+//! with the extension secret from the Secret Service. Logs go to stderr (`RUST_LOG`
+//! filters them; `info` by default).
+//!
+//! `TALENT_PEEK_TWITCH_API` replaces Twitch's API address: the tests point it at a
+//! fake on localhost.
 
-use std::ffi::OsString;
+mod keyring;
+mod options;
+
 use std::io::{self, IsTerminal, Write};
-use std::path::PathBuf;
 use std::thread;
-use std::time::Duration;
+use std::time::{Duration, Instant};
 
-use anyhow::{Context, bail};
 use hots_live::follow::Follower;
 use hots_live::watch::GameFolders;
 use tracing_subscriber::EnvFilter;
+use twitch_ext::extension::Extension;
+use twitch_ext::publisher::Publisher;
+use twitch_ext::pubsub::{PubSub, TWITCH_API};
 
-const USAGE: &str = "\
-usage: talent-peek [--prefix <wine prefix>]
-
-Follows the Heroes of the Storm match the game is playing and prints what is known
-of it as a JSON line whenever that changes.
-
-  --prefix <path>  the Wine prefix the game runs in [default: ~/Games/umu/umu-default]
-  -h, --help       print this";
+use crate::options::{Channel, Command, USAGE};
 
 /// How often the game's folders are looked at: the overlay lags at most this much
 /// behind the files.
 const POLL: Duration = Duration::from_secs(1);
 
 fn main() -> anyhow::Result<()> {
-    let Some(prefix) = prefix(std::env::args_os().skip(1))? else {
-        writeln!(io::stdout(), "{USAGE}")?;
-        return Ok(());
+    let options = match Command::parse(std::env::args_os().skip(1))? {
+        Command::Help => {
+            writeln!(io::stdout(), "{USAGE}")?;
+            return Ok(());
+        }
+        Command::Follow(options) => options,
     };
     tracing_subscriber::fmt()
         .with_writer(io::stderr)
@@ -37,7 +41,8 @@ fn main() -> anyhow::Result<()> {
         .with_env_filter(EnvFilter::try_from_default_env().unwrap_or_else(|_| "info".into()))
         .init();
 
-    let folders = GameFolders::in_prefix(&prefix);
+    let mut twitch = options.twitch.map(publisher).transpose()?;
+    let folders = GameFolders::in_prefix(&options.prefix);
     tracing::info!(
         replay = %folders.replay().display(),
         accounts = %folders.accounts().display(),
@@ -47,28 +52,30 @@ fn main() -> anyhow::Result<()> {
     let mut out = io::stdout().lock();
     loop {
         if let Some(snapshot) = follower.poll() {
-            serde_json::to_writer(&mut out, snapshot)?;
-            out.write_all(b"\n")?;
+            let json = serde_json::to_string(snapshot)?;
+            writeln!(out, "{json}")?;
             out.flush()?;
+            if let Some(twitch) = &mut twitch {
+                twitch.update(json);
+            }
+        }
+        if let Some(twitch) = &mut twitch {
+            twitch.tick(Instant::now())?;
         }
         thread::sleep(POLL);
     }
 }
 
-/// The Wine prefix the arguments name, or the default one; `None` when they ask for
-/// help.
-fn prefix(mut args: impl Iterator<Item = OsString>) -> anyhow::Result<Option<PathBuf>> {
-    let mut prefix = None;
-    while let Some(arg) = args.next() {
-        match arg.to_str() {
-            Some("--prefix") => prefix = Some(args.next().context("--prefix needs a path")?),
-            Some("-h" | "--help") => return Ok(None),
-            _ => bail!("unexpected argument \"{}\"\n\n{USAGE}", arg.display()),
-        }
-    }
-    if let Some(prefix) = prefix {
-        return Ok(Some(prefix.into()));
-    }
-    let home = std::env::home_dir().context("no home folder to find the game in; give --prefix")?;
-    Ok(Some(home.join("Games/umu/umu-default")))
+/// The way to the viewers on `channel`, signed with the secret from the Secret Service.
+fn publisher(channel: Channel) -> anyhow::Result<Publisher> {
+    let api = std::env::var("TALENT_PEEK_TWITCH_API").unwrap_or_else(|_| TWITCH_API.to_owned());
+    let secret = keyring::extension_secret()?;
+    tracing::info!(channel = %channel.id, "sending the match to the extension's viewers");
+    let extension = Extension {
+        client_id: channel.client_id,
+        // The streamer owns the extension: one account is both.
+        owner: channel.id.clone(),
+        secret,
+    };
+    Ok(Publisher::new(PubSub::new(&api, extension, channel.id)))
 }

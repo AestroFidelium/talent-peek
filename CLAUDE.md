@@ -10,8 +10,9 @@ machine; the game's memory is never read.
 
 1. **`hots-live` + `talent-peek` binary** — follow the match from the game's files and
    print a JSON snapshot whenever it changes. Done.
-2. **Twitch Extension PubSub sender** — signs with a JWT (HS256). The extension secret
-   never goes into git: an environment variable or a file outside the repository.
+2. **Twitch Extension PubSub sender** — `twitch-ext` + `--channel/--client-id`: the
+   snapshots go to the extension's viewers, signed with the extension secret read from
+   the Secret Service (KeePassXC). Done.
 3. **Frontend** — `panel.html` and `video_overlay.html`; OBS scene detection over
    obs-websocket v5.
 4. Screenshots, a local test, submission for Twitch review.
@@ -28,8 +29,14 @@ machine; the game's memory is never read.
     `snapshot` — the published JSON (its module doc is the format reference).
   - `watch/` — polls the folders and turns files into `Input`s; `follow` — watcher →
     game → snapshot, logging what does not fit.
+- `crates/twitch-ext` — Twitch's side, pure core, thin shell too: `id`s, `secret`,
+  `extension`, `jwt` (HS256, claims written by hand), `message` (≤ 5 KB), `outbox` (when
+  the latest message goes out: the pure policy), `pubsub` (one HTTPS request, ureq) and
+  `publisher` (outbox + pubsub, the clock passed in).
 - `crates/talent-peek` — the binary: polls every second, prints a JSON line on change,
   logs to stderr. `--prefix` is the Wine prefix (default `~/Games/umu/umu-default`).
+  `--channel <id> --client-id <id>` also send each snapshot to the extension
+  (`keyring` reads the secret, `options` parses the command line).
 - `docs/` — privacy policy and terms (GitHub Pages); `assets/` — listing images.
 
 ## The game's files (facts verified on the corpus)
@@ -81,7 +88,15 @@ from the corpus, at run time.
 - `tools/gate quick` (pre-commit), `tools/gate all` (before merging; runs the corpus
   when it exists), `tools/gate cov` (branch coverage, HTML).
 - `cargo bench -p hots-live` — divan benches (`benches/tracker.rs`).
-- `cargo run -p talent-peek -- --prefix <wine prefix>`.
+- `cargo run -p talent-peek -- --prefix <wine prefix>`; add `--channel <id> --client-id
+  <id>` to send to Twitch (the KeePassXC entry must exist, see below;
+  `tools/store-secret.sh` asks for the secret and creates it).
+- The CLI tests start a private `dbus-daemon` (in the dev shell) with a fake Secret
+  Service on it (`tests/support/keyring.rs`) and a fake Twitch API on localhost
+  (`twitch-ext/tests/support/twitch.rs`, shared); `TALENT_PEEK_TWITCH_API` points the
+  binary at it. A private bus for a manual try must not use the session config's
+  service directories: D-Bus activation starts the real KeePassXC on it, which then
+  writes into the owner's database.
 
 ## Constraints and decisions
 
@@ -93,8 +108,27 @@ from the corpus, at run time.
   from the snapshot's `n` and its account handle `a` (`<region>-Hero-<realm>-<id>`);
   e.g. `Aestro` with `2-Hero-1-11700908` is `/Player/Aestro/11700908/2` (region 2 is
   Europe). The name needs URL-encoding.
-- Twitch messages: plan for at most one a second (the real limit is unverified). The
-  program polls once a second and prints only on change, so it never makes more.
+- Twitch's "Send Extension PubSub Message" (checked in the docs, 2026-12-07):
+  `POST https://api.twitch.tv/helix/extensions/pubsub`, headers `Authorization: Bearer
+  <JWT>` and `Client-Id`, body `{"target":["broadcast"],"broadcaster_id":…,
+  "is_global_broadcast":false,"message":…}`, 204 on success. The JWT: HS256 under the
+  base64-decoded extension secret, claims `exp`, `user_id` (the extension's owner),
+  `role` `external`, `channel_id` (a string), `pubsub_perms` `{"send":["broadcast"]}`.
+  Limits: the API reference says 100 messages a minute per client id and channel, the
+  extensions guide says one a second per channel; the outbox keeps to one a second.
+  PubSub does not replay: a viewer who opens the extension gets only later messages.
+- The outbox (owner's decision, 2026-12-07): a changed snapshot goes out at most once a
+  second; an unchanged one again every 10 s, for viewers who just opened the extension
+  (no configuration-service segment); after a failure the next try waits 2 s, 4 s, … up
+  to a minute. Busy (429, 5xx), too large (422) and transport errors are retried;
+  refusals (other 4xx: wrong ids, secret or clock) stop the program with Twitch's reason.
+- The extension secret (owner's decision, 2026-12-07): read at start from the Secret
+  Service — KeePassXC with its integration on — over a DH-encrypted session: the one
+  unlocked entry with the additional attribute `service=talent-peek`, its password the
+  secret as the developer console shows it. Never an env var, a flag or a file. The
+  channel id doubles as the extension owner's `user_id`: the streamer owns it.
+- HTTPS: ureq 3 with rustls on aws-lc-rs (rustls deprecated its ring provider in
+  0.23.48) and webpki roots; JWT on RustCrypto `hmac`/`sha2` (owner's decision).
 - Talent names and icons: Blizzard's own game assets are fine for a tool about a
   Blizzard game (owner's decision, 2026-12-06).
 - License: MIT OR Apache-2.0.
@@ -103,3 +137,5 @@ from the corpus, at run time.
 ## Open questions
 
 - What the files look like in observer mode.
+- Whether Twitch's 5 KB counts the message or the message as escaped into the request's
+  JSON (a 422 in the log would tell); `Message` counts the message.
