@@ -1,14 +1,20 @@
-//! Property tests: decoders checked against reference models.
+//! Property tests: decoders and the match state checked against reference models.
 //!
 //! Modules are `#[cfg(test)]` so clippy treats their helpers as test code (`clippy.toml`
 //! lets tests unwrap, index and panic).
 
+#[cfg(test)]
+#[path = "../support/game.rs"]
+mod game_support;
 #[cfg(test)]
 #[path = "../support/ids.rs"]
 mod ids_support;
 #[cfg(test)]
 #[path = "../support/lobby.rs"]
 mod lobby_support;
+#[cfg(test)]
+#[path = "../support/model.rs"]
+mod model_support;
 #[cfg(test)]
 #[path = "../support/mpq.rs"]
 #[expect(
@@ -27,6 +33,8 @@ mod tracker_support;
 mod versioned_support;
 
 #[cfg(test)]
+mod game;
+#[cfg(test)]
 mod ids;
 #[cfg(test)]
 mod lobby;
@@ -34,6 +42,8 @@ mod lobby;
 mod mpq;
 #[cfg(test)]
 mod save;
+#[cfg(test)]
+mod snapshot;
 #[cfg(test)]
 mod tracker;
 #[cfg(test)]

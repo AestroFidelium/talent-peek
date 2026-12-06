@@ -351,6 +351,8 @@ dependencies = [
  "bolero",
  "bzip2",
  "codspeed-divan-compat",
+ "serde",
+ "serde_json",
  "thiserror",
 ]
 

@@ -9,6 +9,8 @@ mod corpus;
 mod scoreboard_support;
 
 #[cfg(test)]
+mod game;
+#[cfg(test)]
 mod lobby;
 #[cfg(test)]
 mod mpq;

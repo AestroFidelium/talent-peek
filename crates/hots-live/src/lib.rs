@@ -6,10 +6,14 @@
 //!   Blizzard's "versioned" serialization and the MPQ archive. The format decoders are
 //!   adapted from the `hots-replay` crate of `hots-smurf-finder`; they are copied, not
 //!   shared, so this public repository builds on its own.
+//! - The pure core: [`game`], a state machine over what those files report, and the
+//!   [`snapshot`] of it that is published.
 
 pub mod format;
+pub mod game;
 pub mod lobby;
 pub mod player;
 pub mod save;
+pub mod snapshot;
 pub mod toon;
 pub mod tracker;

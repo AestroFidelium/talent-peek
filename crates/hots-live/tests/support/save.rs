@@ -3,7 +3,7 @@
 
 use bolero::{Driver, TypeGenerator, ValueGenerator};
 use hots_live::player::PlayerId;
-use hots_live::save::PlayerStats;
+use hots_live::save::{PlayerStats, RejoinSave};
 use hots_live::toon::ToonHandle;
 
 use crate::ids_support::ToonParts;
@@ -117,6 +117,11 @@ pub(crate) fn scores(seated: &[Seated], gaps: &[usize; SLOTS], build: u8) -> Vec
         out.extend(std::iter::repeat_n(0xEE, *gap));
     }
     out
+}
+
+/// The save of these players, as the game would write it.
+pub(crate) fn rejoin_save(seated: &[Seated]) -> RejoinSave {
+    RejoinSave::parse(&details(seated, 0), &scores(seated, &[0; SLOTS], 0xC3)).unwrap()
 }
 
 /// A seated player of a generated save.
