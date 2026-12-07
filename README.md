@@ -47,12 +47,31 @@ environment.
 - `crates/twitch-ext` — sending messages to a Twitch extension's viewers: the signed
   JWT, the request, and when the latest message goes out.
 - `crates/talent-peek` — the command-line program.
+- `crates/hots-data` — the game's data: the heroes' talent trees and the texts of their
+  talents and abilities, with the numbers computed as the game computes them, written
+  as the JavaScript modules the extension imports.
+- `extension/` — the extension's video overlay: invisible hover zones over the game's
+  ability bar, the talent panel the portrait opens and the scoreboard the score opens.
+  `catalog.js`, `talents.js`, `abilities.js`, `img/` and `fonts/` are copied from the
+  game by `tools/extension-assets.py`.
 - `docs/` — public pages served by GitHub Pages: the privacy policy and the terms
   of service the Twitch extension listing links to.
 - `assets/` — images for the Twitch listing (`src/` holds the SVG sources,
   the PNGs next to it are rendered from them). `src/emblem.svg` is the shared
   emblem that the logo and the discovery image embed; it is not rendered on its own.
   The artwork is original and only imitates the style of the game's talent UI.
+
+## Previewing the overlay
+
+The page uses ES modules, so it needs a web server:
+
+```sh
+python3 -m http.server -d extension
+```
+
+Then open `http://localhost:8000/video_overlay.html#demo=match&board=talents&talents=3`:
+`demo` picks a sample match (`match`, `try`), `board` opens the scoreboard on a tab
+(`stats`, `talents`), `talents` opens a player's talent panel.
 
 ## Rendering the listing images
 
@@ -64,6 +83,10 @@ nix shell nixpkgs#resvg nixpkgs#imagemagick -c ./assets/render.sh
 
 Licensed under either of [Apache License 2.0](LICENSE-APACHE) or
 [MIT license](LICENSE-MIT), at your option.
+
+The game's art, fonts and texts copied into `extension/` (`img/`, `fonts/`,
+`catalog.js`, `talents.js`, `abilities.js`) belong to Blizzard Entertainment and are
+not covered by these licenses.
 
 Talent Peek is a fan-made tool and is not affiliated with or endorsed by
 Blizzard Entertainment or Heroes Profile.
