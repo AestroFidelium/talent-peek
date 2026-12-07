@@ -37,6 +37,33 @@ machine; the game's memory is never read.
   logs to stderr. `--prefix` is the Wine prefix (default `~/Games/umu/umu-default`).
   `--channel <id> --client-id <id>` also send each snapshot to the extension
   (`keyring` reads the secret, `options` parses the command line).
+- `crates/hots-data` — the game's data (not the match): the texts of the heroes' talents
+  and abilities with their numbers computed as the game computes them, for the tooltips.
+  `node`, `catalog`, `path` and `data` read the XML catalogs (`GameData`: parents, class
+  defaults, constants); `formula` (`<d ref>`) and `constant` (prefix expressions);
+  `markup` (the strings' tags), `strings`, `palette` (FontStyles colours); `hero` (talent
+  tree, hero-select abilities, level scaling), `layout` (the command card's keys),
+  `tooltip` (markup → coloured runs), `button` (a button's strings and icon), `talent`,
+  `ability` with `cost` and `cooldown` (its tooltip's lines); `game` loads the extracted
+  mods; `export` and the binary `hero-texts` write the JS modules.
+- `extension/` — the extension's pages. `video_overlay.html` (`overlay.js` is its main,
+  `overlay.css` + `scoreboard.css`) lies over the stream's 16:9 video, in the game's
+  layout units scaled by height / 1200:
+  - `hud.js` — invisible zones over the game's own HUD: the ability buttons (Q W E R D,
+    the mount Z) show their tooltips, the portrait opens the talent panel, the score at
+    the top the scoreboard.
+  - `talent-panel.js` — the game's talent panel (`HeroTalentTreeSelectionPanel`), drawn
+    and clickable: a player's whole tree, a tier's rows over the tier buttons, picks
+    marked. The streamer's portrait opens theirs, a scoreboard portrait anyone's.
+  - `scoreboard.js` — the game's leader panel (the Tab screen) rebuilt from
+    `HeroLeaderPanel.StormLayout`, with the baseline quest column.
+  - `tooltip.js` places the game's tooltip, `tips.js` fills it (a talent's
+    `HeroTalentTooltip`, an ability's name, hotkey, cost, cooldown and text, the game's
+    lines from `catalog.js` `tips`) and draws the hotkey frame; `filters.js` the SVG
+    colour filters; `demo.js` holds sample snapshots.
+  - `catalog.js`, `talents.js` (texts and `TREES`), `abilities.js`, `img/` and `fonts/`
+    come from the game, written by `tools/extension-assets.py` (not by hand), for every
+    hero.
 - `docs/` — privacy policy and terms (GitHub Pages); `assets/` — listing images.
 
 ## The game's files (facts verified on the corpus)
@@ -62,6 +89,66 @@ Paths inside the Wine prefix, user `steamuser`:
 - The final `.StormReplay` is not needed: the live stream's last flush holds the end
   and the final save holds the totals.
 
+## The game's data (facts verified on all 1931 talents and 567 abilities, 2026-12 extraction)
+
+- Loading: `core.stormmod`, `heroesdata.stormmod`, then `heromods/*` sorted; in each, the
+  top-level `GameData/*.xml`, then the files its `GameData.xml` lists. The lists ignore
+  case (239 paths differ from the files'), and 2 listed files do not exist.
+- A field: the entry's definitions, latest first, then its `parent` chain, then the
+  class default (an entry with `default="1"` and no id); unset is 0. Values may be `$X`
+  or `-$X` constants; `evaluateAsExpression` constants are prefix expressions (`+ - * /`,
+  `negate`, `max`, `min`, `floor`, `round`, `sqrt`).
+- Talent → `Face` button → its inherited `Name`/`Tooltip` string keys (the default button
+  writes `Button/Name/##id##`) → `GameStrings.txt`.
+- Formulas (`<d ref="…"/>`): a running total from 0, each term applied with the operator
+  before it, strictly left to right (`1+X*100` is `(1+X)*100`). No negation: of operators
+  in a row the last counts (Anduin's `(1-X)*-1`, X = -60, is 61 - 1 = 60, checked in the
+  game by the owner); a term with none takes the one before (Gazlowe's `100(100*X)`
+  adds). A `)` that closes nothing, a `,` after a reference and a `.` before its field
+  are read past. A nested
+  `[d ref='…'/]` rounds at its own precision first; the default precision is 0 and halves
+  round away from zero (Gall: 3.875 s × 5 = "20 bolts").
+- Blizzard ships slips in formulas now and then and fixes them some patches later. With
+  the rules above all 1931 talents of the 2026-12 extraction read, and every ability but
+  Kerrigan's Ravage (`Effect,X,Value,<accumulator>,Scale`); what cannot be read shows as
+  `?`, and the corpus tests allow a handful of those and no other failure.
+- A statistic of the running match (`<d score="…"/>`, `$BehaviorStackCount:…$` in a
+  formula: Genji's damage deflected, Kel'Thuzad's stacks) is not in the data: `?`.
+- Abilities: those the hero's latest definition listing `HeroAbilArray` flags
+  `ShowInHeroSelect`, in its order. The key: the slot (`Ability1`–`3` Q W E, `Heroic` R,
+  `Trait` D, `Mount` Z) of the hero unit's (`Unit`, default `Hero##id##`) `CardLayouts`
+  button with the same `Face`, else with the ability's `AbilCmd`, else from the flags
+  (`Heroic`, `Trait`, `MountReplacement`); 12 of 567 sit on no key (picking a Viking,
+  Hogger's Rage).
+- An ability's cost: the first vital (Energy, Life, Shields) whose button
+  `TooltipVitalName[v]` names a string (`Mana: %1`; empty hides it) and that the ability
+  spends (`Cost.Vital[v]` > 0) or the button's `TooltipVitalOverrideText[v]` writes. Its
+  cooldown: none with `TooltipFlags[ShowCooldown]` 0; `Cooldown: ` and the button's
+  `TooltipCooldownOverrideText`; else `Cost.Charge.TimeUse` (`Charge Cooldown:` with more
+  than one charge); else `Cost.Cooldown.TimeUse`. An override names a string or is the
+  text itself (Tychus's `10 Seconds`). The charge rule follows HeroesDataParser and is not
+  yet checked in the game (Tracer's Blink reads 9 s, Genji's Shuriken 12 s).
+- Level scaling: the hero's `LevelScalingArray`. " (+4% per level)" is our wording (the
+  game's strings do not have it), shown only when the number grows with its field: the
+  formula is evaluated again with the fields grown, so a ratio of two growing fields
+  shows none.
+- The talent tree: the hero's latest `TalentTreeArray` grouped by `Tier`, each tier's
+  talents by `Column`; `PrerequisiteTalentArray` is what a talent requires. A tier's
+  level and whether it holds the heroics: `TalentTierArray[tier - 1]` `Level` /
+  `ContainsHeroic`, an array heroes override by index (Chromie 1 2 5 8 11 14 18, the
+  rest 1 4 7 10 13 16 20; the heroics at 10, Varian's at 4).
+- A talent row's short text: its button's `SimpleDisplayText` string (all 1931 have one).
+- A talent row's hotkey frame, our rules fitted on Orphea's first tier and checked on her
+  tree: the label is `Trait` when `Trait` is set, else the key of the hero-select ability
+  the talent's `Abil` is (D reads `Trait`), else `Active` when `Active` is set, else
+  `Passive`. The mark: a quest with `QuestData` `StackBehavior`, else the upgrade arrow
+  when the talent is not `Active` and is a trait or sits on a key, else none. An
+  `Active` talent whose `Abil` is a hero-select ability is that ability (the heroics):
+  its row links to it, and the R zone shows the picked one.
+- A hero's built-in quest (Jaina's Frostbite, Muradin's Storm Bolt): an ability whose
+  text holds the quest icon or `Quest:`; a heroic's only once picked. The scoreboard
+  shows up to two in the quest column (`BaseQuestIcon0`/`1`).
+
 ## Corpus (local, git-ignored)
 
 Real files hold other players' names and account ids, so they never go into git. The
@@ -74,6 +161,8 @@ corpus tests are `#[ignore]`d and read `./corpus` (or `$TALENT_PEEK_CORPUS`):
 - `corpus/saves/*.StormSave` — rejoin saves; `corpus/replays/*.StormReplay` — replays
   from `Accounts/…/Replays/Multiplayer`. A test pairs each save with the replay whose
   players it seats (at least one pair must exist).
+- `corpus/game` — symlink to the game extracted from CASC (`/mnt/Projects/HotsExtracted`):
+  `hots-data`'s corpus tests read every hero's talents and check numbers the game shows.
 
 Synthetic inputs for all other tests are built by the writers in `tests/support/`.
 
@@ -88,6 +177,18 @@ from the corpus, at run time.
 - `tools/gate quick` (pre-commit), `tools/gate all` (before merging; runs the corpus
   when it exists), `tools/gate cov` (branch coverage, HTML).
 - `cargo bench -p hots-live` — divan benches (`benches/tracker.rs`).
+- `nix shell nixpkgs#python3 -c python3 -I tools/extension-assets.py [HERO ...]`, from
+  the dev shell (it runs cargo) — copy the panel's art and the heroes' portraits,
+  talent and ability icons from the extracted game (`/mnt/Projects/HotsExtracted`) and
+  write `extension/catalog.js`, `extension/talents.js` and `extension/abilities.js`;
+  every hero with a talent tree when no HERO is given.
+- `cargo run -p hots-data -- talents|abilities [--extracted DIR] HERO...` — the heroes'
+  talent or ability texts as a JS module on stdout; what it cannot compute it logs and
+  shows as `?`. Heroes by their `CHero` id (Gazlowe is `Tinker`).
+- `python3 -m http.server -d extension` and open
+  `video_overlay.html#demo=try|match&board=stats|talents&talents=<player index>&palette=colorblind|default`
+  (`board` opens the scoreboard on a tab, `talents` a player's talent panel) — the page
+  uses ES modules, which do not load from `file://`.
 - `cargo run -p talent-peek -- --prefix <wine prefix>`; add `--channel <id> --client-id
   <id>` to send to Twitch (the KeePassXC entry must exist, see below;
   `tools/store-secret.sh` asks for the secret and creates it).
@@ -131,6 +232,28 @@ from the corpus, at run time.
   0.23.48) and webpki roots; JWT on RustCrypto `hmac`/`sha2` (owner's decision).
 - Talent names and icons: Blizzard's own game assets are fine for a tool about a
   Blizzard game (owner's decision, 2026-12-06).
+- Talent descriptions are computed by our own parser of the game's data (`hots-data`),
+  not by an outside tool such as HeroesDataParser (owner's decision, 2026-12-07).
+- The extension ships every hero (owner's decision, 2026-12-07): about 1 MB of
+  `talents.js` and 23 MB of talent icons, of which a viewer loads only the match's. The
+  abilities too, for what comes next (owner's request, 2026-12-07): 0.5 MB of
+  `abilities.js`, 13 MB of icons.
+- A sort belongs to the Stats tab: the Talents tab lists the teams unsorted, and back on
+  Stats the sort returns (owner's decision, 2026-12-07).
+- The scoreboard draws the streamer's row as the game draws the local player: green
+  names, gold frame (owner's decision, 2026-12-07). The snapshot does not yet say which
+  player is the streamer; `demo.js` sets it by hand. The ability zones and the portrait
+  need it too: without it they are off.
+- Over the game's HUD the overlay draws nothing: the abilities are only hover zones
+  over the game's buttons in the stream. The talent panel the portrait opens is drawn
+  and clickable (owner's decision, 2026-12-07). The game blurs the screen under the
+  panel's rows; a backdrop filter would blur Firefox's text as a blend mode does, so a
+  dark glass stands in.
+- The overlay must look the same in Firefox and in Chromium (viewers use both; the
+  owner uses Firefox): no WebKit-only CSS such as `-webkit-mask-box-image`, and no blend
+  modes (`mix-`/`background-blend-mode`) inside the scaled panel: Firefox then draws the
+  whole panel through a texture and its text blurs. Colour effects are SVG filters. Check
+  a change in both (headless Chromium screenshot, Firefox through geckodriver).
 - License: MIT OR Apache-2.0.
 - Commit and push only when the owner asks.
 

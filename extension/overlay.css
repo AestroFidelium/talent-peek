@@ -1,0 +1,546 @@
+/*
+ * The video overlay around the scoreboard: the zones over the game's HUD, the talent
+ * panel (HeroTalentTreeSelectionPanel.StormLayout) and the hotkey frame. Numbers are the
+ * game's layout units; each HUD group is scaled by --k from the corner or edge the game
+ * anchors it to.
+ */
+
+/* Only the zones and open panels take the pointer: the player's controls stay usable. */
+.stage {
+  pointer-events: none;
+}
+
+.screen {
+  position: absolute;
+}
+
+.panel {
+  pointer-events: auto;
+  z-index: 1;
+}
+
+.hud {
+  position: absolute;
+  width: 0;
+  height: 0;
+  transform: scale(var(--k));
+}
+
+.hud > * {
+  position: absolute;
+}
+
+/* The command card, centred at the bottom of the screen. */
+.hud-bottom {
+  left: 50%;
+  bottom: 0;
+  transform-origin: 0 100%;
+}
+
+/* The portrait panel, in the bottom left corner; its talent panel over the scoreboard. */
+.hud-left {
+  left: 0;
+  bottom: 0;
+  transform-origin: 0 100%;
+  z-index: 2;
+}
+
+/* The score, centred at the top. */
+.hud-top {
+  left: 50%;
+  top: 0;
+  transform-origin: 0 0;
+}
+
+/* A zone draws nothing: the game's own button in the stream is what the viewer sees. */
+.zone {
+  box-sizing: border-box;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  pointer-events: auto;
+}
+
+.zone[hidden] {
+  display: none;
+}
+
+/*
+ * The ability buttons: hexagons 94 units wide and 96 high, their centres 94 apart and 56
+ * above the screen's bottom (measured on a 1920 x 1080 capture: 84.6 px apart).
+ */
+.zone-ability {
+  bottom: 8px;
+  width: 94px;
+  height: 96px;
+  clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+}
+
+.zone-ability[data-key="Q"] {
+  left: -235px;
+}
+.zone-ability[data-key="W"] {
+  left: -141px;
+}
+.zone-ability[data-key="E"] {
+  left: -47px;
+}
+.zone-ability[data-key="R"] {
+  left: 47px;
+}
+.zone-ability[data-key="D"] {
+  left: 141px;
+}
+
+/* The mount's button, left of the card. */
+.zone-mount {
+  left: -333px;
+  bottom: 4px;
+  width: 77px;
+  height: 48px;
+}
+
+/*
+ * The portrait (HeroTalentTreeSelectionToggleButton): centred on PortraitPanel, its hit
+ * area 20 units in from the sides and 10 from the top and bottom.
+ */
+.zone-portrait {
+  left: 25px;
+  bottom: 12px;
+  width: 197px;
+  height: 193px;
+  clip-path: polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%);
+  cursor: pointer;
+}
+
+/* The score and the timer at the top of the screen. */
+.zone-score {
+  left: -260px;
+  top: 0;
+  width: 410px;
+  height: 80px;
+  cursor: pointer;
+}
+
+/* The scoreboard's portraits open a player's talents. */
+.row .portrait {
+  cursor: pointer;
+}
+
+/*
+ * The talent panel. Its base (Storm_UI_InGame_TalentPanelBase, 452 x 200) lies 25 units
+ * from the left and its top 298 above the bottom; only its top 86, the tier buttons'
+ * strip, is drawn, so that the portrait and the bars under it stay in sight.
+ */
+.talent-panel {
+  left: 0;
+  bottom: 0;
+  transition:
+    opacity 0.1s,
+    visibility 0s;
+}
+
+.talent-panel[hidden] {
+  display: block;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.1s,
+    visibility 0s 0.1s;
+}
+
+.talent-panel > * {
+  position: absolute;
+  margin: 0;
+}
+
+.talent-base {
+  left: 25px;
+  bottom: 212px;
+  width: 452px;
+  height: 86px;
+  background: url("img/ui/storm_ui_ingame_talentpanelbase.png") 0 0 / 452px 200px no-repeat;
+  pointer-events: auto;
+}
+
+/* Whose tree it is, over the top row; not for the streamer's own, which the game shows. */
+.talent-panel[data-own] .talent-owner {
+  display: none;
+}
+
+.talent-owner {
+  left: 30px;
+  bottom: calc(387px + (var(--rows, 1) - 1) * 86px);
+  --h: 20;
+  --top: #cbe8ff;
+  --bottom: #fff;
+  --fx: var(--shadow);
+}
+
+/*
+ * Under the rows the game blurs the screen (GlassBlur: from 7 into the top row down to
+ * the tier buttons, 5 in from the rows' sides). A blur of the video would need a backdrop
+ * filter, which blurs Firefox's text as a blend mode does; a dark glass stands in.
+ */
+.talent-glass {
+  left: 30px;
+  bottom: 237px;
+  width: 442px;
+  height: calc(139px + (var(--rows, 1) - 1) * 86px);
+  background: rgb(9 7 24 / 0.6);
+}
+
+/*
+ * The rows (InGameHeroTalentTreeButtonTemplate, 452 x 92): the bottom one 7 into the
+ * base, each 6 into the one under it.
+ */
+.talent-rows {
+  left: 25px;
+  bottom: 291px;
+  padding: 0;
+  list-style: none;
+}
+
+.talent-row {
+  position: absolute;
+  left: 0;
+  bottom: calc(var(--slot) * 86px);
+  width: 452px;
+  height: 92px;
+  background: url("img/ui/storm_ui_ingame_talentpanel_talentavailable.png") 0 0 / 100% 100%;
+  pointer-events: auto;
+}
+
+.talent-row > * {
+  position: absolute;
+}
+
+.talent-row[data-state="picked"] {
+  background-image: url("img/ui/storm_ui_ingame_talentpanel_talentselected.png");
+}
+
+.talent-row[data-state="unavailable"] {
+  background-image: url("img/ui/storm_ui_ingame_talentpanel_talentunavailable.png");
+}
+
+.talent-row[data-state="available"]:hover {
+  background-image: url("img/ui/storm_ui_ingame_talentpanel_talentdown.png");
+}
+
+/* The icon (52 x 52, HUD_BTN_BG_Ability_AlphaMask) in its frame (55 x 61, 17 in). */
+.talent-row-icon {
+  left: 18.5px;
+  top: 20px;
+  width: 52px;
+  height: 52px;
+  mask: url("img/ui/hud_btn_bg_ability_alphamask.png") 0 0 / 100% 100%;
+}
+
+.talent-row-frame {
+  left: 17px;
+  top: 15.5px;
+  width: 55px;
+  height: 61px;
+  background: url("img/ui/storm_ui_talentborder.png") 0 0 / 100% 100%;
+}
+
+.talent-row[data-state="unavailable"] .talent-row-frame {
+  background-image: url("img/ui/storm_ui_talentborder_unavailable.png");
+}
+
+/* IngameTalentName: 18 units, cbe8ff to white; up to the hotkey frame. */
+.talent-row-name {
+  left: 77px;
+  top: 16.5px;
+  max-width: 270px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  --h: 18;
+  --top: #cbe8ff;
+  --bottom: #fff;
+  --fx: var(--shadow);
+}
+
+/* IngameTalentDescription: 15 units of the standard font in 7999f5, two lines at most. */
+.talent-row-short {
+  left: 77px;
+  top: 39px;
+  right: 15px;
+  font: 400 15px / 1.2 "Metronic", sans-serif;
+  color: #7999f5;
+  text-shadow: 1px 1px 0 rgb(0 0 0 / 0.75);
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+}
+
+/* A talent that cannot be picked reads in the styles' disabledcolor, 6f638d. */
+.talent-row[data-state="unavailable"] .talent-row-name {
+  --top: #6f638d;
+  --bottom: #6f638d;
+}
+
+.talent-row[data-state="unavailable"] .talent-row-short,
+.talent-row[data-state="unavailable"] .talent-row-short span {
+  color: #6f638d !important;
+}
+
+.talent-row[data-state="unavailable"] .talent-row-icon {
+  filter: grayscale(0.6) brightness(0.6);
+}
+
+/* The hotkey frame: 5 + 2 down from the row's top, 7 + 2 in from its right. */
+.talent-row .hotkey {
+  position: absolute;
+  right: 9px;
+  top: 7px;
+}
+
+/*
+ * The tier buttons (HeroTalentTierButtonTemplate, 76 x 76): the first 26 units into the
+ * base and 4 down from its top, each 54 right of the one before. A button takes the
+ * pointer over its HitTestFrame, 20 in from the sides and 19 from the top and bottom.
+ */
+.talent-tiers {
+  left: 0;
+  bottom: 0;
+}
+
+.talent-tier {
+  position: absolute;
+  left: calc(71px + var(--tier) * 54px);
+  bottom: 237px;
+  width: 36px;
+  height: 38px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.talent-tier::before {
+  content: "";
+  position: absolute;
+  left: -20px;
+  top: -19px;
+  width: 76px;
+  height: 76px;
+  background: url("img/ui/storm_ui_ingame_shop_shopbuttonnormal.png") 0 0 / 100% 100%;
+}
+
+.talent-tier[data-state="open"]::before {
+  background-image: url("img/ui/storm_ui_ingame_shop_shopbuttonavailable.png");
+}
+
+.talent-tier[data-state="shown"]::before {
+  background-image: url("img/ui/storm_ui_ingame_shop_shopbuttonselected.png");
+}
+
+.talent-tier:not([data-state="shown"]):hover::before {
+  background-image: url("img/ui/storm_ui_ingame_shop_shopbuttonhover.png");
+}
+
+/* The picked talent's icon (47 x 47, masked), in place of the level. */
+.talent-tier img {
+  position: absolute;
+  left: -5.5px;
+  top: -4.5px;
+  width: 47px;
+  height: 47px;
+  mask: url("img/ui/hud_btn_bg_ability_alphamask.png") 0 0 / 100% 100%;
+}
+
+/* Storm_Talents_TalentTierLabel_Small: 18 units in 4e3f75, white on the tier shown. */
+.talent-tier-level {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  --h: 18;
+  --top: #4e3f75;
+}
+
+.talent-tier[data-state="shown"] .talent-tier-level {
+  --top: #cbe8ff;
+  --bottom: #fff;
+}
+
+.talent-tier[data-state="open"] .talent-tier-level {
+  --top: #a682dc;
+}
+
+/*
+ * The hotkey frame (HeroAbilHotkeyFrameTemplate): a nine-slice border 34 units high, the
+ * label (HeroSelectPanelHotkeyLabel, 16 units) 7 in from its right, the arrow or quest
+ * mark before it in a 32-unit shim, else a 10-unit one.
+ */
+.hotkey {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  box-sizing: border-box;
+  height: 34px;
+  padding: 0 7px 0 8px;
+  border: 0 solid;
+  border-image: url("img/ui/storm_ui_heroselect_customizepanel_hotkeyborder_ability.png") 10 fill / 10px;
+}
+
+.hotkey[data-mark] {
+  padding-left: 30px;
+}
+
+.hotkey-label {
+  font: 700 16px / 1 "Metronic", sans-serif;
+  color: #7999f5;
+  text-shadow: 1px 1px 0 rgb(0 0 0 / 0.75);
+}
+
+.hotkey[data-look="heroic"] {
+  border-image-source: url("img/ui/storm_ui_heroselect_customizepanel_hotkeyborder_heroic.png");
+}
+.hotkey[data-look="heroic"] .hotkey-label {
+  color: #bda15a;
+}
+
+.hotkey[data-look="passive"] {
+  border-image-source: url("img/ui/storm_ui_heroselect_customizepanel_hotkeyborder_passive.png");
+}
+.hotkey[data-look="passive"] .hotkey-label {
+  color: #5abdab;
+}
+
+.hotkey[data-look="active"] {
+  border-image-source: url("img/ui/storm_ui_heroselect_customizepanel_hotkeyborder_active.png");
+}
+.hotkey[data-look="active"] .hotkey-label {
+  color: #da5f9c;
+}
+
+.hotkey i {
+  display: none;
+  position: absolute;
+  left: 7px;
+  top: 6px;
+  width: 22px;
+  height: 22px;
+  background: center / contain no-repeat;
+}
+
+.hotkey[data-mark="upgrade"] i {
+  display: block;
+  background-image: url("img/ui/storm_ui_heroselect_customizepanel_abilityframe_traitupgradearrow.png");
+  filter: url("#arrow-ability");
+}
+.hotkey[data-look="heroic"][data-mark="upgrade"] i {
+  filter: url("#arrow-heroic");
+}
+.hotkey[data-look="passive"][data-mark="upgrade"] i {
+  filter: url("#arrow-passive");
+}
+.hotkey[data-look="active"][data-mark="upgrade"] i {
+  filter: url("#arrow-active");
+}
+
+.hotkey[data-mark="quest"] i {
+  display: block;
+  background-image: url("img/ui/storm_ui_ingame_talentpanel_upgrade_quest_icon.png");
+}
+
+/* An ability's tooltip: as wide as a talent's, its hotkey frame right of its name. */
+.tooltip[data-kind="ability"] {
+  width: 450px;
+  padding: 18px 18px 13px;
+}
+
+.tooltip[data-kind="ability"] .tooltip-name {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+/* The cost and cooldown lines, in the light blue of the game's StandardTooltipDetails. */
+.tooltip-lines:empty {
+  display: none;
+}
+
+.tooltip-line {
+  margin: 6px 0 0 1px;
+  font: 400 18px / normal "Metronic", sans-serif;
+  color: #bfd4fd;
+  text-shadow: 1px 1px 0 rgb(0 0 0 / 0.75);
+}
+
+/* Each further ability of a key (both heroics before one is picked). */
+.tooltip-more {
+  margin-top: 18px;
+  white-space: nowrap;
+  text-shadow: none;
+}
+
+/*
+ * The quest column of the scoreboard's Talents tab: the hero's built-in quests
+ * (UnitStatusBaselineQuestIcon, 68 x 68), centred under the quest header; a second one 20
+ * units into the first.
+ */
+.row-quests {
+  left: 0;
+  top: 0;
+}
+
+.panel[data-tab="stats"] .row-quests {
+  display: none;
+}
+
+.quest-slot {
+  position: absolute;
+  left: 431px;
+  top: 0;
+  width: 68px;
+  height: 68px;
+}
+
+.row-quests:has(> :nth-child(2)) .quest-slot:first-child {
+  left: 407px;
+}
+
+.quest-slot + .quest-slot {
+  left: 455px;
+}
+
+.quest-slot::before,
+.quest-slot::after {
+  content: "";
+  position: absolute;
+}
+
+.quest-slot::before {
+  left: 11px;
+  top: 11px;
+  width: 46px;
+  height: 46px;
+  background: url("img/ui/storm_ui_ingame_leader_talent_bg.png");
+  filter: url("#tint-ally");
+}
+
+.row[data-side="enemy"] .quest-slot::before {
+  filter: url("#tint-enemy");
+}
+
+.quest-slot::after {
+  inset: 0;
+  background: url("img/ui/storm_ui_ingame_leader_talent_unavailable.png");
+}
+
+.quest-slot img {
+  position: absolute;
+  left: 14px;
+  top: 14px;
+  width: 40px;
+  height: 40px;
+}

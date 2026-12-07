@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Talent Peek</title>
+    <link rel="stylesheet" href="scoreboard.css" />
+    <link rel="stylesheet" href="overlay.css" />
+    <script type="module" src="overlay.js"></script>
+  </head>
+  <body>
+    <!--
+      The extension's video overlay: it lies over the stream, and over the game's own HUD
+      in it lie zones that draw nothing and answer the pointer. The screen is the video's
+      16:9 rectangle; everything in it is in the game's layout units, scaled by its height
+      over 1200 as the game scales its UI.
+    -->
+    <main class="stage">
+      <div class="screen">
+        <!-- The command card, centred at the bottom: the ability buttons and the mount. -->
+        <div class="hud hud-bottom">
+          <div class="zone zone-ability" data-key="Q" hidden></div>
+          <div class="zone zone-ability" data-key="W" hidden></div>
+          <div class="zone zone-ability" data-key="E" hidden></div>
+          <div class="zone zone-ability" data-key="R" hidden></div>
+          <div class="zone zone-ability" data-key="D" hidden></div>
+          <div class="zone zone-mount" data-key="Z" hidden></div>
+        </div>
+
+        <!-- The portrait in the bottom left corner, and the talent panel it opens. -->
+        <div class="hud hud-left">
+          <section class="talent-panel" aria-label="Talents" hidden>
+            <p class="t talent-owner"></p>
+            <div class="talent-glass"></div>
+            <div class="talent-base"></div>
+            <ol class="talent-rows"></ol>
+            <div class="talent-tiers" role="toolbar" aria-label="Talent tiers"></div>
+          </section>
+          <button class="zone zone-portrait" type="button" aria-label="Talents" hidden></button>
+        </div>
+
+        <!-- The score at the top: the scoreboard. -->
+        <div class="hud hud-top">
+          <button class="zone zone-score" type="button" aria-label="Scoreboard"></button>
+        </div>
+
+        <!--
+          The game's leader panel (the Tab screen), rebuilt from HeroLeaderPanel.StormLayout.
+          The panel is 1362 x 823 layout units, centred on the screen.
+        -->
+        <section class="panel" data-tab="stats" aria-label="Scoreboard" hidden>
+          <div class="glass"></div>
+          <div class="backdrop"></div>
+          <div class="hex hex-top"></div>
+          <div class="hex hex-bottom"></div>
+
+          <div class="border border-left"></div>
+          <div class="border border-right"></div>
+          <div class="border border-top"></div>
+          <div class="border border-bottom-left"></div>
+          <div class="team-side ally"></div>
+          <div class="border border-bottom-middle"></div>
+          <div class="border border-bottom-right"></div>
+          <div class="team-side enemy"></div>
+
+          <div class="voice" aria-hidden="true"></div>
+          <button class="close" type="button" aria-label="Close"></button>
+
+          <div class="sort" role="toolbar" aria-label="Sort by">
+            <button type="button" data-stat="kills" data-tip="kills" aria-label="Kills"></button>
+            <button type="button" data-stat="assists" data-tip="assists" aria-label="Assists"></button>
+            <button type="button" data-stat="deaths" data-tip="deaths" aria-label="Deaths"></button>
+            <button type="button" data-stat="siegeDamage" data-tip="siegeDamage" aria-label="Siege Damage"></button>
+            <button type="button" data-stat="heroDamage" data-tip="heroDamage" aria-label="Hero Damage"></button>
+            <button type="button" data-stat="healing" data-tip="healing" aria-label="Healing"></button>
+            <button type="button" data-stat="selfHealing" data-tip="selfHealing" aria-label="Self Healing"></button>
+            <button type="button" data-stat="experience" data-tip="experience" aria-label="Experience Contribution"></button>
+          </div>
+
+          <div class="tiers" aria-hidden="true">
+            <i class="quest"></i>
+            <span class="t tier">1</span>
+            <span class="t tier">4</span>
+            <span class="t tier">7</span>
+            <i class="ult-glow"></i>
+            <span class="t tier ult">10</span>
+            <span class="t tier">13</span>
+            <span class="t tier">16</span>
+            <span class="t tier">20</span>
+          </div>
+
+          <ol class="rows"></ol>
+
+          <div class="team ally">
+            <i class="battle"></i>
+            <span class="t kills">0</span>
+            <span class="names">
+              <span class="t team-name"></span>
+              <span class="t team-level"></span>
+            </span>
+          </div>
+          <span class="t vs">VS</span>
+          <div class="team enemy">
+            <i class="battle"></i>
+            <span class="t kills">0</span>
+            <span class="names">
+              <span class="t team-name"></span>
+              <span class="t team-level"></span>
+            </span>
+          </div>
+
+          <nav class="tabs">
+            <button type="button" class="tab tab-stats" data-tab="stats" data-tip="showStats">
+              <span class="t">Stats</span>
+            </button>
+            <button type="button" class="tab tab-talents" data-tab="talents" data-tip="showTalents">
+              <span class="t">Talents</span>
+            </button>
+            <button type="button" class="tab tab-recap" disabled data-tip="showDeathRecap">
+              <span class="t">Recap</span>
+            </button>
+          </nav>
+        </section>
+      </div>
+
+      <!-- The tooltip of whatever the pointer is over; outside the panels, scaled on its own. -->
+      <div class="tooltip" role="tooltip">
+        <p class="t tooltip-name"></p>
+        <div class="tooltip-lines"></div>
+        <p class="tooltip-text"></p>
+      </div>
+    </main>
+
+    <template id="row">
+      <li class="row">
+        <div class="row-bg"></div>
+        <div class="row-line"></div>
+        <div class="band band-1"></div>
+        <div class="band band-2"></div>
+        <div class="band band-3"></div>
+        <div class="row-self"></div>
+        <div class="portrait"><img alt="" /></div>
+        <a class="t hero-name" target="_blank" rel="noopener noreferrer"></a>
+        <a class="t player-name" target="_blank" rel="noopener noreferrer"></a>
+        <div class="row-stats">
+          <span class="t value"></span><span class="t value"></span>
+          <span class="t value"></span><span class="t value"></span>
+          <span class="t value"></span><span class="t value"></span>
+          <span class="t value"></span><span class="t value"></span>
+        </div>
+        <div class="row-quests"></div>
+        <div class="row-talents">
+          <div class="progress"><i></i></div><div class="progress"><i></i></div>
+          <div class="progress"><i></i></div><div class="progress"><i></i></div>
+          <div class="progress"><i></i></div><div class="progress"><i></i></div>
+          <div class="talent"><img alt="" /></div><div class="talent"><img alt="" /></div>
+          <div class="talent"><img alt="" /></div><div class="talent ult"><img alt="" /></div>
+          <div class="talent"><img alt="" /></div><div class="talent"><img alt="" /></div>
+          <div class="talent"><img alt="" /></div>
+        </div>
+      </li>
+    </template>
+  </body>
+</html>

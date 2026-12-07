@@ -1,0 +1,44 @@
+[package]
+name = "hots-data"
+description = "Read Heroes of the Storm's extracted game data and write the texts of its heroes' talents and abilities, numbers computed as the game computes them."
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+authors.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+anyhow.workspace = true
+roxmltree.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+
+[[bin]]
+name = "hero-texts"
+path = "src/main.rs"
+
+[dev-dependencies]
+bolero.workspace = true
+tempfile.workspace = true
+
+[[test]]
+name = "property"
+path = "tests/property/main.rs"
+
+[[test]]
+name = "fuzz"
+path = "tests/fuzz/main.rs"
+
+[[test]]
+name = "integration"
+path = "tests/integration/main.rs"
+
+[[test]]
+name = "corpus"
+path = "tests/corpus/main.rs"

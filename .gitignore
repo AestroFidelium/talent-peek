@@ -16,6 +16,9 @@ secrets/
 /mutants/
 /mutants.out*
 
+# Python's bytecode cache (tools/extension-assets.py).
+__pycache__/
+
 # Profiler output (samply, perf, flamegraph).
 /profile.json*
 /perf.data*

@@ -1,0 +1,272 @@
+// The scoreboard: the game's leader panel (the Tab screen) filled from a snapshot
+// (crates/hots-live/src/snapshot.rs).
+
+import { CATALOG } from "./catalog.js";
+import { colorize, filterSet, tint } from "./filters.js";
+import { baselineQuests } from "./tips.js";
+
+/** The levels a talent tier opens at, as the panel's header shows them. */
+const TIERS = [1, 4, 7, 10, 13, 16, 20];
+
+/**
+ * The columns, in the panel's order. `best` marks the ones whose team-best value glows
+ * (BestValueGrouping Team); `dash` the ones that show a zero as "-" (UseDashForZero).
+ */
+const COLUMNS = [
+  { stat: "kills" },
+  { stat: "assists" },
+  { stat: "deaths" },
+  { stat: "siegeDamage", best: true },
+  { stat: "heroDamage", best: true },
+  { stat: "healing", best: true, dash: true },
+  { stat: "selfHealing", best: true, dash: true },
+  { stat: "experience", best: true },
+];
+
+/** The team colours a Colorize image is mapped between: dark end, light end. */
+const PALETTES = {
+  default: { ally: [49, 132, 255], allyLight: [56, 225, 243], enemy: [219, 0, 64], enemyLight: [255, 110, 152] },
+  colorblind: { ally: [28, 167, 234], allyLight: [37, 223, 255], enemy: [197, 104, 1], enemyLight: [246, 130, 1] },
+};
+
+/** The streamer's row line keeps BottomBorderHighlight's own Color, 8493ff. */
+const SELF_LINE = [132, 147, 255];
+/** The voice button's colour out of a channel, #VoiceChatColor_Default (43366D). */
+const VOICE = [67, 54, 109];
+
+/** 31480 → "31K", 9120 → "9.1K", 1234567 → "1.2M": the cells stay short. */
+const COMPACT = new Intl.NumberFormat("en", { notation: "compact" });
+
+/**
+ * The palette's filters, for CSS `filter: url(#…)`. Colour effects stay filters: a blend
+ * mode (mix- or background-blend-mode) inside the scaled panel makes Firefox draw the whole
+ * panel through a texture, which blurs its text and shifts it by a pixel or two.
+ */
+export function teamFilters(palette) {
+  const p = PALETTES[palette];
+  const white = [255, 255, 255];
+  return filterSet([
+    colorize("colorize-ally", p.ally, p.allyLight),
+    colorize("colorize-enemy", p.enemy, p.enemyLight),
+    colorize("colorize-ally-white", p.ally, white),
+    colorize("colorize-enemy-white", p.enemy, white),
+    tint("tint-ally", p.ally),
+    tint("tint-enemy", p.enemy),
+    tint("tint-self", SELF_LINE),
+    tint("tint-voice", VOICE),
+  ]);
+}
+
+/** `2-Hero-1-11700908` → its Heroes Profile page, or null when there is no account. */
+function profileUrl(name, account) {
+  const match = /^(\d+)-Hero-\d+-(\d+)$/.exec(account ?? "");
+  if (!match || !name) return null;
+  const [, region, id] = match;
+  return `https://www.heroesprofile.com/Player/${encodeURIComponent(name)}/${id}/${region}`;
+}
+
+/**
+ * What the panel shows, from a snapshot and the streamer's index in it (`me`, or
+ * undefined: then the panel takes an observer's view, Blue Team over Red Team).
+ */
+export function view(snapshot, me) {
+  const players = snapshot.p ?? [];
+  const myTeam = me === undefined ? 1 : players[me]?.t;
+  const sideOf = (team) => (team === myTeam ? "ally" : "enemy");
+  const rows = players.map((p, index) => {
+    const x = p.x ?? [];
+    return {
+      index,
+      side: sideOf(p.t),
+      self: index === me,
+      heroId: p.h,
+      hero: CATALOG.heroes[p.h] ?? { name: p.h ?? "", portrait: null },
+      name: p.n ?? "",
+      profile: profileUrl(p.n, p.a),
+      level: p.l ?? 0,
+      talents: (p.tl ?? []).map((id) => ({ id, icon: CATALOG.talents[id] ?? null })),
+      // The quests its hero has without a talent, as the panel's quest column shows them.
+      quests: baselineQuests(p.h, p.tl ?? []),
+      // The snapshot has no solo kills, assists or self healing (yet).
+      stats: {
+        deaths: p.d ?? 0,
+        siegeDamage: x[1] ?? 0,
+        heroDamage: x[0] ?? 0,
+        healing: x[2] ?? 0,
+        experience: x[4] ?? 0,
+      },
+    };
+  });
+  // A team's takedowns are the other team's deaths; its level is its heroes' (they share it).
+  const team = (side) => ({
+    level: Math.max(0, ...rows.filter((r) => r.side === side).map((r) => r.level)),
+    kills: rows.filter((r) => r.side !== side).reduce((sum, r) => sum + r.stats.deaths, 0),
+  });
+  const observer = me === undefined;
+  return {
+    rows,
+    ally: { ...team("ally"), title: observer ? "Blue Team" : "My Team" },
+    enemy: { ...team("enemy"), title: observer ? "Red Team" : "Enemy Team" },
+  };
+}
+
+/**
+ * Sorted by a column, all ten players by it, highest first, whatever their team; unsorted,
+ * allies over enemies. Ties keep allies first, then the snapshot's order.
+ */
+function order(rows, sort) {
+  const value = (r) => (sort ? (r.stats[sort] ?? -1) : 0);
+  const team = (r) => (r.side === "ally" ? 0 : 1);
+  return [...rows].sort((a, b) => value(b) - value(a) || team(a) - team(b) || a.index - b.index);
+}
+
+function bestOf(rows, side, stat) {
+  return Math.max(0, ...rows.filter((r) => r.side === side).map((r) => r.stats[stat] ?? 0));
+}
+
+function link(anchor, url) {
+  if (url) anchor.href = url;
+  else anchor.removeAttribute("href");
+}
+
+/** The hero's name shrinks to fit its 155 units (Options ScaleToPreventTruncation). */
+function fitHeroName(anchor) {
+  anchor.style.removeProperty("--h");
+  const width = anchor.scrollWidth;
+  if (width > 155) anchor.style.setProperty("--h", String((20 * 155) / width));
+}
+
+function fillRow(li, row, model) {
+  const { rows } = model;
+  li.dataset.side = row.side;
+  li.toggleAttribute("data-self", row.self);
+
+  li.querySelector(".portrait").dataset.player = String(row.index);
+  const portrait = li.querySelector(".portrait img");
+  if (row.hero.portrait) portrait.src = row.hero.portrait;
+  else portrait.removeAttribute("src");
+
+  const heroName = li.querySelector(".hero-name");
+  heroName.textContent = row.hero.name;
+  link(heroName, row.profile);
+  fitHeroName(heroName);
+  const playerName = li.querySelector(".player-name");
+  playerName.textContent = row.name;
+  link(playerName, row.profile);
+
+  li.querySelectorAll(".value").forEach((cell, i) => {
+    const { stat, best, dash } = COLUMNS[i];
+    const value = row.stats[stat];
+    cell.textContent = value === undefined || (dash && value === 0) ? "-" : COMPACT.format(value);
+    cell.classList.toggle("best", Boolean(best) && value > 0 && value === bestOf(rows, row.side, stat));
+  });
+
+  // The bars follow the team's level (ScoreValueLink FractionalTeamLevel), whole levels here.
+  const level = model[row.side].level;
+  li.querySelectorAll(".progress").forEach((bar, i) => {
+    const fill = (level - TIERS[i]) / (TIERS[i + 1] - TIERS[i]);
+    bar.style.setProperty("--fill", String(Math.min(1, Math.max(0, fill))));
+  });
+  li.querySelectorAll(".talent").forEach((slot, i) => {
+    const icon = slot.querySelector("img");
+    const talent = row.talents[i];
+    slot.dataset.state = talent ? "picked" : level >= TIERS[i] ? "open" : "locked";
+    if (talent) slot.dataset.talent = talent.id;
+    else delete slot.dataset.talent;
+    const src = talent ? talent.icon : "img/ui/storm_ui_ingame_leader_talent_unselected.png";
+    if (src) icon.src = src;
+    else icon.removeAttribute("src");
+  });
+  li.querySelector(".row-quests").replaceChildren(
+    ...row.quests.slice(0, 2).map((ability) => {
+      const slot = document.createElement("div");
+      slot.className = "quest-slot";
+      slot.dataset.hero = row.heroId;
+      slot.dataset.abilities = ability.id;
+      const icon = document.createElement("img");
+      icon.alt = "";
+      if (ability.icon) icon.src = `img/abilities/${ability.icon}.png`;
+      slot.append(icon);
+      return slot;
+    }),
+  );
+}
+
+function fillTeam(element, team) {
+  element.querySelector(".kills").textContent = String(team.kills);
+  element.querySelector(".team-name").textContent = team.title;
+  element.querySelector(".team-level").textContent = `Level ${team.level}`;
+}
+
+/** Draws `model` (from `view`) into the panel, rows sorted by `sort` (a stat or null). */
+export function render(panel, model, sort) {
+  const list = panel.querySelector(".rows");
+  const template = document.getElementById("row");
+  while (list.children.length < model.rows.length) list.append(template.content.firstElementChild.cloneNode(true));
+  while (list.children.length > model.rows.length) list.lastElementChild.remove();
+  order(model.rows, sort).forEach((row, i) => {
+    const li = list.children[i];
+    li.style.setProperty("--i", String(i));
+    fillRow(li, row, model);
+  });
+  panel.querySelectorAll(".sort button").forEach((button) => {
+    button.setAttribute("aria-pressed", String(button.dataset.stat === sort));
+  });
+  fillTeam(panel.querySelector(".team.ally"), model.ally);
+  fillTeam(panel.querySelector(".team.enemy"), model.enemy);
+}
+
+/** What has a tooltip in the panel: a picked talent, a quest, the buttons the game gives one. */
+export const TIPPED = ".talent[data-talent], .quest-slot, [data-tip]";
+
+/**
+ * The panel's own controls: the sort buttons and the tabs. The sort belongs to the Stats
+ * tab: the Talents tab lists the teams as they are, and back on Stats the sort is there
+ * again. `changed` is called after each change, to draw the panel again.
+ */
+export class Scoreboard {
+  constructor(panel, { sort = null, tab = "stats", changed }) {
+    this.panel = panel;
+    this.sort = sort;
+    this.model = null;
+    this.changed = changed;
+    panel.dataset.tab = tab;
+    panel.querySelectorAll(".sort button").forEach((button) => {
+      button.addEventListener("click", () => {
+        this.sort = this.sort === button.dataset.stat ? null : button.dataset.stat;
+        this.draw();
+      });
+    });
+    panel.querySelectorAll(".tab[data-tab]").forEach((button) => {
+      button.addEventListener("click", () => {
+        panel.dataset.tab = button.dataset.tab;
+        this.draw();
+      });
+    });
+    panel.querySelector(".close").addEventListener("click", () => this.hide());
+  }
+
+  get shown() {
+    return !this.panel.hidden;
+  }
+
+  show() {
+    this.panel.hidden = false;
+  }
+
+  hide() {
+    this.panel.hidden = true;
+  }
+
+  /** Draws `model` (from `view`). */
+  update(model) {
+    this.model = model;
+    this.draw();
+  }
+
+  draw() {
+    if (!this.model) return;
+    render(this.panel, this.model, this.panel.dataset.tab === "stats" ? this.sort : null);
+    this.changed?.();
+  }
+}

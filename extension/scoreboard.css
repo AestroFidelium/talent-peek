@@ -1,0 +1,1114 @@
+/*
+ * The game's leader panel, HeroLeaderPanel.StormLayout. Numbers are the game's layout
+ * units as `cargo run -- panelgeom HeroLeaderPanel/HeroLeaderPanelTemplate 1362 823`
+ * (hots_ui_template) solves them: one unit is one CSS pixel here, and the panel is
+ * scaled by the screen's height over 1200, as the game scales its UI.
+ */
+
+@font-face {
+  font-family: "Metronic";
+  src: url("fonts/MetronicforBlizzard-Bold.otf") format("opentype");
+  font-weight: 700;
+}
+
+/* The standard font, the tooltips' text (StandardFontGroup). */
+@font-face {
+  font-family: "Metronic";
+  src: url("fonts/MetronicforBlizzard.otf") format("opentype");
+  font-weight: 400;
+}
+
+/* Team colours: ColorSpecData.xml, ColorAllianceUI{Ally,Enemy} and Alliance{Ally,Enemy}Light. */
+:root {
+  --ally: rgb(49 132 255);
+  --ally-light: rgb(56 225 243);
+  --enemy: rgb(219 0 64);
+  --enemy-light: rgb(255 110 152);
+  --k: 0.9;
+}
+
+/* The game's colour-blind option ("…Colorblind" in the same file). */
+:root[data-palette="colorblind"] {
+  --ally: rgb(28 167 234);
+  --ally-light: rgb(37 223 255);
+  --enemy: rgb(197 104 1);
+  --enemy-light: rgb(246 130 1);
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: transparent;
+}
+
+.stage {
+  position: fixed;
+  inset: 0;
+}
+
+.panel {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 1362px;
+  height: 823px;
+  transform: translate(-50%, -50%) scale(var(--k));
+  /* ToggleVisibility: a 0.1 s fade while the panel settles 15 units down into place. */
+  transition:
+    opacity 0.1s,
+    translate 0.1s;
+}
+
+.panel[hidden] {
+  display: block;
+  opacity: 0;
+  translate: 0 calc(-15px * var(--k));
+  pointer-events: none;
+}
+
+.panel > *,
+.row > *,
+.tabs > * {
+  position: absolute;
+  box-sizing: border-box;
+}
+
+.panel button {
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.panel button:disabled {
+  cursor: default;
+}
+
+/* Text. A Storm style is a size, a top-to-bottom gradient and its flags. */
+
+/* The game sizes a label to the font's ascent plus descent (1.269 em), as `normal` does. */
+.t {
+  font: 700 calc(var(--h) * 1px) / normal "Metronic", sans-serif;
+  white-space: nowrap;
+  color: transparent;
+  /* Over the line of text (1.269 em), centred, not over a taller box around it. */
+  background: linear-gradient(var(--top), var(--bottom, var(--top))) center / 100%
+    calc(var(--h) * 1.269px) no-repeat;
+  background-clip: text;
+  -webkit-background-clip: text;
+  filter: var(--fx, none);
+  text-decoration: none;
+}
+
+/*
+ * The Shadow flag: one unit down and right, in black. The styles' Glow flag is left
+ * out: on the game's screen there is no halo around a glowing label at all.
+ */
+.t {
+  --shadow: drop-shadow(1px 1px 0 rgb(0 0 0 / 0.75));
+}
+
+/* Background and frame. */
+
+.glass,
+.backdrop {
+  left: 0;
+  top: 0;
+  width: 1362px;
+  height: 818px;
+  mask: url("img/ui/storm_ui_ingame_leader_background_mask.png") 0 0 / 100% 100%;
+}
+
+/* GlassBlur, BlurAmount .8: whatever is behind the panel, blurred. */
+.glass {
+  backdrop-filter: blur(8px);
+}
+
+.backdrop {
+  background: url("img/ui/storm_ui_ingame_leader_background.png") 0 0 / 100% 100%;
+}
+
+.hex {
+  left: 13px;
+  width: 1336px;
+  height: 468px;
+  background: url("img/ui/storm_ui_ingame_leader_backgroundhex.png");
+}
+
+.hex-top {
+  top: 0;
+  opacity: 0.784;
+}
+
+.hex-bottom {
+  top: 350px;
+  transform: scale(-1, -1);
+}
+
+.border-left,
+.border-right {
+  top: 0;
+  width: 20px;
+  height: 771px;
+  background: url("img/ui/storm_ui_ingame_leader_background_verticalborder.png") 0 0 / 100%
+    100%;
+}
+
+.border-left {
+  left: 0;
+}
+
+.border-right {
+  left: 1342px;
+  transform: scaleX(-1);
+}
+
+.border-top {
+  left: 20px;
+  top: 0;
+  width: 1322px;
+  height: 16px;
+  background: url("img/ui/storm_ui_ingame_leader_background_horizontalborder.png") 0 0 / 100%
+    100%;
+}
+
+.border-bottom-left,
+.border-bottom-right {
+  top: 771px;
+  width: 380px;
+  height: 52px;
+  background: url("img/ui/storm_ui_ingame_leader_background_horizontalborder_bottom.png");
+}
+
+.border-bottom-left {
+  left: 0;
+}
+
+.border-bottom-right {
+  left: 982px;
+  transform: scaleX(-1);
+}
+
+.border-bottom-middle {
+  left: 380px;
+  top: 800px;
+  width: 602px;
+  height: 16px;
+  background: url("img/ui/storm_ui_ingame_leader_background_bottomborder.png") 0 0 / 100% 100%;
+}
+
+.team-side {
+  top: 791px;
+  width: 368px;
+  height: 32px;
+  background: url("img/ui/storm_ui_ingame_leader_background_teamside.png");
+}
+
+.team-side.ally {
+  left: 0;
+  filter: url("#colorize-ally-white");
+}
+
+.team-side.enemy {
+  left: 994px;
+  transform: scaleX(-1);
+  filter: url("#colorize-enemy-white");
+}
+
+/*
+ * The voice channel button with no channel to join (Try mode): its base tinted #43366D.
+ * The "None" state's alpha 127 does not apply there: the game draws it opaque.
+ */
+.voice {
+  left: 63px;
+  top: 21px;
+  width: 48px;
+  height: 48px;
+}
+
+.voice::before,
+.voice::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.voice::before {
+  background: url("img/ui/storm_ui_vc_widget_button_base.png");
+  filter: url("#tint-voice");
+}
+
+.voice::after {
+  top: 1px;
+  background: url("img/ui/storm_ui_vc_voice_player_exited.png") center / auto 48px no-repeat;
+}
+
+.close {
+  left: 1289px;
+  top: 10px;
+  width: 60px;
+  height: 38px;
+}
+
+.panel .close {
+  background: url("img/ui/storm_heroselect_customize_closebutton_normal.png");
+}
+
+.panel .close:hover {
+  background-image: url("img/ui/storm_heroselect_customize_closebutton_hover.png");
+}
+
+.panel .close:active {
+  background-image: url("img/ui/storm_heroselect_customize_closebutton_down.png");
+}
+
+/* Stats header: the sort buttons. */
+
+.sort {
+  left: 0;
+  top: 0;
+}
+
+.sort button {
+  position: absolute;
+  top: 10px;
+  width: 60px;
+  height: 62px;
+}
+
+.sort button::before,
+.sort button::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+}
+
+/* The icon, 12 units above the button's bottom. */
+.sort button::before {
+  top: 18px;
+  width: 32px;
+  height: 32px;
+  margin-left: -16px;
+  background: var(--icon);
+}
+
+.sort button:hover::before {
+  background: var(--hover);
+}
+
+.sort button[aria-pressed="true"]::before {
+  background: var(--active);
+}
+
+/* The arrow under it: Filter_On on the column the rows are sorted by. */
+.sort button::after {
+  top: 39px;
+  width: 40px;
+  height: 36px;
+  margin-left: -20px;
+  background: url("img/ui/storm_ui_ingame_leader_filter_off.png");
+}
+
+.sort button[aria-pressed="true"]::after {
+  background: url("img/ui/storm_ui_ingame_leader_filter_on.png");
+}
+
+.sort [data-stat="kills"] {
+  left: 460px;
+  --icon: url("img/ui/storm_ui_scorescreen_icon_kill.png");
+  --hover: url("img/ui/storm_ui_scorescreen_icon_kill_hover.png");
+  --active: url("img/ui/storm_ui_scorescreen_icon_kill_active.png");
+}
+
+.sort [data-stat="assists"] {
+  left: 520px;
+  --icon: url("img/ui/storm_ui_scorescreen_icon_assist.png");
+  --hover: url("img/ui/storm_ui_scorescreen_icon_assist_hover.png");
+  --active: url("img/ui/storm_ui_scorescreen_icon_assist_active.png");
+}
+
+.sort [data-stat="deaths"] {
+  left: 580px;
+  --icon: url("img/ui/storm_ui_scorescreen_icon_death.png");
+  --hover: url("img/ui/storm_ui_scorescreen_icon_death_hover.png");
+  --active: url("img/ui/storm_ui_scorescreen_icon_death_active.png");
+}
+
+.sort [data-stat="siegeDamage"],
+.sort [data-stat="heroDamage"],
+.sort [data-stat="healing"],
+.sort [data-stat="selfHealing"],
+.sort [data-stat="experience"] {
+  width: 120px;
+}
+
+.sort [data-stat="siegeDamage"] {
+  left: 640px;
+  --icon: url("img/ui/storm_ui_scorescreen_icon_siegedamage.png");
+  --hover: url("img/ui/storm_ui_scorescreen_icon_siegedamage_hover.png");
+  --active: url("img/ui/storm_ui_scorescreen_icon_siegedamage_active.png");
+}
+
+.sort [data-stat="heroDamage"] {
+  left: 760px;
+  --icon: url("img/ui/storm_ui_scorescreen_icon_herodamage.png");
+  --hover: url("img/ui/storm_ui_scorescreen_icon_herodamage_hover.png");
+  --active: url("img/ui/storm_ui_scorescreen_icon_herodamage_active.png");
+}
+
+.sort [data-stat="healing"] {
+  left: 880px;
+  --icon: url("img/ui/storm_ui_scorescreen_icon_healedandabsorbed.png");
+  --hover: url("img/ui/storm_ui_scorescreen_icon_healedandabsorbed_hover.png");
+  --active: url("img/ui/storm_ui_scorescreen_icon_healedandabsorbed_active.png");
+}
+
+.sort [data-stat="selfHealing"] {
+  left: 1000px;
+  --icon: url("img/ui/storm_ui_scorescreen_icon_selfhealingshielding.png");
+  --hover: url("img/ui/storm_ui_scorescreen_icon_selfhealingshielding_hover.png");
+  --active: url("img/ui/storm_ui_scorescreen_icon_selfhealingshielding_active.png");
+}
+
+.sort [data-stat="experience"] {
+  left: 1120px;
+  --icon: url("img/ui/storm_ui_scorescreen_icon_xpcontribution.png");
+  --hover: url("img/ui/storm_ui_scorescreen_icon_xpcontribution_hover.png");
+  --active: url("img/ui/storm_ui_scorescreen_icon_xpcontribution_active.png");
+}
+
+/* Talents header: the tier levels. */
+
+.tiers {
+  left: 0;
+  top: 0;
+}
+
+.tiers > * {
+  position: absolute;
+}
+
+.quest {
+  left: 455px;
+  top: 23px;
+  width: 48px;
+  height: 48px;
+  background: url("img/ui/storm_ui_hud_log_icon_quest.png") 0 0 / 100% 100%;
+}
+
+/* Storm_LeaderTalentHeader, and Storm_LeaderTalentUltHeader over the heroic tier. */
+.tier {
+  top: 25px;
+  width: 100px;
+  height: 45px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  --h: 22;
+  --top: #dcd4ff;
+  --bottom: #fff;
+}
+
+.tier.ult {
+  --top: #fff799;
+}
+
+/*
+ * UltGlowImage behind the heroic tier: the texture's alpha (at most 71) in ff7200, which
+ * the game adds. Drawn over normally instead, with the panel's colour there (#190c32)
+ * folded into ff7200, so the sum comes out within a few levels; a blend mode would blur
+ * the panel in Firefox (see teamFilters in scoreboard.js).
+ */
+.ult-glow {
+  left: 856.5px;
+  top: 25px;
+  width: 45px;
+  height: 45px;
+  background: rgb(255 126 50);
+  mask: url("img/ui/storm_ui_glues_ranked_portrait_backgroundtiles_glow.png") 0 0 / 100% 100%;
+}
+
+.tier:nth-of-type(1) {
+  left: 530px;
+}
+.tier:nth-of-type(2) {
+  left: 630px;
+}
+.tier:nth-of-type(3) {
+  left: 730px;
+}
+.tier:nth-of-type(4) {
+  left: 830px;
+}
+.tier:nth-of-type(5) {
+  left: 930px;
+}
+.tier:nth-of-type(6) {
+  left: 1030px;
+}
+.tier:nth-of-type(7) {
+  left: 1130px;
+}
+
+.panel[data-tab="stats"] .tiers,
+.panel[data-tab="talents"] .sort {
+  display: none;
+}
+
+/* Player rows. */
+
+.rows,
+.tabs {
+  left: 0;
+  top: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* PlayerFrame0 at (14, 77), each next one 57 units lower (#PlayerFrameVerticalGap -11). */
+.row {
+  position: absolute;
+  left: 14px;
+  top: calc(77px + var(--i) * 57px);
+  width: 1330px;
+  height: 68px;
+  --side: var(--ally);
+  --side-light: var(--ally-light);
+}
+
+.row[data-side="enemy"] {
+  --side: var(--enemy);
+  --side-light: var(--enemy-light);
+}
+
+/* The empty images at alpha 10 that band the row behind its columns. */
+.band {
+  top: 6px;
+  height: 56px;
+  background: rgb(255 255 255 / 0.039);
+}
+
+.band-1 {
+  left: 63px;
+  width: 378px;
+}
+
+.band-2 {
+  left: 636px;
+  width: 220px;
+}
+
+.band-3 {
+  left: 1226px;
+  width: 94px;
+}
+
+/* PlayerBG, a nine-slice coloured in the row's team colours. */
+.row-bg,
+.row-self {
+  left: 36px;
+  top: 0;
+  width: 1286px;
+  height: 68px;
+  border: 0 solid transparent;
+  border-image-repeat: stretch;
+}
+
+.row-bg {
+  border-image-source: url("img/ui/storm_ui_scorescreen_playerbg.png");
+  border-image-slice: 0 0 0 20 fill;
+  border-image-width: 0 0 0 20px;
+  filter: url("#colorize-ally");
+}
+
+.row[data-side="enemy"] .row-bg {
+  filter: url("#colorize-enemy");
+}
+
+/* The streamer's row. */
+/*
+ * PlayerBG_Gold's caps are 32 | 32 (its middle 16 texels, the bright hump, stretched):
+ * the export lost the game's insets, so they were fitted to the game's screen, where this
+ * cut matches the frame's top and bottom lines and narrower caps do not.
+ */
+.row-self {
+  display: none;
+  border-image-source: url("img/ui/storm_ui_scorescreen_playerbg_gold.png");
+  border-image-slice: 0 32 0 32 fill;
+  border-image-width: 0 32px 0 32px;
+}
+
+.row[data-self] .row-self {
+  display: block;
+}
+
+/*
+ * BottomBorderHighlight: a white nine-slice (at most alpha 25) tinted with the team
+ * colour, or #8493ff on the streamer's row. border-image, not a mask: Firefox has no
+ * mask-border.
+ */
+.row-line {
+  left: 10px;
+  top: 60px;
+  width: 1302px;
+  height: 2px;
+  border: 0 solid transparent;
+  border-image: url("img/ui/storm_ui_scorescreen_playerbg_horizontalline.png") 0 102 0 90 fill /
+    0 102px 0 90px stretch;
+  filter: url("#tint-ally");
+}
+
+.row[data-side="enemy"] .row-line {
+  filter: url("#tint-enemy");
+}
+
+.row[data-self] .row-line {
+  filter: url("#tint-self");
+}
+
+.portrait {
+  left: 53px;
+  top: 6px;
+  width: 100px;
+  height: 56px;
+  mask: url("img/ui/storm_ui_ingame_leader_scoreinset_portraitfade.png") 0 0 / 100% 100%;
+}
+
+.portrait img {
+  display: block;
+  width: 100px;
+  height: 56px;
+}
+
+.hero-name {
+  left: 163px;
+  top: 10px;
+  max-width: 155px;
+  height: 29px;
+  display: flex;
+  align-items: center;
+  --h: 20;
+  --top: #d4e6ff;
+  --bottom: #fff;
+}
+
+.player-name {
+  left: 163px;
+  top: 35px;
+  max-width: 230px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  --h: 15;
+  --top: #548df5;
+  --bottom: #7facff;
+  --fx: var(--shadow);
+}
+
+.row[data-side="enemy"] .hero-name {
+  --top: #ffd4d7;
+}
+
+.row[data-side="enemy"] .player-name {
+  --top: #e37d7d;
+  --bottom: #f49d9d;
+}
+
+.row[data-self] .hero-name {
+  --top: #c3ffa8;
+}
+
+.row[data-self] .player-name {
+  --top: #8ef047;
+  --bottom: #d5ffaf;
+}
+
+a.t[href]:hover {
+  text-decoration: underline;
+  text-decoration-color: currentcolor;
+}
+
+/* Stats: one label per sort column, centred in it. */
+
+.row-stats {
+  left: 0;
+  top: 0;
+}
+
+.value {
+  position: absolute;
+  top: 4px;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  --h: 20;
+  --top: #548df5;
+  --bottom: #7facff;
+  --fx: var(--shadow);
+}
+
+.row[data-side="enemy"] .value {
+  --top: #e37d7d;
+  --bottom: #f49d9d;
+}
+
+/* The team's best in a column. */
+.value.best {
+  --top: #d4e6ff;
+  --bottom: #fff;
+}
+
+/* Both ends: the enemy rule above would otherwise keep its pink bottom. */
+.row[data-side="enemy"] .value.best {
+  --top: #ffd4d7;
+  --bottom: #fff;
+}
+
+.value:nth-child(1) {
+  left: 446px;
+  width: 60px;
+}
+.value:nth-child(2) {
+  left: 506px;
+  width: 60px;
+}
+.value:nth-child(3) {
+  left: 566px;
+  width: 60px;
+}
+.value:nth-child(4) {
+  left: 626px;
+  width: 120px;
+}
+.value:nth-child(5) {
+  left: 746px;
+  width: 120px;
+}
+.value:nth-child(6) {
+  left: 866px;
+  width: 120px;
+}
+.value:nth-child(7) {
+  left: 986px;
+  width: 120px;
+}
+.value:nth-child(8) {
+  left: 1106px;
+  width: 120px;
+}
+
+/* Talents: one slot per tier under its level, the team's progress between them. */
+
+.row-talents {
+  left: 0;
+  top: 0;
+}
+
+.panel[data-tab="stats"] .row-talents,
+.panel[data-tab="talents"] .row-stats {
+  display: none;
+}
+
+.row-talents > * {
+  position: absolute;
+}
+
+/* Tier centres, row-relative: 566, 666, …, 1166. */
+.progress {
+  top: 5.5px;
+  width: 100px;
+  height: 57px;
+}
+
+.progress i {
+  display: block;
+  width: calc(var(--fill, 0) * 100%);
+  height: 100%;
+  opacity: 0.196;
+  background: url("img/ui/storm_ui_ingame_leader_progressbar.png") 0 0 / 100% 100%;
+}
+
+.row[data-side="enemy"] .progress i {
+  background-image: url("img/ui/storm_ui_ingame_leader_progressbar_red.png");
+}
+
+.progress:nth-child(1) {
+  left: 566px;
+}
+.progress:nth-child(2) {
+  left: 666px;
+}
+.progress:nth-child(3) {
+  left: 766px;
+}
+.progress:nth-child(4) {
+  left: 866px;
+}
+.progress:nth-child(5) {
+  left: 966px;
+}
+.progress:nth-child(6) {
+  left: 1066px;
+}
+
+.talent {
+  top: 0;
+  width: 68px;
+  height: 68px;
+}
+
+.talent:nth-child(7) {
+  left: 532px;
+}
+.talent:nth-child(8) {
+  left: 632px;
+}
+.talent:nth-child(9) {
+  left: 732px;
+}
+.talent:nth-child(10) {
+  left: 832px;
+}
+.talent:nth-child(11) {
+  left: 932px;
+}
+.talent:nth-child(12) {
+  left: 1032px;
+}
+.talent:nth-child(13) {
+  left: 1132px;
+}
+
+/* IconBackgroundImage under the icon, IconBorderImage over it. */
+.talent::before,
+.talent::after {
+  content: "";
+  position: absolute;
+}
+
+/*
+ * The background is the one part of a slot that takes the row's colour (the border and
+ * icon IgnoreParentColor): it is multiplied by the team colour, as the game's screen shows.
+ */
+.talent::before {
+  left: 11px;
+  top: 11px;
+  width: 46px;
+  height: 46px;
+  background: url("img/ui/storm_ui_ingame_leader_talent_bg.png");
+  filter: url("#tint-ally");
+  opacity: 0.392;
+}
+
+.row[data-side="enemy"] .talent::before {
+  filter: url("#tint-enemy");
+}
+
+.talent::after {
+  inset: 0;
+  background: url("img/ui/storm_ui_ingame_leader_talent_unavailable.png");
+}
+
+.talent.ult::after {
+  background-image: url("img/ui/storm_ui_ingame_leader_ultimate_unavailable.png");
+}
+
+.talent img {
+  position: absolute;
+  left: 14px;
+  top: 14px;
+  width: 40px;
+  height: 40px;
+  visibility: hidden;
+}
+
+.talent:is([data-state="open"], [data-state="picked"])::before {
+  opacity: 1;
+}
+
+.talent:is([data-state="open"], [data-state="picked"])::after {
+  background-image: url("img/ui/storm_ui_ingame_leader_talent_available.png");
+}
+
+.talent.ult:is([data-state="open"], [data-state="picked"])::after {
+  background-image: url("img/ui/storm_ui_ingame_leader_talent_available_ult.png");
+}
+
+.talent:is([data-state="open"], [data-state="picked"]) img {
+  visibility: visible;
+}
+
+/* Team totals under the rows. */
+
+.team {
+  top: 699px;
+  height: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  --side: var(--ally);
+  --side-light: var(--ally-light);
+}
+
+.team.ally {
+  right: calc(1362px - 478px);
+  flex-direction: row-reverse;
+}
+
+.team.enemy {
+  left: 876px;
+  --side: var(--enemy);
+  --side-light: var(--enemy-light);
+}
+
+.team.enemy .kills {
+  margin-left: 2px;
+}
+
+/* Measured on the game's screen: the anchors alone leave these 2 units off. */
+.team.ally .kills {
+  margin-right: 2px;
+}
+
+.team .battle {
+  flex: none;
+  width: 37px;
+  height: 34px;
+  background: url("img/ui/storm_ui_scorescreen_icon_kills_blue.png");
+  filter: url("#colorize-ally");
+}
+
+.team.enemy .battle {
+  background-image: url("img/ui/storm_ui_scorescreen_icon_kills_red.png");
+  filter: url("#colorize-enemy");
+}
+
+/* Colorize: lightness 0.5 is the team colour, 1 is white; B3B3B3 is 0.702. */
+.kills,
+.team-name {
+  --top: #fff;
+  --bottom: color-mix(in srgb, var(--side) 59.6%, #fff);
+}
+
+.kills {
+  --h: 80;
+}
+
+.names {
+  position: relative;
+  align-self: stretch;
+}
+
+.team-name,
+.team-level {
+  position: absolute;
+}
+
+.team-name {
+  bottom: -5px;
+  --h: 32;
+}
+
+/* Storm_ScoreScreenTeamLevelTeam, its grey tinted with the team's light colour. */
+.team-level {
+  top: 2px;
+  margin-inline: 2.5px;
+  --h: 24;
+  --top: color-mix(in srgb, var(--side-light) 87.1%, #000);
+  --bottom: color-mix(in srgb, var(--side-light) 52.9%, #000);
+  --fx: var(--shadow);
+}
+
+.team.ally :is(.team-name, .team-level) {
+  right: 0;
+}
+
+.team.enemy :is(.team-name, .team-level) {
+  left: 0;
+}
+
+/* Storm_ScoreScreen_VSLabel at alpha 80, its outline drawn under the gradient. */
+.vs {
+  left: 681px;
+  top: 699px;
+  transform: translate(-50%, -50%);
+  opacity: 0.314;
+  --h: 30;
+  --top: #d0cbff;
+  --bottom: #fff;
+  --fx: drop-shadow(2px 0 0 #000) drop-shadow(-2px 0 0 #000) drop-shadow(0 2px 0 #000)
+    drop-shadow(0 -2px 0 #000);
+}
+
+/* The tab buttons: their art per state, the label inset 20/5/20/4. */
+
+.tab {
+  top: 727px;
+  width: 254px;
+  height: 86px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.panel .tab {
+  padding: 5px 20px 4px;
+}
+
+.tab-stats {
+  left: 341px;
+}
+
+.tab-talents {
+  left: 554px;
+}
+
+.tab-recap {
+  left: 767px;
+}
+
+.panel .tab-stats {
+  background: url("img/ui/storm_ui_deathrecap_stats_button.png");
+}
+.panel .tab-stats:hover {
+  background-image: url("img/ui/storm_ui_deathrecap_stats_button_over.png");
+}
+.panel .tab-stats:active {
+  background-image: url("img/ui/storm_ui_deathrecap_stats_button_down.png");
+}
+.panel[data-tab="stats"] .tab-stats {
+  background-image: url("img/ui/storm_ui_deathrecap_stats_button_selected.png");
+}
+
+.panel .tab-talents {
+  background: url("img/ui/storm_ui_deathrecap_talents_button.png");
+}
+.panel .tab-talents:hover {
+  background-image: url("img/ui/storm_ui_deathrecap_talents_button_over.png");
+}
+.panel .tab-talents:active {
+  background-image: url("img/ui/storm_ui_deathrecap_talents_button_down.png");
+}
+.panel[data-tab="talents"] .tab-talents {
+  background-image: url("img/ui/storm_ui_deathrecap_talents_button_selected.png");
+}
+
+.panel .tab-recap {
+  background: url("img/ui/storm_ui_deathrecap_death_recap_button.png");
+}
+.panel .tab-recap:disabled {
+  background-image: url("img/ui/storm_ui_deathrecap_death_recap_button_disabled.png");
+}
+
+/* Storm_TabButton_Label; _Selected on the open tab; its disabled colour on Recap. */
+.tab .t {
+  --h: 20;
+  --top: #d5cff9;
+  --bottom: #aaa1ed;
+}
+
+.tab:hover .t {
+  --top: #fff;
+  --bottom: #b6acff;
+}
+
+.panel[data-tab="stats"] .tab-stats .t,
+.panel[data-tab="talents"] .tab-talents .t {
+  --top: #fff;
+  --bottom: #eeecff;
+}
+
+.tab:disabled .t {
+  --top: #6d64a9;
+  --bottom: #6d64a9;
+}
+
+/*
+ * The tooltip, StandardTooltip.StormLayout. It lies outside the panel, at the screen's
+ * coordinates, and is scaled by the same --k from its top left corner. It fades in and
+ * out in 175 ms, the FadeTime the game's tooltips give.
+ */
+.tooltip {
+  position: absolute;
+  left: 0;
+  top: 0;
+  box-sizing: border-box;
+  /*
+   * Storm_UI_Tooltip_TopBorder, a nine-slice of a 36-unit texture cut in thirds: a faint
+   * shadow, an 8d94e7 line and an almost opaque 130936 fill.
+   */
+  border: 12px solid transparent;
+  border-image: url("img/ui/storm_ui_tooltip_topborder.png") 12 fill;
+  transform: scale(var(--k));
+  transform-origin: 0 0;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.175s linear,
+    visibility 0s 0.175s;
+}
+
+.tooltip.shown {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.175s linear;
+}
+
+/*
+ * A talent's: HeroTalentTooltip, after TalentTooltipTemplate. 450 units wide; the name 30
+ * in from the frame, the text 8 below it and 25 above the frame's bottom (the frame's 12
+ * are part of each).
+ */
+.tooltip[data-kind="talent"] {
+  width: 450px;
+  padding: 18px 18px 13px;
+}
+
+/*
+ * A button's: StandardTooltip, one label 20 in from the frame, as wide as its text up to
+ * 425 units.
+ */
+.tooltip[data-kind="text"] {
+  width: max-content;
+  max-width: 465px;
+  padding: 8px;
+}
+
+.tooltip[data-kind="text"] .tooltip-name {
+  display: none;
+}
+
+.tooltip[data-kind="text"] .tooltip-text {
+  margin: 0;
+}
+
+/* StandardTooltipHeader: 18 units, cbe8ff to white. Its Glow is left out, as elsewhere. */
+.tooltip-name {
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  --h: 18;
+  --top: #cbe8ff;
+  --bottom: #fff;
+}
+
+/* StandardTooltip: 18 units of the standard font in #TooltipBody, with a shadow. */
+.tooltip-text {
+  margin: 8px 0 0 1px;
+  font: 400 18px / normal "Metronic", sans-serif;
+  color: #8783e6;
+  white-space: pre-line;
+  text-shadow: 1px 1px 0 rgb(0 0 0 / 0.75);
+}
+
+/* <img path="@UI/StormTalentInTextQuestIcon" alignment="uppermiddle" width="20" height="22"/> */
+.tooltip-text img {
+  width: 20px;
+  height: 22px;
+  margin-right: 3px;
+  vertical-align: top;
+}
