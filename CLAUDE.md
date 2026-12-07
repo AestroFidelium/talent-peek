@@ -59,8 +59,9 @@ machine; the game's memory is never read.
     `HeroLeaderPanel.StormLayout`, with the baseline quest column.
   - `tooltip.js` places the game's tooltip, `tips.js` fills it (a talent's
     `HeroTalentTooltip`, an ability's name, hotkey, cost, cooldown and text, the game's
-    lines from `catalog.js` `tips`) and draws the hotkey frame; `filters.js` the SVG
-    colour filters; `demo.js` holds sample snapshots.
+    lines from `catalog.js` `tips`) and draws the hotkey frame; `keys.js` the game's
+    keys for the panels; `filters.js` the SVG colour filters; `demo.js` holds sample
+    snapshots.
   - `catalog.js`, `talents.js` (texts and `TREES`), `abilities.js`, `img/` and `fonts/`
     come from the game, written by `tools/extension-assets.py` (not by hand), for every
     hero.
@@ -249,6 +250,11 @@ from the corpus, at run time.
   and clickable (owner's decision, 2026-12-07). The game blurs the screen under the
   panel's rows; a backdrop filter would blur Firefox's text as a blend mode does, so a
   dark glass stands in.
+- The game's keys (owner's request, 2026-12-07): Tab, F1 and F2 open and close the
+  scoreboard, Ctrl alone the streamer's talent panel, Escape closes both. The page hears
+  keys only while it has the focus, after the viewer clicked one of its zones or panels.
+- Stacking: the talent panel lies over the scoreboard and the tooltip over everything;
+  the talent panel's tooltips stand right of the whole panel, level with the anchor.
 - The overlay must look the same in Firefox and in Chromium (viewers use both; the
   owner uses Firefox): no WebKit-only CSS such as `-webkit-mask-box-image`, and no blend
   modes (`mix-`/`background-blend-mode`) inside the scaled panel: Firefox then draws the

@@ -113,7 +113,6 @@ export class TalentPanel {
     li.className = "talent-row";
     li.dataset.state = state;
     li.dataset.talent = id;
-    li.dataset.tipSide = "right";
     li.style.setProperty("--slot", String(slot));
     const icon = document.createElement("img");
     icon.className = "talent-row-icon";
@@ -142,10 +141,7 @@ export class TalentPanel {
     button.style.setProperty("--tier", String(index));
     button.setAttribute("aria-label", `Level ${tier.level}`);
     button.setAttribute("aria-pressed", String(index === this.tier));
-    if (pick) {
-      button.dataset.talent = pick;
-      button.dataset.tipSide = "right";
-    }
+    if (pick) button.dataset.talent = pick;
     if (pick && CATALOG.talents[pick]) {
       const icon = document.createElement("img");
       icon.alt = "";

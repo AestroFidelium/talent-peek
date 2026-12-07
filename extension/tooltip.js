@@ -1,8 +1,9 @@
 // The game's tooltip (StandardTooltip.StormLayout): one element outside the panels that
 // shows what the anchor under the pointer says, centred above it (the panel's buttons
 // anchor theirs TopCenter) or below it when the screen has no room above, kept inside
-// the screen; beside it, to the right, for an anchor with `data-tip-side="right"` (the
-// talent panel's rows). It fades in and out (StandardTooltip's FadeTime, in the
+// the screen. Inside an element with `data-tip-side="right"` (the talent panel) it
+// stands right of that element instead, level with the anchor, so it covers none of the
+// element's other anchors. It fades in and out (StandardTooltip's FadeTime, in the
 // stylesheet).
 
 /** Between an anchor and its tooltip, in layout units. */
@@ -36,11 +37,14 @@ export class Tooltip {
     this.element.classList.remove("shown");
   }
 
-  /** After the page changed under the pointer: the anchor may now say something else. */
+  /**
+   * After the page changed under the pointer: the anchor may now say something else, or
+   * be gone or hidden with its panel.
+   */
   refresh() {
     const anchor = this.anchor;
     this.anchor = null;
-    if (anchor?.isConnected) this.show(anchor);
+    if (anchor?.isConnected && !anchor.closest("[hidden]")) this.show(anchor);
     else this.hide();
   }
 
@@ -49,9 +53,11 @@ export class Tooltip {
     const target = anchor.getBoundingClientRect();
     const box = this.element.getBoundingClientRect();
     const gap = GAP * k;
-    if (anchor.dataset.tipSide === "right") {
+    const side = anchor.closest('[data-tip-side="right"]');
+    if (side) {
       const middle = target.top + (target.height - box.height) / 2;
-      this.element.style.left = `${Math.min(target.right + gap, innerWidth - box.width)}px`;
+      const right = side.getBoundingClientRect().right;
+      this.element.style.left = `${Math.min(right + gap, innerWidth - box.width)}px`;
       this.element.style.top = `${Math.max(0, Math.min(middle, innerHeight - box.height))}px`;
       return;
     }
