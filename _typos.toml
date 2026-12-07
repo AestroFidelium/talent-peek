@@ -4,3 +4,7 @@ extend-exclude = ["flake.lock", "Cargo.lock"]
 [default.extend-identifiers]
 # The plural of PNG, which typos splits as "PN" + "Gs".
 PNGs = "PNGs"
+
+[default.extend-words]
+# A hero of the game (Varian Wrynn), not a slip of "variant".
+Varian = "Varian"
