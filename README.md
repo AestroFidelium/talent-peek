@@ -71,7 +71,8 @@ python3 -m http.server -d extension
 
 Then open `http://localhost:8000/video_overlay.html#demo=match&board=talents&talents=3`:
 `demo` picks a sample match (`match`, `try`), `board` opens the scoreboard on a tab
-(`stats`, `talents`), `talents` opens a player's talent panel.
+(`stats`, `talents`), `talents` opens a player's talent panel. As in the game, Tab
+(or F1, F2) opens and closes the scoreboard and Ctrl the streamer's talent panel.
 
 ## Rendering the listing images
 
