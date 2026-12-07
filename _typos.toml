@@ -1,5 +1,15 @@
 [files]
-extend-exclude = ["flake.lock", "Cargo.lock"]
+extend-exclude = [
+  "flake.lock",
+  "Cargo.lock",
+  # Written from the game's data by tools/extension-assets.py: the game's names and words
+  # (Varian, Merang), its own slips included.
+  "extension/catalog.js",
+  "extension/talents.js",
+  "extension/abilities.js",
+  "extension/img/",
+  "extension/fonts/",
+]
 
 [default.extend-identifiers]
 # The plural of PNG, which typos splits as "PN" + "Gs".
