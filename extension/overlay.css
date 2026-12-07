@@ -5,7 +5,10 @@
  * anchors it to.
  */
 
-/* Only the zones and open panels take the pointer: the player's controls stay usable. */
+/*
+ * Only the zones and open panels take the pointer: the player's controls stay usable.
+ * The talent panel lies over the scoreboard, the tooltip over everything.
+ */
 .stage {
   pointer-events: none;
 }
@@ -17,6 +20,10 @@
 .panel {
   pointer-events: auto;
   z-index: 1;
+}
+
+.tooltip {
+  z-index: 3;
 }
 
 .hud {
@@ -37,7 +44,7 @@
   transform-origin: 0 100%;
 }
 
-/* The portrait panel, in the bottom left corner; its talent panel over the scoreboard. */
+/* The portrait panel, in the bottom left corner. */
 .hud-left {
   left: 0;
   bottom: 0;
@@ -130,11 +137,13 @@
 /*
  * The talent panel. Its base (Storm_UI_InGame_TalentPanelBase, 452 x 200) lies 25 units
  * from the left and its top 298 above the bottom; only its top 86, the tier buttons'
- * strip, is drawn, so that the portrait and the bars under it stay in sight.
+ * strip, is drawn, so that the portrait and the bars under it stay in sight. The panel
+ * is as wide as its rows reach (25 + 452), so a tooltip beside it clears them.
  */
 .talent-panel {
   left: 0;
   bottom: 0;
+  width: 477px;
   transition:
     opacity 0.1s,
     visibility 0s;

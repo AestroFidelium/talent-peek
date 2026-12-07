@@ -1,6 +1,6 @@
 // The video overlay: zones over the game's HUD in the stream, the talent panel the
-// portrait opens and the scoreboard the score opens, filled from a snapshot
-// (crates/hots-live/src/snapshot.rs).
+// portrait (or Ctrl) opens and the scoreboard the score (or Tab) opens, filled from a
+// snapshot (crates/hots-live/src/snapshot.rs).
 //
 // video_overlay.html#demo=<name> shows one of demo.js's matches; for a look at one part,
 // &board=<stats|talents> opens the scoreboard on a tab, &talents=<player index> opens a
@@ -10,6 +10,7 @@ import { CATALOG } from "./catalog.js";
 import { DEMOS } from "./demo.js";
 import { colorize, filterSet } from "./filters.js";
 import { Hud } from "./hud.js";
+import { listenForKeys } from "./keys.js";
 import { Scoreboard, teamFilters, view } from "./scoreboard.js";
 import { TalentPanel } from "./talent-panel.js";
 import { fill } from "./tips.js";
@@ -83,9 +84,14 @@ function main() {
     else if (players[index]) talents.show(players[index], index === me);
     tooltip.refresh();
   };
+  const toggleScoreboard = () => {
+    if (scoreboard.shown) scoreboard.hide();
+    else scoreboard.show();
+    tooltip.refresh();
+  };
   const hud = new Hud(document.querySelector(".screen"), {
     portrait: () => toggleTalents(me),
-    score: () => (scoreboard.shown ? scoreboard.hide() : scoreboard.show()),
+    score: toggleScoreboard,
   });
 
   // A player's portrait on the scoreboard opens their talents.
@@ -93,11 +99,14 @@ function main() {
     const portrait = event.target.closest(".portrait[data-player]");
     if (portrait) toggleTalents(Number(portrait.dataset.player));
   });
-  document.addEventListener("keydown", (event) => {
-    if (event.key !== "Escape") return;
-    talents.hide();
-    scoreboard.hide();
-    tooltip.hide();
+  listenForKeys(document, {
+    scoreboard: toggleScoreboard,
+    talents: () => toggleTalents(me),
+    close: () => {
+      talents.hide();
+      scoreboard.hide();
+      tooltip.hide();
+    },
   });
   document.addEventListener("pointerover", (event) => {
     const anchor = event.target.closest?.(TIPPED);
