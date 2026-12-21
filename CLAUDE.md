@@ -60,8 +60,8 @@ machine; the game's memory is never read.
   - `tooltip.js` places the game's tooltip, `tips.js` fills it (a talent's
     `HeroTalentTooltip`, an ability's name, hotkey, cost, cooldown and text, the game's
     lines from `catalog.js` `tips`) and draws the hotkey frame; `keys.js` the game's
-    keys for the panels; `filters.js` the SVG colour filters; `demo.js` holds sample
-    snapshots.
+    keys for the panels; `filters.js` the SVG colour filters; `live.js` takes the
+    snapshots the channel broadcasts (Twitch's helper), `demo.js` holds sample ones.
   - `catalog.js`, `talents.js` (texts and `TREES`), `abilities.js`, `img/` and `fonts/`
     come from the game, written by `tools/extension-assets.py` (not by hand), for every
     hero.
@@ -149,6 +149,10 @@ Paths inside the Wine prefix, user `steamuser`:
 - A hero's built-in quest (Jaina's Frostbite, Muradin's Storm Bolt): an ability whose
   text holds the quest icon or `Quest:`; a heroic's only once picked. The scoreboard
   shows up to two in the quest column (`BaseQuestIcon0`/`1`).
+  A reward by level alone is a quest too (owner, 2026-12-22: Stitches's Hook at 13,
+  Maiev's Vault at 20): an ability on a key whose text says "After reaching level N"
+  (Stitches's Helping Hand, on no key, is not shown). The data has no mark for them:
+  a trigger hands the reward out.
 
 ## Corpus (local, git-ignored)
 
@@ -242,9 +246,13 @@ from the corpus, at run time.
 - A sort belongs to the Stats tab: the Talents tab lists the teams unsorted, and back on
   Stats the sort returns (owner's decision, 2026-12-07).
 - The scoreboard draws the streamer's row as the game draws the local player: green
-  names, gold frame (owner's decision, 2026-12-07). The snapshot does not yet say which
-  player is the streamer; `demo.js` sets it by hand. The ability zones and the portrait
-  need it too: without it they are off.
+  names, gold frame (owner's decision, 2026-12-07). The ability zones and the portrait
+  follow the streamer's hero; without a streamer they are off.
+- The streamer (owner's decision, 2026-12-22, as `hots-score` finds whose win it is):
+  the one player whose account has a folder `Accounts/<id>/<handle>/` on the machine.
+  The watcher reports the set whenever it changes; the snapshot's `m` is the streamer's
+  index in `p`. None while loading (the lobby has no accounts), in an observed match,
+  or if two accounts of the machine play.
 - Over the game's HUD the overlay draws nothing: the abilities are only hover zones
   over the game's buttons in the stream. The talent panel the portrait opens is drawn
   and clickable (owner's decision, 2026-12-07). The game blurs the screen under the
