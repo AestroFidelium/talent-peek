@@ -66,11 +66,12 @@ function profileUrl(name, account) {
 }
 
 /**
- * What the panel shows, from a snapshot and the streamer's index in it (`me`, or
+ * What the panel shows, from a snapshot; its `m` is the streamer's index in `p` (or
  * undefined: then the panel takes an observer's view, Blue Team over Red Team).
  */
-export function view(snapshot, me) {
+export function view(snapshot) {
   const players = snapshot.p ?? [];
+  const me = snapshot.m;
   const myTeam = me === undefined ? 1 : players[me]?.t;
   const sideOf = (team) => (team === myTeam ? "ally" : "enemy");
   const rows = players.map((p, index) => {
