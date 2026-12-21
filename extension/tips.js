@@ -31,6 +31,18 @@ export function hasQuest(runs) {
 }
 
 /**
+ * Whether an ability is a quest the hero completes by level alone (Stitches's Hook at
+ * 13, Maiev's Vault at 20): the game shows it in the quest column, though its text has
+ * no quest mark. Only one on a key: Stitches's Helping Hand, which shares Hook's text,
+ * is not shown.
+ */
+function hasLevelQuest(ability) {
+  // The number is a run of its own (it is coloured), so the runs are read as one text.
+  const text = ability.text.map((run) => run.text ?? "").join("");
+  return Boolean(ability.key) && /\bafter reaching level \d+/i.test(text);
+}
+
+/**
  * The hotkey frame: `label` (Q … Z, Trait, Active, Passive) in its frame, after the
  * upgrade arrow or the quest mark. The frame's look follows the label: a heroic's, an
  * active's, a passive's, else an ability's (the frame's HotkeyHeroic … states).
@@ -59,12 +71,14 @@ export function abilityOfTalent(hero, talentId) {
   return id && (ABILITIES[hero] ?? []).find((ability) => ability.id === id);
 }
 
-/** The hero's built-in quests: its abilities whose text holds one (Jaina's Frostbite). */
+/** The hero's built-in quests: abilities whose text holds one (Jaina's Frostbite) or level ones. */
 export function baselineQuests(hero, picked) {
   const heroics = new Set(picked.map((id) => TALENTS[id]?.ability).filter(Boolean));
   return (ABILITIES[hero] ?? []).filter(
     // A heroic's quest is the hero's only once the heroic is picked.
-    (ability) => hasQuest(ability.text) && (ability.key !== "R" || heroics.has(ability.id)),
+    (ability) =>
+      (hasQuest(ability.text) || hasLevelQuest(ability)) &&
+      (ability.key !== "R" || heroics.has(ability.id)),
   );
 }
 
