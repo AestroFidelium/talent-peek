@@ -1,11 +1,12 @@
 //! The reference the core is checked against: the snapshot kept up the plainest way.
 
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
 
 use hots_live::game::{Input, TransitionError};
 use hots_live::lobby::Lobby;
 use hots_live::player::PlayerId;
 use hots_live::snapshot::{Phase, PlayerView, Snapshot};
+use hots_live::toon::ToonHandle;
 use hots_live::tracker::TrackerEvent;
 
 use crate::game_support::{Step, Whose};
@@ -17,6 +18,8 @@ pub(crate) struct Model {
     phase: Phase,
     lobby: Option<Lobby>,
     seated: BTreeMap<PlayerId, PlayerView>,
+    /// Kept from match to match.
+    accounts: BTreeSet<ToonHandle>,
 }
 
 impl Model {
@@ -35,8 +38,19 @@ impl Model {
                 .collect(),
             Phase::Playing | Phase::Ended => self.seated.values().cloned().collect(),
         };
+        // The streamer: the one player whose account has a folder on this machine.
+        let ours: Vec<usize> = players
+            .iter()
+            .enumerate()
+            .filter(|(_, p)| p.toon.is_some_and(|toon| self.accounts.contains(&toon)))
+            .map(|(index, _)| index)
+            .collect();
         Snapshot {
             phase: self.phase,
+            streamer: match ours[..] {
+                [index] => Some(u8::try_from(index).unwrap()),
+                _ => None,
+            },
             players,
         }
     }
@@ -50,8 +64,13 @@ impl Model {
                     phase: Phase::Loading,
                     lobby: lobby.clone(),
                     seated: BTreeMap::new(),
+                    accounts: std::mem::take(&mut self.accounts),
                 };
                 (Input::NewMatch(lobby), Ok(()))
+            }
+            Step::Accounts { accounts } => {
+                self.accounts = accounts.iter().map(|a| a.toon()).collect();
+                (Input::Accounts(self.accounts.clone()), Ok(()))
             }
             Step::Event(event) => {
                 let event = event.decoded();

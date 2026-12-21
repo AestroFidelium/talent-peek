@@ -15,7 +15,11 @@ fn documented(snapshot: &Snapshot) -> Value {
         Phase::Ended => "ended",
     };
     let players: Vec<Value> = snapshot.players.iter().map(player).collect();
-    json!({ "s": phase, "p": players })
+    let mut keys = json!({ "s": phase, "p": players });
+    if let Some(streamer) = snapshot.streamer {
+        keys["m"] = Value::from(streamer);
+    }
+    keys
 }
 
 fn player(view: &PlayerView) -> Value {

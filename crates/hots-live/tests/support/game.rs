@@ -26,6 +26,23 @@ impl Who {
     }
 }
 
+/// An account: one of a few, so the accounts on the streamer's machine often seat a
+/// player, or any other.
+#[derive(Debug, Clone, Copy, TypeGenerator)]
+pub(crate) enum Account {
+    Few(#[generator(1u32..=3)] u32),
+    Any(ToonParts),
+}
+
+impl Account {
+    pub(crate) fn toon(self) -> ToonHandle {
+        match self {
+            Self::Few(id) => ToonHandle::new(2, 1, id),
+            Self::Any(t) => ToonHandle::new(t.region, t.realm, t.id),
+        }
+    }
+}
+
 #[derive(Debug, Clone, Copy, TypeGenerator)]
 pub(crate) enum Side {
     Order,
@@ -39,7 +56,7 @@ pub(crate) enum Event {
         who: Who,
         side: Side,
         /// `None`: a computer player.
-        toon: Option<ToonParts>,
+        toon: Option<Account>,
     },
     Spawn {
         who: Who,
@@ -74,7 +91,7 @@ impl Event {
                     Side::Order => Team::Order,
                     Side::Chaos => Team::Chaos,
                 },
-                toon: toon.map(|t| ToonHandle::new(t.region, t.realm, t.id)),
+                toon: toon.map(Account::toon),
             },
             Self::Spawn { who, hero } => TrackerEvent::PlayerSpawned {
                 player: who.id(),
@@ -117,6 +134,11 @@ pub(crate) enum Step {
     /// A new match is loading; `None` when its lobby could not be read.
     NewMatch {
         lobby: Option<LobbyScenario>,
+    },
+    /// The accounts with a folder on the streamer's machine.
+    Accounts {
+        #[generator(bolero::produce::<Vec<Account>>().with().len(0usize..=3))]
+        accounts: Vec<Account>,
     },
     Event(Event),
     /// A rejoin save, with these totals for the players in id order.

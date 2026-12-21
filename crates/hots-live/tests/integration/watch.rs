@@ -192,6 +192,10 @@ struct Saves {
     by_another_account: bool,
 }
 
+fn accounts(handles: &[&str]) -> Input {
+    Input::Accounts(handles.iter().map(|h| h.parse().unwrap()).collect())
+}
+
 fn save(scenario: &SaveScenario) -> Input {
     Input::Save(RejoinSave::parse(&scenario.details(), &scenario.scores()).unwrap())
 }
@@ -206,16 +210,30 @@ fn each_new_save_is_reported_once() {
             &saves.first.archive(),
         );
         let mut watcher = Watcher::new(folders.game());
-        assert_eq!(inputs(&mut watcher), [save(&saves.first)]);
+        assert_eq!(
+            inputs(&mut watcher),
+            [accounts(&["2-Hero-1-5"]), save(&saves.first)]
+        );
         assert!(watcher.poll().is_empty());
 
-        let account = if saves.by_another_account {
-            "7/1-Hero-1-9"
+        if saves.by_another_account {
+            folders.write_save(
+                "7/1-Hero-1-9",
+                "0x1A5167E6.StormSave",
+                &saves.second.archive(),
+            );
+            assert_eq!(
+                inputs(&mut watcher),
+                [accounts(&["1-Hero-1-9", "2-Hero-1-5"]), save(&saves.second)]
+            );
         } else {
-            "1/2-Hero-1-5"
-        };
-        folders.write_save(account, "0x1A5167E6.StormSave", &saves.second.archive());
-        assert_eq!(inputs(&mut watcher), [save(&saves.second)]);
+            folders.write_save(
+                "1/2-Hero-1-5",
+                "0x1A5167E6.StormSave",
+                &saves.second.archive(),
+            );
+            assert_eq!(inputs(&mut watcher), [save(&saves.second)]);
+        }
         assert!(watcher.poll().is_empty());
     });
 }
@@ -228,7 +246,10 @@ fn a_save_that_does_not_read_is_reported() {
     let mut watcher = Watcher::new(folders.game());
     let polled = watcher.poll();
     assert!(
-        matches!(&polled[..], [Err(WatchError::Save { .. })]),
+        matches!(
+            &polled[..],
+            [Ok(Input::Accounts(_)), Err(WatchError::Save { .. })]
+        ),
         "{polled:?}"
     );
     assert!(watcher.poll().is_empty());
@@ -295,9 +316,34 @@ fn a_save_that_cannot_be_read_is_reported_once() {
     let mut watcher = Watcher::new(folders.game());
     let polled = watcher.poll();
     assert!(
-        matches!(&polled[..], [Err(WatchError::Read { path, .. })] if *path == save),
+        matches!(&polled[..], [Ok(Input::Accounts(_)), Err(WatchError::Read { path, .. })] if *path == save),
         "{polled:?}"
     );
+    assert!(watcher.poll().is_empty());
+}
+
+#[test]
+fn the_accounts_on_this_machine_are_reported_as_they_change() {
+    let folders = Folders::new();
+    let root = folders.game().accounts().to_owned();
+    let mut watcher = Watcher::new(folders.game());
+    std::fs::create_dir_all(root.join("1/2-Hero-1-11700908")).unwrap();
+    // Not an account: what else the game or the player keeps there.
+    std::fs::create_dir_all(root.join("1/Hotkeys")).unwrap();
+    std::fs::write(root.join("1/2-Hero-1-7"), b"a file, not a folder").unwrap();
+    std::fs::write(root.join("Variables.txt"), b"").unwrap();
+    assert_eq!(inputs(&mut watcher), [accounts(&["2-Hero-1-11700908"])]);
+    assert!(watcher.poll().is_empty());
+
+    std::fs::create_dir_all(root.join("3/1-Hero-1-42")).unwrap();
+    assert_eq!(
+        inputs(&mut watcher),
+        [accounts(&["1-Hero-1-42", "2-Hero-1-11700908"])]
+    );
+    assert!(watcher.poll().is_empty());
+
+    std::fs::remove_dir_all(&root).unwrap();
+    assert_eq!(inputs(&mut watcher), [accounts(&[])]);
     assert!(watcher.poll().is_empty());
 }
 

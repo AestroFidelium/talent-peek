@@ -6,12 +6,14 @@
 
 mod roster;
 
+use std::collections::BTreeSet;
 use std::mem;
 
 use crate::lobby::Lobby;
 use crate::player::PlayerId;
 use crate::save::RejoinSave;
-use crate::snapshot::{Phase, Snapshot};
+use crate::snapshot::{Phase, PlayerView, Snapshot};
+use crate::toon::ToonHandle;
 use crate::tracker::TrackerEvent;
 
 use roster::Roster;
@@ -26,6 +28,9 @@ pub enum Input {
     Tracker(TrackerEvent),
     /// The game wrote a rejoin save.
     Save(RejoinSave),
+    /// The accounts that have a folder on the streamer's machine, as they are now: the
+    /// streamer is the player who plays on one of them.
+    Accounts(BTreeSet<ToonHandle>),
 }
 
 /// An input that does not fit the match as it stands. The game is left as it was.
@@ -78,6 +83,8 @@ pub enum TransitionError {
 #[derive(Debug, Clone, Default)]
 pub struct Game {
     state: State,
+    /// The accounts on the streamer's machine; they outlive a match.
+    accounts: BTreeSet<ToonHandle>,
 }
 
 #[derive(Debug, Clone, Default)]
@@ -107,6 +114,10 @@ impl Game {
                 Ok(())
             }
             Input::Tracker(event) => self.on_event(event),
+            Input::Accounts(accounts) => {
+                self.accounts = accounts;
+                Ok(())
+            }
             Input::Save(save) => match &mut self.state {
                 State::Idle | State::Loading { .. } => Err(TransitionError::ForeignSave),
                 State::Playing(roster) | State::Ended(roster) => roster.record(&save),
@@ -154,6 +165,22 @@ impl Game {
             State::Playing(roster) => (Phase::Playing, roster.views()),
             State::Ended(roster) => (Phase::Ended, roster.views()),
         };
-        Snapshot { phase, players }
+        Snapshot {
+            phase,
+            streamer: self.streamer(&players),
+            players,
+        }
+    }
+
+    /// The index of the one player whose account is on the streamer's machine.
+    fn streamer(&self, players: &[PlayerView]) -> Option<u8> {
+        let mut ours = players.iter().enumerate().filter_map(|(index, player)| {
+            let toon = player.toon?;
+            self.accounts.contains(&toon).then_some(index)
+        });
+        match (ours.next(), ours.next()) {
+            (Some(index), None) => u8::try_from(index).ok(),
+            _ => None,
+        }
     }
 }
