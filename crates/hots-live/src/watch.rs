@@ -4,9 +4,11 @@
 //! Polling, not file notifications: under Wine the game's writes reach the Linux file
 //! system as ordinary writes, and a poll a second costs a few `stat` calls.
 
+mod accounts;
 mod saves;
 mod stamp;
 
+use std::collections::BTreeSet;
 use std::fs::{self, File};
 use std::io::{self, Read, Seek, SeekFrom};
 use std::path::{Path, PathBuf};
@@ -15,6 +17,7 @@ use crate::format::mpq::Archive;
 use crate::game::Input;
 use crate::lobby::{Lobby, LobbyError};
 use crate::save::{RejoinSave, SaveError};
+use crate::toon::ToonHandle;
 use crate::tracker::{EventError, StreamError, TrackerEvent, TrackerTail};
 
 use stamp::Stamp;
@@ -118,6 +121,8 @@ pub struct Watcher {
     stream: Stream,
     /// The rejoin save last read.
     save: Option<(PathBuf, Stamp)>,
+    /// The accounts last reported.
+    accounts: BTreeSet<ToonHandle>,
 }
 
 impl Watcher {
@@ -130,17 +135,28 @@ impl Watcher {
             lobby: None,
             stream: Stream::Reading(TrackerTail::default()),
             save: None,
+            accounts: BTreeSet::new(),
         }
     }
 
-    /// What the game wrote since the last poll, in the order it matters: a new
-    /// match, then its events, then the newest save.
+    /// What the game wrote since the last poll, in the order it matters: the accounts
+    /// on this machine when they changed, a new match, then its events, then the
+    /// newest save.
     pub fn poll(&mut self) -> Vec<Result<Input, WatchError>> {
         let mut found = Vec::new();
+        self.poll_accounts(&mut found);
         self.poll_lobby(&mut found);
         self.poll_stream(&mut found);
         self.poll_saves(&mut found);
         found
+    }
+
+    fn poll_accounts(&mut self, found: &mut Vec<Result<Input, WatchError>>) {
+        let accounts = accounts::on_this_machine(&self.folders.accounts);
+        if accounts != self.accounts {
+            self.accounts.clone_from(&accounts);
+            found.push(Ok(Input::Accounts(accounts)));
+        }
     }
 
     fn poll_lobby(&mut self, found: &mut Vec<Result<Input, WatchError>>) {
@@ -225,6 +241,15 @@ impl Watcher {
         };
         found.push(read);
     }
+}
+
+/// The paths in `folder`; none when it cannot be listed.
+fn entries(folder: &Path) -> impl Iterator<Item = PathBuf> + use<> {
+    fs::read_dir(folder)
+        .into_iter()
+        .flatten()
+        .flatten()
+        .map(|entry| entry.path())
 }
 
 /// The bytes of a file from `offset` to its end.

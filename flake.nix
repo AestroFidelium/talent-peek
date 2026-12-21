@@ -64,8 +64,40 @@
 
         # secret-tool: tools/store-secret.sh puts the extension secret into KeePassXC.
         secretTools = [ pkgs.libsecret ];
+
+        # The binary, for the system to run next to the game (hots-stream in /etc/nixos).
+        # Built with the pinned nightly; the tests stay with the gate: they start a
+        # private D-Bus and fake services the sandbox has no use for.
+        rustPlatform = pkgs.makeRustPlatform {
+          cargo = rust;
+          rustc = rust;
+        };
+        talent-peek = rustPlatform.buildRustPackage {
+          pname = "talent-peek";
+          version = (pkgs.lib.importTOML ./Cargo.toml).workspace.package.version;
+          # The Rust sources only: the extension's 40 MB of art are not the binary's.
+          src = pkgs.lib.fileset.toSource {
+            root = ./.;
+            fileset = pkgs.lib.fileset.unions [
+              ./Cargo.toml
+              ./Cargo.lock
+              ./.cargo
+              ./crates
+            ];
+          };
+          cargoLock.lockFile = ./Cargo.lock;
+          cargoBuildFlags = [
+            "-p"
+            "talent-peek"
+          ];
+          nativeBuildInputs = nativeTools;
+          doCheck = false;
+          meta.mainProgram = "talent-peek";
+        };
       in
       {
+        packages.default = talent-peek;
+
         devShells.default = pkgs.mkShell {
           packages = [
             rust

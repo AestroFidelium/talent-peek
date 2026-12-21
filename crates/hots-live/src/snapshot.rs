@@ -2,16 +2,18 @@
 //! extension message holds at most 5 KB.
 //!
 //! ```json
-//! {"s":"playing","p":[{"n":"Aestro","c":"CLAN","t":1,"a":"2-Hero-1-11700908",
+//! {"s":"playing","m":0,"p":[{"n":"Aestro","c":"CLAN","t":1,"a":"2-Hero-1-11700908",
 //!   "h":"Muradin","l":12,"k":5,"d":2,"tl":["MuradinMasteryThunderburn"],
 //!   "x":[12000,30000,0,15000,8000]}]}
 //! ```
 //!
-//! `s` is the phase; `p` the players in id order: `n` name (without the BattleTag
-//! number), `c` clan, `t` team (1 or 2), `a` account handle, `h` hero, `l` level,
-//! `k` takedowns, `d` deaths, `tl` talents in pick order, `x` totals from the last
-//! rejoin save (hero damage, siege damage, healing, damage taken, experience). A key
-//! that is not known yet, or is 0 or empty, is left out.
+//! `s` is the phase; `m` the streamer's index in `p`: the one player whose account has
+//! a folder on the streamer's machine (left out while loading, for an observed match,
+//! and when there is not exactly one); `p` the players in id order: `n` name (without
+//! the BattleTag number), `c` clan, `t` team (1 or 2), `a` account handle, `h` hero,
+//! `l` level, `k` takedowns, `d` deaths, `tl` talents in pick order, `x` totals from
+//! the last rejoin save (hero damage, siege damage, healing, damage taken,
+//! experience). A key that is not known yet, or is 0 or empty, is left out.
 
 use serde::{Serialize, Serializer};
 
@@ -40,6 +42,10 @@ pub struct Snapshot {
     /// Where the match stands.
     #[serde(rename = "s")]
     pub phase: Phase,
+    /// The streamer's index in [`players`](Self::players): the one player whose account
+    /// has a folder on the streamer's machine.
+    #[serde(rename = "m", skip_serializing_if = "Option::is_none")]
+    pub streamer: Option<u8>,
     /// The players, in id order (while loading, in lobby order: the same).
     #[serde(rename = "p")]
     pub players: Vec<PlayerView>,

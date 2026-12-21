@@ -10,7 +10,7 @@ use hots_live::snapshot::{Phase, Snapshot};
 use crate::folders_support::Folders;
 use crate::lobby_support::LobbyScenario;
 use crate::save_support::SaveScenario;
-use crate::streams_support::level_ups;
+use crate::streams_support::{level_ups, seated};
 
 #[test]
 fn the_first_poll_publishes_and_an_unchanged_match_is_not_published_again() {
@@ -63,6 +63,44 @@ fn a_loading_match_is_published_with_its_names() {
             names
         );
     });
+}
+
+#[test]
+fn the_player_whose_account_is_on_this_machine_is_the_streamer() {
+    let folders = Folders::new();
+    let accounts = folders.game().accounts().to_owned();
+    std::fs::create_dir_all(accounts.join("1/2-Hero-1-11700908")).unwrap();
+    let mut follower = Follower::new(folders.game());
+    folders.write_lobby(
+        &LobbyScenario {
+            players: vec![],
+            lead: 0,
+        }
+        .write(),
+    );
+    folders.write_stream(&seated([5, 11_700_908]));
+    let snapshot = follower.poll().unwrap();
+    assert_eq!(snapshot.phase, Phase::Playing);
+    assert_eq!(snapshot.streamer, Some(1));
+}
+
+#[test]
+fn a_match_without_an_account_of_this_machine_has_no_streamer() {
+    let folders = Folders::new();
+    let accounts = folders.game().accounts().to_owned();
+    std::fs::create_dir_all(accounts.join("1/2-Hero-1-11700908")).unwrap();
+    let mut follower = Follower::new(folders.game());
+    folders.write_lobby(
+        &LobbyScenario {
+            players: vec![],
+            lead: 0,
+        }
+        .write(),
+    );
+    folders.write_stream(&seated([5, 6]));
+    let snapshot = follower.poll().unwrap();
+    assert_eq!(snapshot.phase, Phase::Playing);
+    assert_eq!(snapshot.streamer, None);
 }
 
 /// What is logged while `run` runs, as text, from debug on.

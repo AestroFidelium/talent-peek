@@ -1,16 +1,19 @@
 // The video overlay: zones over the game's HUD in the stream, the talent panel the
-// portrait (or Ctrl) opens and the scoreboard the score (or Tab) opens, filled from a
-// snapshot (crates/hots-live/src/snapshot.rs).
+// portrait (or Ctrl) opens and the scoreboard the score (or Tab) opens, filled from the
+// snapshots the channel broadcasts (crates/hots-live/src/snapshot.rs; `m` names the
+// streamer, whose hero the HUD zones and the portrait follow).
 //
-// video_overlay.html#demo=<name> shows one of demo.js's matches; for a look at one part,
-// &board=<stats|talents> opens the scoreboard on a tab, &talents=<player index> opens a
-// player's talent panel, &palette=<default|colorblind> picks the team colours.
+// With #demo=<name> (or where the Twitch helper does not load) it shows one of demo.js's
+// matches; for a look at one part, &board=<stats|talents> opens the scoreboard on a tab,
+// &talents=<player index> opens a player's talent panel, &palette=<default|colorblind>
+// picks the team colours.
 
 import { CATALOG } from "./catalog.js";
 import { DEMOS } from "./demo.js";
 import { colorize, filterSet } from "./filters.js";
 import { Hud } from "./hud.js";
 import { listenForKeys } from "./keys.js";
+import { listenForSnapshots } from "./live.js";
 import { Scoreboard, teamFilters, view } from "./scoreboard.js";
 import { TalentPanel } from "./talent-panel.js";
 import { fill } from "./tips.js";
@@ -66,22 +69,28 @@ function main() {
   fitScreen(screen);
   window.addEventListener("resize", () => fitScreen(screen));
 
-  const demo = DEMOS[params.get("demo") ?? "match"] ?? DEMOS.match;
-  const { snapshot, me } = demo;
-  const players = snapshot.p ?? [];
+  const demo = params.has("demo") ? (DEMOS[params.get("demo")] ?? DEMOS.match) : null;
+  // The latest snapshot's players and the streamer's index among them.
+  let players = [];
+  let me;
+  // Whose talents the panel shows: their index in `players`.
+  let shownTalents;
 
   const tooltip = new Tooltip(document.querySelector(".tooltip"), (anchor, element) =>
     fill(anchor, element, CATALOG.tips),
   );
   const talents = new TalentPanel(document.querySelector(".talent-panel"));
   const scoreboard = new Scoreboard(document.querySelector(".panel"), {
-    sort: demo.sort ?? null,
+    sort: demo?.sort ?? null,
     tab: params.get("board") === "talents" ? "talents" : "stats",
     changed: () => tooltip.refresh(),
   });
   const toggleTalents = (index) => {
-    if (talents.shown && talents.player === players[index]) talents.hide();
-    else if (players[index]) talents.show(players[index], index === me);
+    if (talents.shown && shownTalents === index) talents.hide();
+    else if (players[index]) {
+      shownTalents = index;
+      talents.show(players[index], index === me);
+    }
     tooltip.refresh();
   };
   const toggleScoreboard = () => {
@@ -115,10 +124,21 @@ function main() {
   });
   document.documentElement.addEventListener("pointerleave", () => tooltip.hide());
 
-  hud.update(players[me]);
+  const received = (snapshot) => {
+    players = snapshot.p ?? [];
+    me = snapshot.m;
+    hud.update(players[me]);
+    // The panel follows its player's level and picks; another hero in the seat (a new
+    // match) closes it.
+    const shown = players[shownTalents];
+    if (talents.shown && shown?.h === talents.player?.h) talents.update(shown);
+    else talents.hide();
+    document.fonts.ready.then(() => scoreboard.update(view(snapshot)));
+    tooltip.refresh();
+  };
+  if (demo || !listenForSnapshots(received)) received((demo ?? DEMOS.match).snapshot);
   if (params.has("board")) scoreboard.show();
   if (params.has("talents")) toggleTalents(Number(params.get("talents")));
-  document.fonts.ready.then(() => scoreboard.update(view(snapshot, me)));
 }
 
 main();

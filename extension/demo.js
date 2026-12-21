@@ -1,25 +1,23 @@
 // Sample matches in the snapshot format (crates/hots-live/src/snapshot.rs), for
 // looking at the overlay without a running game: video_overlay.html#demo=<name>.
 // Players are the owner's account and placeholders, never real players (CLAUDE.md).
-//
-// `me` is the streamer's index in `p`: the snapshot does not say it yet.
 
 export const DEMOS = {
   // What the game shows in Try mode a minute in: one hero, level 1, nothing picked.
   try: {
-    me: 0,
     sort: "heroDamage",
     snapshot: {
       s: "playing",
+      m: 0,
       p: [{ n: "Aestro", t: 1, a: "2-Hero-1-11700908", h: "Orphea", l: 1 }],
     },
   },
 
   // A match fourteen minutes in.
   match: {
-    me: 0,
     snapshot: {
       s: "playing",
+      m: 0,
       p: [
         {
           n: "Aestro", t: 1, a: "2-Hero-1-11700908", h: "Orphea", l: 14, k: 9, d: 2,
