@@ -72,10 +72,18 @@ python3 tools/serve-extension.py
 
 Then open `http://localhost:8766/video_overlay.html#demo=match&board=talents&talents=3`:
 `demo` picks a sample match (`match`, `try`, `uther`); without it the page waits for the
-snapshots the channel broadcasts (on Twitch) and shows the sample match where Twitch's
-helper does not load. `board` opens the scoreboard on a tab (`stats`, `talents`),
-`talents` opens a player's talent panel. As in the game, Tab
-(or F1, F2) opens and closes the scoreboard and Ctrl the streamer's talent panel.
+snapshots the channel broadcasts. `board` opens the scoreboard on a tab (`stats`,
+`talents`), `talents` opens a player's talent panel.
+
+## Packaging for Twitch
+
+```sh
+python3 tools/package-extension.py
+```
+
+It writes `dist/talent-peek-extension.zip`, the page and the files it uses, for the
+developer console's *Files → Version Assets*. The viewer path of the video overlay is
+`video_overlay.html`.
 
 ## Rendering the listing images
 

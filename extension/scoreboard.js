@@ -3,7 +3,6 @@
 
 import { CATALOG } from "./catalog.js";
 import { colorize, filterSet, tint } from "./filters.js";
-import { questsOf } from "./tips.js";
 
 /** The levels a talent tier opens at, as the panel's header shows them. */
 const TIERS = [1, 4, 7, 10, 13, 16, 20];
@@ -86,8 +85,8 @@ export function view(snapshot) {
       profile: profileUrl(p.n, p.a),
       level: p.l ?? 0,
       talents: (p.tl ?? []).map((id) => ({ id, icon: CATALOG.talents[id] ?? null })),
-      // The quests its hero has without a talent, as the panel's quest column shows them.
-      quests: questsOf(p.h),
+      // The icons of the quests its hero has without a talent, for the panel's quest column.
+      quests: CATALOG.quests[p.h] ?? [],
       // The snapshot has no solo kills, assists or self healing (yet).
       stats: {
         deaths: p.d ?? 0,
@@ -125,16 +124,11 @@ function bestOf(rows, side, stat) {
   return Math.max(0, ...rows.filter((r) => r.side === side).map((r) => r.stats[stat] ?? 0));
 }
 
-function link(anchor, url) {
-  if (url) anchor.href = url;
-  else anchor.removeAttribute("href");
-}
-
 /** The hero's name shrinks to fit its 155 units (Options ScaleToPreventTruncation). */
-function fitHeroName(anchor) {
-  anchor.style.removeProperty("--h");
-  const width = anchor.scrollWidth;
-  if (width > 155) anchor.style.setProperty("--h", String((20 * 155) / width));
+function fitHeroName(element) {
+  element.style.removeProperty("--h");
+  const width = element.scrollWidth;
+  if (width > 155) element.style.setProperty("--h", String((20 * 155) / width));
 }
 
 function fillRow(li, row, model) {
@@ -150,11 +144,11 @@ function fillRow(li, row, model) {
 
   const heroName = li.querySelector(".hero-name");
   heroName.textContent = row.hero.name;
-  link(heroName, row.profile);
   fitHeroName(heroName);
   const playerName = li.querySelector(".player-name");
   playerName.textContent = row.name;
-  link(playerName, row.profile);
+  if (row.profile) playerName.href = row.profile;
+  else playerName.removeAttribute("href");
 
   li.querySelectorAll(".value").forEach((cell, i) => {
     const { stat, best, dash } = COLUMNS[i];
@@ -180,14 +174,14 @@ function fillRow(li, row, model) {
     else icon.removeAttribute("src");
   });
   li.querySelector(".row-quests").replaceChildren(
-    ...row.quests.slice(0, 2).map((quest, i) => {
+    ...row.quests.slice(0, 2).map((src, i) => {
       const slot = document.createElement("div");
       slot.className = "quest-slot";
       slot.dataset.hero = row.heroId;
       slot.dataset.quest = String(i);
       const icon = document.createElement("img");
       icon.alt = "";
-      if (quest.icon) icon.src = `img/abilities/${quest.icon}.png`;
+      if (src) icon.src = src;
       slot.append(icon);
       return slot;
     }),

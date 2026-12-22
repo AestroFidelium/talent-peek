@@ -7,7 +7,7 @@ import { CATALOG } from "./catalog.js";
 import { coloured, describe } from "./runs.js";
 import { TALENTS } from "./talents.js";
 
-/** The name of an appended talent, and the key in the hint (StandardTooltipUpgrade). */
+/** The name of an appended talent, and the hint's key word (StandardTooltipUpgrade). */
 const UPGRADE = "e1c72c";
 const UPGRADE_KEY = "00f0ff";
 
@@ -23,7 +23,7 @@ export function abilityOfTalent(hero, talentId) {
 }
 
 /** The quests the hero has from the start, as abilities.js has them. */
-export function questsOf(hero) {
+function questsOf(hero) {
   return QUESTS[hero] ?? [];
 }
 
@@ -63,8 +63,8 @@ function titled({ name, text }, level) {
 
 /**
  * An ability: its name and key, cost, cooldown and description, then the picked talents
- * that change it, each in short. While Alt is held (`full`) they read whole; else a hint
- * says so.
+ * that change it, each in short with a hint that a click tells more, or whole (`full`).
+ * (The game's hint is "Hold (Alt)"; Twitch allows no keyboard shortcuts.)
  */
 function abilityNodes(ability, { level, picks, full }) {
   const lines = [ability.cost, ability.cooldown].filter(Boolean);
@@ -82,8 +82,9 @@ function abilityNodes(ability, { level, picks, full }) {
     ),
   ];
   if (talents.length > 0 && !full) {
-    const { before, key, after } = CATALOG.showMore;
-    nodes.push(paragraph("tooltip-line tooltip-hint", [before, coloured(key, UPGRADE_KEY), after]));
+    nodes.push(
+      paragraph("tooltip-line tooltip-hint", [coloured("Click", UPGRADE_KEY), " for more information"]),
+    );
   }
   return nodes;
 }

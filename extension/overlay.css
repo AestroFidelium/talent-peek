@@ -99,6 +99,11 @@
   left: 141px;
 }
 
+/* A click tells more of what the picked talents add. */
+.zone[data-more] {
+  cursor: pointer;
+}
+
 /* The mount's button, left of the card. */
 .zone-mount {
   left: -333px;
