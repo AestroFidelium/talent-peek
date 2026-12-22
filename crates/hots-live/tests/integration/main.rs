@@ -4,6 +4,13 @@
 //! lets tests unwrap, index and panic).
 
 #[cfg(test)]
+#[path = "../support/counters.rs"]
+#[expect(
+    dead_code,
+    reason = "the shell tests only write pools, they never compare them"
+)]
+mod counters_support;
+#[cfg(test)]
 #[path = "../support/folders.rs"]
 mod folders_support;
 #[cfg(test)]

@@ -1,9 +1,9 @@
 use hots_live::format::mpq::Archive;
 use hots_live::game::{Game, Input};
 use hots_live::lobby::Lobby;
-use hots_live::save::PlayerStats;
-use hots_live::snapshot::Phase;
-use hots_live::tracker::{TrackerEvent, TrackerTail};
+use hots_live::save::{Count, PlayerStats};
+use hots_live::snapshot::{Added, Origin, Phase, Ride};
+use hots_live::tracker::{TrackerEvent, TrackerTail, Vehicle};
 
 use crate::corpus;
 
@@ -17,7 +17,21 @@ const LARGE: PlayerStats = PlayerStats {
     healing: 199_999,
     damage_taken: 199_999,
     experience: 49_999,
+    self_healing: 99_999,
 };
+
+/// More quests than a player has in a real match (24 counters for all ten at most), with
+/// counts as long as they get.
+fn quests() -> Vec<Added> {
+    let count = |whole: i32| Count::from_fixed(whole * 4096);
+    let origins = [Origin::Hero, Origin::Talent(0), Origin::Talent(3)];
+    origins
+        .map(|origin| Added {
+            origin,
+            counts: [(0, count(30_000)), (4731, count(150))].into(),
+        })
+        .into()
+}
 
 #[test]
 #[ignore = "needs ./corpus (see CLAUDE.md)"]
@@ -31,7 +45,8 @@ fn every_real_match_replays_to_an_end_that_fits_a_message() {
         game.on(Input::NewMatch(Some(lobby))).unwrap();
         for frame in TrackerTail::default().feed(&stream).unwrap() {
             if let Some(event) = TrackerEvent::decode(&frame).unwrap() {
-                game.on(Input::Tracker(event)).unwrap();
+                let at = frame.game_loop();
+                game.on(Input::Tracker { at, event }).unwrap();
             }
         }
 
@@ -49,6 +64,15 @@ fn every_real_match_replays_to_an_end_that_fits_a_message() {
             player.name = Some("Ж".repeat(12).into());
             player.clan = Some("ABCD".into());
             player.stats = Some(LARGE);
+            player.solo_kills = player.solo_kills.max(10);
+            player.counters = quests();
+        }
+        // The most players that can sit in vehicles: both seats of both teams'.
+        for player in snapshot.players.iter_mut().take(4) {
+            player.vehicle = Some(Ride {
+                vehicle: Vehicle::TriglavGunner,
+                level: 20,
+            });
         }
         let json = serde_json::to_string(&snapshot).unwrap();
         assert!(

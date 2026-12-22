@@ -43,3 +43,7 @@ path = "tests/corpus/main.rs"
 [[bench]]
 name = "tracker"
 harness = false
+
+[[bench]]
+name = "save"
+harness = false

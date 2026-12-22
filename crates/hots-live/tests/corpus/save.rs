@@ -48,6 +48,14 @@ fn check_against_replay(save: &RejoinSave, tracker: &[u8]) {
             "{:?}",
             player.player
         );
+        assert_eq!(s.self_healing, stat("SelfHealing"), "{:?}", player.player);
+        let score = [
+            player.score.solo_kills,
+            player.score.takedowns,
+            player.score.deaths,
+        ];
+        let listed = ["SoloKill", "Takedowns", "Deaths"].map(stat);
+        assert_eq!(score.map(u32::from), listed, "{:?}", player.player);
     }
 }
 
@@ -121,6 +129,10 @@ fn totals_never_go_down_during_the_match() {
                     p.stats.healing,
                     p.stats.damage_taken,
                     p.stats.experience,
+                    p.stats.self_healing,
+                    p.score.solo_kills.into(),
+                    p.score.takedowns.into(),
+                    p.score.deaths.into(),
                 ]
             })
             .collect();

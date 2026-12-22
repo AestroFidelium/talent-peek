@@ -29,6 +29,21 @@ struct Stat {
     fixed: bool,
 }
 
+const TAKEDOWNS: Stat = Stat {
+    name: "Takedowns",
+    offset: -88,
+    fixed: true,
+};
+const DEATHS: Stat = Stat {
+    name: "Deaths",
+    offset: -80,
+    fixed: true,
+};
+const SELF_HEALING: Stat = Stat {
+    name: "SelfHealing",
+    offset: -72,
+    fixed: false,
+};
 const HEALING: Stat = Stat {
     name: "Healing",
     offset: -64,
@@ -43,6 +58,11 @@ const SIEGE_DAMAGE: Stat = Stat {
     name: "SiegeDamage",
     offset: 16,
     fixed: false,
+};
+const SOLO_KILLS: Stat = Stat {
+    name: "SoloKill",
+    offset: 56,
+    fixed: true,
 };
 const EXPERIENCE: Stat = Stat {
     name: "ExperienceContribution",
@@ -68,6 +88,19 @@ pub struct PlayerStats {
     pub damage_taken: u32,
     /// Experience contributed to the team.
     pub experience: u32,
+    /// Healing done to themselves.
+    pub self_healing: u32,
+}
+
+/// A player's kills and deaths.
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Hash)]
+pub struct Score {
+    /// Enemy heroes killed by their own blow.
+    pub solo_kills: u16,
+    /// Enemy heroes they took down, alone or with others.
+    pub takedowns: u16,
+    /// Times their hero died.
+    pub deaths: u16,
 }
 
 /// The records of a score file, one per slot.
@@ -121,10 +154,19 @@ impl Record<'_> {
             healing: self.stat(&HEALING)?,
             damage_taken: self.stat(&DAMAGE_TAKEN)?,
             experience: self.stat(&EXPERIENCE)?,
+            self_healing: self.stat(&SELF_HEALING)?,
         })
     }
 
-    fn stat(&self, stat: &Stat) -> Result<u32, SaveError> {
+    pub(super) fn score(&self) -> Result<Score, SaveError> {
+        Ok(Score {
+            solo_kills: self.stat(&SOLO_KILLS)?,
+            takedowns: self.stat(&TAKEDOWNS)?,
+            deaths: self.stat(&DEATHS)?,
+        })
+    }
+
+    fn stat<T: TryFrom<i64>>(&self, stat: &Stat) -> Result<T, SaveError> {
         let short = || SaveError::ShortRecord {
             player: self.player,
         };
@@ -139,7 +181,7 @@ impl Record<'_> {
             .ok_or_else(short)?;
         let raw = i64::from_le_bytes(*bytes);
         let value = if stat.fixed { raw / FIXED_ONE } else { raw };
-        u32::try_from(value).map_err(|_| SaveError::Stat {
+        T::try_from(value).map_err(|_| SaveError::Stat {
             player: self.player,
             stat: stat.name,
             value: raw,

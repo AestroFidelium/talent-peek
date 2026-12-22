@@ -4,6 +4,9 @@
 //! lets tests unwrap, index and panic).
 
 #[cfg(test)]
+#[path = "../support/counters.rs"]
+mod counters_support;
+#[cfg(test)]
 #[path = "../support/game.rs"]
 mod game_support;
 #[cfg(test)]
@@ -33,6 +36,8 @@ mod tracker_support;
 mod versioned_support;
 
 #[cfg(test)]
+mod counters;
+#[cfg(test)]
 mod game;
 #[cfg(test)]
 mod ids;
@@ -41,10 +46,16 @@ mod lobby;
 #[cfg(test)]
 mod mpq;
 #[cfg(test)]
+mod quest_counters;
+#[cfg(test)]
 mod save;
 #[cfg(test)]
 mod snapshot;
 #[cfg(test)]
+mod solo_kills;
+#[cfg(test)]
 mod tracker;
+#[cfg(test)]
+mod vehicles;
 #[cfg(test)]
 mod versioned;

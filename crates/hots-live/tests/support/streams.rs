@@ -2,7 +2,7 @@
 
 use hots_live::game::Input;
 use hots_live::player::PlayerId;
-use hots_live::tracker::TrackerEvent;
+use hots_live::tracker::{GameLoop, TrackerEvent};
 
 use crate::ids_support::{AnyPlayer, ToonParts};
 use crate::tracker_support::{StreamEvent, Timed, TrackerScenario};
@@ -22,12 +22,15 @@ pub(crate) fn level_ups(times: usize) -> Vec<u8> {
     .encode()
 }
 
-/// The input each event of [`level_ups`] makes.
-pub(crate) fn level_up() -> Input {
-    Input::Tracker(TrackerEvent::LevelUp {
-        player: PlayerId::new(1).unwrap(),
-        level: 2,
-    })
+/// The input the `nth` event (from 1) of [`level_ups`] makes.
+pub(crate) fn level_up(nth: u32) -> Input {
+    Input::Tracker {
+        at: GameLoop::new(nth),
+        event: TrackerEvent::LevelUp {
+            player: PlayerId::new(1).unwrap(),
+            level: 2,
+        },
+    }
 }
 
 /// A stream that seats players 1 and 2 on team 1 with the accounts `2-Hero-1-<id>`.

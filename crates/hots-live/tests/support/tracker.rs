@@ -4,11 +4,19 @@
 use bolero::{Driver, TypeGenerator, ValueGenerator};
 use hots_live::player::{PlayerId, Team};
 use hots_live::toon::ToonHandle;
-use hots_live::tracker::{GameLoop, TrackerEvent};
+use hots_live::tracker::{GameLoop, TrackerEvent, UnitEvent, UnitTag, Vehicle};
 
 use crate::ids_support::{AnyPlayer, ToonParts};
 use crate::versioned_support::Node;
 
+/// `SUnitBornEvent`.
+const UNIT_BORN: i64 = 1;
+/// `SUnitDiedEvent`.
+const UNIT_DIED: i64 = 2;
+/// `SUnitOwnerChangeEvent`.
+const UNIT_OWNER_CHANGE: i64 = 3;
+/// `SUpgradeEvent`.
+const UPGRADE: i64 = 5;
 /// `SStatGameEvent`: a named event with string, integer and fixed-point data.
 const STAT_EVENT: i64 = 10;
 /// `SScoreResultEvent`: the end-of-match scoreboard.
@@ -29,6 +37,80 @@ const OTHER_STATS: &[&str] = &[
     "PeriodicXPBreakdown",
     "JungleCampCapture",
 ];
+
+/// Units and upgrades this crate does not follow.
+const OTHER_UNITS: &[&str] = &["FootmanMinion", "TownTownHallL2", "VehicleDragonStatue"];
+const OTHER_UPGRADES: &[&str] = &["NovaSnipeMasterDamageUpgrade", "VehicleDragon", ""];
+
+/// A unit's index and recycle count: one of a few, so events often meet the units they
+/// name.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, TypeGenerator)]
+pub(crate) struct AnyUnit {
+    #[generator(0u32..=3)]
+    index: u32,
+    #[generator(1u32..=2)]
+    recycle: u32,
+}
+
+impl AnyUnit {
+    pub(crate) fn tag(self) -> UnitTag {
+        UnitTag::new(self.index, self.recycle)
+    }
+
+    fn fields(self) -> Vec<(i64, Node)> {
+        vec![
+            (0, Node::Vint(i64::from(self.index))),
+            (1, Node::Vint(i64::from(self.recycle))),
+        ]
+    }
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, TypeGenerator)]
+pub(crate) enum AnyVehicle {
+    Dragon,
+    Pilot,
+    Gunner,
+}
+
+impl AnyVehicle {
+    pub(crate) fn vehicle(self) -> Vehicle {
+        match self {
+            Self::Dragon => Vehicle::DragonKnight,
+            Self::Pilot => Vehicle::TriglavPilot,
+            Self::Gunner => Vehicle::TriglavGunner,
+        }
+    }
+
+    /// The unit's type, as the game names it.
+    pub(crate) fn unit(self) -> &'static str {
+        match self {
+            Self::Dragon => "VehicleDragon",
+            Self::Pilot => "VolskayaVehicle",
+            Self::Gunner => "VolskayaVehicleGunner",
+        }
+    }
+}
+
+/// Who owns a unit, or killed it.
+#[derive(Debug, Clone, Copy, TypeGenerator)]
+pub(crate) enum Owner {
+    Player(AnyPlayer),
+    /// Player 0: the map.
+    Neutral,
+}
+
+impl Owner {
+    pub(crate) fn player(self) -> Option<PlayerId> {
+        match self {
+            Self::Player(player) => Some(player.0),
+            Self::Neutral => None,
+        }
+    }
+
+    fn node(self) -> Node {
+        Node::Vint(self.player().map_or(0, |player| i64::from(player.get())))
+    }
+}
 
 /// One event of a tracker stream.
 #[derive(Debug, Clone, TypeGenerator)]
@@ -61,6 +143,43 @@ pub(crate) enum StreamEvent {
         #[generator(bolero::produce::<Vec<AnyPlayer>>().with().len(0usize..=6))]
         killers: Vec<AnyPlayer>,
     },
+    /// A hero's unit appears; the map's own (as in a brawl) is no player's.
+    HeroBorn {
+        unit: AnyUnit,
+        owner: Owner,
+        #[generator(0usize..HEROES.len())]
+        hero: usize,
+    },
+    VehicleBorn {
+        unit: AnyUnit,
+        owner: Owner,
+        vehicle: AnyVehicle,
+    },
+    OtherBorn {
+        unit: AnyUnit,
+        owner: Owner,
+        #[generator(0usize..OTHER_UNITS.len())]
+        kind: usize,
+    },
+    UnitDied {
+        unit: AnyUnit,
+        /// `None`: it went without a killer.
+        killer: Option<Owner>,
+    },
+    OwnerChanged {
+        unit: AnyUnit,
+        owner: Owner,
+    },
+    VehicleUpgraded {
+        player: AnyPlayer,
+        vehicle: AnyVehicle,
+        count: u8,
+    },
+    OtherUpgrade {
+        player: AnyPlayer,
+        #[generator(0usize..OTHER_UPGRADES.len())]
+        name: usize,
+    },
     /// The scoreboard, at the end or mid-match.
     ScoreResult {
         when: Scoreboard,
@@ -74,9 +193,9 @@ pub(crate) enum StreamEvent {
         name: usize,
         player: AnyPlayer,
     },
-    /// An event of another kind (unit born, upgrade, …).
+    /// An event of another kind (unit type change, unit positions, …).
     Other {
-        #[generator(0i64..STAT_EVENT)]
+        #[generator(UPGRADE + 1..STAT_EVENT)]
         id: i64,
         payload: i64,
     },
@@ -174,6 +293,27 @@ fn stat(name: &str, strings: Vec<(&str, Node)>, ints: Vec<(&str, Node)>) -> (i64
     (STAT_EVENT, body)
 }
 
+fn born(unit: AnyUnit, kind: &str, owner: Owner) -> (i64, Node) {
+    let mut fields = unit.fields();
+    fields.extend([
+        (2, text(kind)),
+        (3, owner.node()),
+        (4, owner.node()),
+        (5, Node::Vint(40)),
+        (6, Node::Vint(60)),
+    ]);
+    (UNIT_BORN, Node::Struct(fields))
+}
+
+fn upgrade(player: AnyPlayer, name: &str, count: u8) -> (i64, Node) {
+    let fields = vec![
+        (0, id(player)),
+        (1, text(name)),
+        (2, Node::Vint(i64::from(count))),
+    ];
+    (UPGRADE, Node::Struct(fields))
+}
+
 impl StreamEvent {
     fn frame(&self) -> (i64, Node) {
         match self {
@@ -208,6 +348,34 @@ impl StreamEvent {
                 ints.extend(killers.iter().map(|killer| ("KillingPlayer", id(*killer))));
                 stat("PlayerDeath", vec![], ints)
             }
+            Self::HeroBorn { unit, owner, hero } => born(*unit, HEROES[*hero], *owner),
+            Self::VehicleBorn {
+                unit,
+                owner,
+                vehicle,
+            } => born(*unit, vehicle.unit(), *owner),
+            Self::OtherBorn { unit, owner, kind } => born(*unit, OTHER_UNITS[*kind], *owner),
+            Self::UnitDied { unit, killer } => {
+                let mut fields = unit.fields();
+                let killer = killer.map(|killer| Box::new(killer.node()));
+                fields.extend([
+                    (2, Node::Optional(killer)),
+                    (3, Node::Vint(40)),
+                    (4, Node::Vint(60)),
+                ]);
+                (UNIT_DIED, Node::Struct(fields))
+            }
+            Self::OwnerChanged { unit, owner } => {
+                let mut fields = unit.fields();
+                fields.extend([(2, owner.node()), (3, owner.node())]);
+                (UNIT_OWNER_CHANGE, Node::Struct(fields))
+            }
+            Self::VehicleUpgraded {
+                player,
+                vehicle,
+                count,
+            } => upgrade(*player, &format!("{}Upgrade", vehicle.unit()), *count),
+            Self::OtherUpgrade { player, name } => upgrade(*player, OTHER_UPGRADES[*name], 1),
             Self::ScoreResult { when, levels } => (SCORE_RESULT, scoreboard(*when, levels)),
             Self::OtherStat { name, player } => {
                 stat(OTHER_STATS[*name], vec![], vec![("PlayerID", id(*player))])
@@ -245,6 +413,31 @@ impl StreamEvent {
                     killers: killers.into(),
                 }
             }
+            Self::HeroBorn { unit, owner, .. } => TrackerEvent::Unit(UnitEvent::HeroBorn {
+                unit: unit.tag(),
+                player: owner.player()?,
+            }),
+            Self::VehicleBorn { unit, vehicle, .. } => TrackerEvent::Unit(UnitEvent::VehicleBorn {
+                unit: unit.tag(),
+                vehicle: vehicle.vehicle(),
+            }),
+            Self::UnitDied { unit, killer } => TrackerEvent::Unit(UnitEvent::Died {
+                unit: unit.tag(),
+                killer: killer.and_then(Owner::player),
+            }),
+            Self::OwnerChanged { unit, owner } => TrackerEvent::Unit(UnitEvent::OwnerChanged {
+                unit: unit.tag(),
+                owner: owner.player(),
+            }),
+            Self::VehicleUpgraded {
+                player,
+                vehicle,
+                count,
+            } => TrackerEvent::Unit(UnitEvent::VehicleUpgraded {
+                player: player.0,
+                vehicle: vehicle.vehicle(),
+                count: *count,
+            }),
             Self::ScoreResult {
                 when: Scoreboard::MatchOver,
                 ..
@@ -253,6 +446,8 @@ impl StreamEvent {
                 when: Scoreboard::MidMatch,
                 ..
             }
+            | Self::OtherBorn { .. }
+            | Self::OtherUpgrade { .. }
             | Self::OtherStat { .. }
             | Self::Other { .. } => return None,
         })

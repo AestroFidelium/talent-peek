@@ -5,6 +5,7 @@ use crate::player::{PlayerId, Team};
 use crate::toon::ToonHandle;
 
 use super::Frame;
+use super::unit::{self, UnitEvent};
 
 /// `SStatGameEvent`: a named event with string, integer and fixed-point data.
 const STAT_EVENT: i64 = 10;
@@ -52,6 +53,9 @@ pub enum TrackerEvent {
         /// The players credited with the takedown, in id order, each once.
         killers: Box<[PlayerId]>,
     },
+    /// Something happens to a unit. The map's units appear before the first player takes
+    /// their slot, and some still die after the match is over.
+    Unit(UnitEvent),
     /// The match is over: the scoreboard was written with the levels filled in.
     MatchEnded,
 }
@@ -87,6 +91,9 @@ impl TrackerEvent {
     /// When it is one this crate follows but its data is missing or out of range.
     pub fn decode(frame: &Frame) -> Result<Option<Self>, EventError> {
         match frame.id() {
+            id @ (unit::BORN | unit::DIED | unit::OWNER_CHANGE | unit::UPGRADE) => {
+                Ok(UnitEvent::decode(id, frame.event())?.map(TrackerEvent::Unit))
+            }
             SCORE_RESULT => score_result(frame.event()),
             STAT_EVENT => {
                 let event = frame.event();

@@ -3,12 +3,13 @@ use std::os::unix::fs::PermissionsExt;
 use bolero::{TypeGenerator, check};
 use hots_live::game::Input;
 use hots_live::lobby::{Lobby, LobbyError};
-use hots_live::save::RejoinSave;
+use hots_live::save::{Counters, CountersError, RejoinSave};
 use hots_live::tracker::{EventError, StreamError};
 use hots_live::watch::{WatchError, Watcher};
 
 use crate::folders_support::Folders;
 use crate::lobby_support::LobbyScenario;
+use crate::mpq_support::{ArchiveScenario, File, Storage};
 use crate::save_support::SaveScenario;
 use crate::streams_support::{level_up, level_ups};
 use crate::tracker_support::{Chunked, TrackerScenario};
@@ -26,7 +27,7 @@ fn events(stream: &TrackerScenario) -> Vec<Input> {
     stream
         .expected()
         .into_iter()
-        .map(|(_, event)| Input::Tracker(event))
+        .map(|(at, event)| Input::Tracker { at, event })
         .collect()
 }
 
@@ -96,7 +97,10 @@ fn a_stream_that_shrinks_is_read_again_from_the_start() {
     let folders = Folders::new();
     folders.write_stream(&level_ups(3));
     let mut watcher = Watcher::new(folders.game());
-    assert_eq!(inputs(&mut watcher), [level_up(), level_up(), level_up()]);
+    assert_eq!(
+        inputs(&mut watcher),
+        [level_up(1), level_up(2), level_up(3)]
+    );
 
     folders.write_stream(&level_ups(1));
     let polled = watcher.poll();
@@ -105,7 +109,7 @@ fn a_stream_that_shrinks_is_read_again_from_the_start() {
         "{polled:?}"
     );
     assert!(
-        matches!(&polled[1..], [Ok(input)] if *input == level_up()),
+        matches!(&polled[1..], [Ok(input)] if *input == level_up(1)),
         "{polled:?}"
     );
 }
@@ -134,7 +138,7 @@ fn a_broken_stream_is_reported_once_and_left_until_the_next_match() {
     folders.write_stream(&level_ups(1));
     let polled = watcher.poll();
     assert!(
-        matches!(&polled[..], [Err(WatchError::Lobby(LobbyError::NoPlayers)), Ok(Input::NewMatch(None)), Ok(input)] if *input == level_up()),
+        matches!(&polled[..], [Err(WatchError::Lobby(LobbyError::NoPlayers)), Ok(Input::NewMatch(None)), Ok(input)] if *input == level_up(1)),
         "{polled:?}"
     );
 }
@@ -151,7 +155,7 @@ fn an_event_without_its_data_is_reported_and_the_stream_goes_on() {
     let mut watcher = Watcher::new(folders.game());
     let polled = watcher.poll();
     assert!(
-        matches!(&polled[..], [Err(WatchError::Event(EventError::Missing { .. })), Ok(input)] if *input == level_up()),
+        matches!(&polled[..], [Err(WatchError::Event(EventError::Missing { .. })), Ok(input)] if *input == level_up(2)),
         "{polled:?}"
     );
 }
@@ -197,7 +201,8 @@ fn accounts(handles: &[&str]) -> Input {
 }
 
 fn save(scenario: &SaveScenario) -> Input {
-    Input::Save(RejoinSave::parse(&scenario.details(), &scenario.scores()).unwrap())
+    let save = RejoinSave::parse(&scenario.details(), &scenario.scores()).unwrap();
+    Input::Save(save.with_counters(Counters::parse(&scenario.pool.encode()).unwrap()))
 }
 
 #[test]
@@ -235,6 +240,53 @@ fn each_new_save_is_reported_once() {
             assert_eq!(inputs(&mut watcher), [save(&saves.second)]);
         }
         assert!(watcher.poll().is_empty());
+    });
+}
+
+/// A save whose archive holds these files, stored plainly.
+fn archive(files: &[(&str, Vec<u8>)]) -> Vec<u8> {
+    ArchiveScenario {
+        prefix: Vec::new(),
+        files: files
+            .iter()
+            .map(|(name, contents)| File {
+                name: (*name).into(),
+                contents: contents.clone(),
+                storage: Storage::Bzip2,
+            })
+            .collect(),
+        spare_slots: 2,
+    }
+    .write()
+}
+
+#[test]
+fn a_save_whose_counters_do_not_read_gives_its_totals_and_is_reported() {
+    check!().with_type::<SaveScenario>().for_each(|scenario| {
+        let folders = Folders::new();
+        let files = [
+            ("save.details", scenario.details()),
+            ("save.ioSync22", scenario.scores()),
+            ("save.ioSync34", vec![1, 0, 0, 0, 1, 0, 0, 0]),
+        ];
+        folders.write_save("1/2-Hero-1-5", "0x1.StormSave", &archive(&files));
+        let mut watcher = Watcher::new(folders.game());
+        let polled = watcher.poll();
+        let [Ok(Input::Accounts(_)), Err(error), Ok(Input::Save(save))] = &polled[..] else {
+            panic!("{polled:?}");
+        };
+        assert!(
+            matches!(
+                error,
+                WatchError::Counters {
+                    error: CountersError::NoSlot { slot: 0 },
+                    ..
+                }
+            ),
+            "{error:?}"
+        );
+        assert_eq!(save.players(), scenario.expected());
+        assert_eq!(save.counters(), None);
     });
 }
 
@@ -284,7 +336,7 @@ fn a_folder_that_cannot_be_entered_is_reported_and_tried_again() {
     );
     let polled = watcher.poll();
     assert!(
-        matches!(&polled[..], [Err(WatchError::Lobby(_)), Ok(Input::NewMatch(None)), Ok(input)] if *input == level_up()),
+        matches!(&polled[..], [Err(WatchError::Lobby(_)), Ok(Input::NewMatch(None)), Ok(input)] if *input == level_up(1)),
         "{polled:?}"
     );
 }
@@ -303,7 +355,7 @@ fn a_stream_that_cannot_be_read_is_tried_again() {
     );
 
     std::fs::set_permissions(&stream, std::fs::Permissions::from_mode(0o644)).unwrap();
-    assert_eq!(inputs(&mut watcher), [level_up()]);
+    assert_eq!(inputs(&mut watcher), [level_up(1)]);
 }
 
 #[test]

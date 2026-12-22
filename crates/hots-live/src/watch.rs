@@ -16,7 +16,7 @@ use std::path::{Path, PathBuf};
 use crate::format::mpq::Archive;
 use crate::game::Input;
 use crate::lobby::{Lobby, LobbyError};
-use crate::save::{RejoinSave, SaveError};
+use crate::save::{Counters, CountersError, RejoinSave, SaveError};
 use crate::toon::ToonHandle;
 use crate::tracker::{EventError, StreamError, TrackerEvent, TrackerTail};
 
@@ -97,6 +97,15 @@ pub enum WatchError {
         /// Why.
         #[source]
         error: SaveError,
+    },
+    /// The counters of a rejoin save could not be read; its totals were.
+    #[error("cannot read the quests' counters in the rejoin save {}", path.display())]
+    Counters {
+        /// The save.
+        path: PathBuf,
+        /// Why.
+        #[source]
+        error: CountersError,
     },
     /// The tracker stream got shorter without a new lobby: it is read again from the
     /// start.
@@ -210,7 +219,10 @@ impl Watcher {
             Ok(frames) => found.extend(frames.iter().filter_map(|frame| {
                 TrackerEvent::decode(frame)
                     .map_err(WatchError::Event)
-                    .map(|event| event.map(Input::Tracker))
+                    .map(|event| {
+                        let at = frame.game_loop();
+                        event.map(|event| Input::Tracker { at, event })
+                    })
                     .transpose()
             })),
             Err(error) => {
@@ -231,15 +243,24 @@ impl Watcher {
         let path = path.clone();
         // A save the game is still writing has another stamp once it is done, so it is
         // read again then; a broken one is reported once.
-        let read = match fs::read(&path) {
-            Ok(bytes) => Archive::open(bytes)
-                .map_err(SaveError::from)
-                .and_then(|archive| RejoinSave::read(&archive))
-                .map(Input::Save)
-                .map_err(|error| WatchError::Save { path, error }),
-            Err(error) => Err(WatchError::Read { path, error }),
+        let bytes = match fs::read(&path) {
+            Ok(bytes) => bytes,
+            Err(error) => {
+                found.push(Err(WatchError::Read { path, error }));
+                return;
+            }
         };
-        found.push(read);
+        let read = Archive::open(bytes)
+            .map_err(SaveError::from)
+            .and_then(|archive| Ok((RejoinSave::read(&archive)?, Counters::read(&archive))));
+        match read {
+            Ok((save, Ok(counters))) => found.push(Ok(Input::Save(save.with_counters(counters)))),
+            Ok((save, Err(error))) => {
+                found.push(Err(WatchError::Counters { path, error }));
+                found.push(Ok(Input::Save(save)));
+            }
+            Err(error) => found.push(Err(WatchError::Save { path, error })),
+        }
     }
 }
 

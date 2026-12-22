@@ -16,6 +16,8 @@ mod folders_support;
 mod scoreboard_support;
 
 #[cfg(test)]
+mod counters;
+#[cfg(test)]
 mod follow;
 #[cfg(test)]
 mod game;
@@ -27,5 +29,7 @@ mod mpq;
 mod save;
 #[cfg(test)]
 mod tracker;
+#[cfg(test)]
+mod units;
 #[cfg(test)]
 mod versioned;

@@ -1,5 +1,5 @@
 //! The tracker stream, `replay.tracker.events`: what happens in a match (players
-//! joining, talents, levels, deaths), written while the match runs.
+//! joining, talents, levels, deaths, units), written while the match runs.
 //!
 //! The file is not compressed: it is a plain run of frames (delta game loops, event
 //! id, event) in the versioned format. The game appends to it a 4 KiB page at a time, so
@@ -8,9 +8,11 @@
 
 mod event;
 mod tail;
+mod unit;
 
 pub use event::{EventError, TrackerEvent};
 pub use tail::{Frame, StreamError, TrackerTail};
+pub use unit::{UnitEvent, UnitTag, Vehicle};
 
 /// A point in game time, counted in game loops (16 a second) from the start of the
 /// match.
