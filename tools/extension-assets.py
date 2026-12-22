@@ -5,10 +5,11 @@ The overlay copies the game's own leader panel (HeroLeaderPanel.StormLayout) and
 panel (HeroTalentTreeSelectionPanel.StormLayout), so their textures and font come from the
 game, extracted from CASC into one folder
 (--extracted, default /mnt/Projects/HotsExtracted). Nothing here runs at build time:
-the copied files, extension/catalog.js, extension/talents.js and extension/abilities.js
-are committed, and this script is rerun when the game or the hero list changes. The texts
-of the talents and abilities are computed by the hots-data crate (`cargo run -p
-hots-data`), so this runs in the dev shell.
+the copied files, extension/catalog.js, extension/talents.js, extension/abilities.js and
+extension/vehicles.js are committed, and this script is rerun when the game or the hero list
+changes. The texts of the talents and abilities are computed by the hots-data crate (`cargo
+run -p hots-data`), so this runs in the dev shell. extension/status.js is written by hand;
+this checks the talents and abilities it names.
 
     tools/extension-assets.py [--extracted DIR] [HERO ...]
 
@@ -60,6 +61,7 @@ storm_ui_ingame_leader_talent_bg storm_ui_ingame_leader_talent_unavailable
 storm_ui_ingame_leader_talent_unselected storm_ui_ingame_leader_talent_available
 storm_ui_ingame_leader_talent_available_ult storm_ui_ingame_leader_ultimate_unavailable
 storm_ui_ingame_leader_progressbar storm_ui_ingame_leader_progressbar_red
+storm_ui_ingame_tab_screen_quest_progress_bar storm_ui_ingame_tab_screen_questcomplete
 storm_ui_hud_log_icon_quest storm_ui_glues_ranked_portrait_backgroundtiles_glow
 storm_ui_scorescreen_icon_kills_blue storm_ui_scorescreen_icon_kills_red
 storm_ui_tooltip_topborder
@@ -79,6 +81,17 @@ storm_ui_heroselect_customizepanel_hotkeyborder_heroic
 storm_ui_heroselect_customizepanel_hotkeyborder_passive
 storm_ui_heroselect_customizepanel_hotkeyborder_active
 storm_ui_heroselect_customizepanel_abilityframe_upgradearrow
+""".split()
+# The command card drawn for another hero's abilities.
+UI += """
+storm_ui_ingame_abilitybuttonborder hud_btn_bg_ability_passive hud_btn_bg_ability_locked
+hud_btn_bg_ability_inventory_alphamask
+hud_btn_bg_ability_bookend_l_normal hud_btn_bg_ability_bookend_l_alphamask
+storm_ui_icon_generic_mount
+""".split()
+# Another hero's widget: the ring, its icon's mask and Hanzo's arrow.
+UI += """
+storm_ui_hud_chrome_ring storm_ui_hud_genericheroui_ringicon_mask storm_ui_hud_hanzo_arrow_basic
 """.split()
 UI += [
     f"storm_ui_deathrecap_{tab}_button{state}"
@@ -231,20 +244,34 @@ def main():
                 copy(game.texture(icon), OUT / "img/talents" / icon)
                 catalog["talents"][talent] = "img/talents/" + icon
 
+    talents = hero_texts("talents", args.extracted, heroes)
     abilities = hero_texts("abilities", args.extracted, heroes)
+    vehicles = hero_texts("vehicles", args.extracted, [])
     listed, quests = constants(abilities)
-    # The module names the icons of the abilities and the quests by their textures; the
-    # extension holds them here.
-    icons = {entry["icon"] for heroes in (listed, quests) for each in heroes.values()
-             for entry in each if "icon" in entry}
-    for icon in icons:
-        copy(game.texture(icon + ".png"), OUT / "img/abilities" / (icon + ".png"))
-    # The quests' icons by their paths, in the module's order: the page draws these alone.
-    catalog["quests"] = {
-        hero: [f"img/abilities/{quest['icon']}.png" if "icon" in quest else None
-               for quest in each]
-        for hero, each in quests.items()
+    driven, = constants(vehicles)
+    if not args.heroes:
+        check_status(constants(talents)[0], listed)
+
+    # The modules name the icons of the abilities and the quests by their textures; the page
+    # takes their paths from the catalog. Most are a talent's icon too, and there already.
+    shared = set(catalog["talents"].values())
+
+    def icon(entry):
+        if "icon" not in entry:
+            return None
+        name = entry["icon"] + ".png"
+        path = f"img/talents/{name}"
+        if path not in shared:
+            path = f"img/abilities/{name}"
+            copy(game.texture(name), OUT / path)
+        return path
+
+    catalog["abilities"] = {
+        ability["id"]: path
+        for of in (listed, driven) for each in of.values() for ability in each
+        if (path := icon(ability)) is not None
     }
+    catalog["quests"] = {hero: [icon(quest) for quest in each] for hero, each in quests.items()}
 
     body = json.dumps(catalog, indent=2, sort_keys=True)
     (OUT / "catalog.js").write_text(
@@ -252,9 +279,8 @@ def main():
         f"export const CATALOG = {body};\n",
         encoding="utf-8",
     )
-    (OUT / "talents.js").write_text(hero_texts("talents", args.extracted, heroes),
-                                    encoding="utf-8")
-    (OUT / "abilities.js").write_text(abilities, encoding="utf-8")
+    for name, module in (("talents", talents), ("abilities", abilities), ("vehicles", vehicles)):
+        (OUT / f"{name}.js").write_text(module, encoding="utf-8")
     print(f"{len(UI)} UI textures, {len(catalog['heroes'])} heroes, "
           f"{len(catalog['talents'])} talents, "
           f"{sum(len(each) for each in listed.values())} abilities, "
@@ -267,9 +293,20 @@ def constants(module):
             re.findall(r"^export const \w+ = (.*?);$", module, re.MULTILINE | re.DOTALL)]
 
 
+def check_status(talents, abilities):
+    """Stops at a hero, a talent or an ability of extension/status.js the game does not have."""
+    known = {"quest", "attack"} | talents.keys()
+    known |= {ability["id"] for each in abilities.values() for ability in each}
+    table = (OUT / "status.js").read_text(encoding="utf-8")
+    for hero, ids in re.findall(r"^  (\w+): \[(.*?)\]", table, re.MULTILINE | re.DOTALL):
+        unknown = set(re.findall(r'"(\w+)"', ids)) - known
+        if hero not in abilities or unknown:
+            sys.exit(f"status.js: the game has no {', '.join(unknown) or hero}")
+
+
 def hero_texts(kind, extracted, heroes):
-    """A JavaScript module of the heroes' texts (talents, or abilities and quests), from the
-    hots-data crate."""
+    """A JavaScript module of texts from the hots-data crate: the heroes' talents, their
+    abilities and quests, or the vehicles' abilities (of no hero)."""
     return subprocess.run(
         ["cargo", "run", "--quiet", "--release", "-p", "hots-data", "--",
          kind, "--extracted", str(extracted), *heroes],

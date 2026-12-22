@@ -11,6 +11,9 @@
  */
 .stage {
   pointer-events: none;
+  /* A HUD, not a page: neither a double click nor Ctrl+A marks its texts. */
+  -webkit-user-select: none;
+  user-select: none;
 }
 
 .screen {
@@ -99,8 +102,20 @@
   left: 141px;
 }
 
+/*
+ * The active talents' places over the abilities (DynamicButtonTemplate): hexagons 69 wide
+ * and 80 high, their centres 146 above the bottom, the first 233 left of the middle.
+ */
+.zone-active {
+  left: calc(-267.5px + var(--slot) * 94px);
+  bottom: 106px;
+  width: 69px;
+  height: 80px;
+  clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+}
+
 /* A click tells more of what the picked talents add. */
-.zone[data-more] {
+[data-more] {
   cursor: pointer;
 }
 
@@ -125,13 +140,182 @@
   cursor: pointer;
 }
 
-/* The score and the timer at the top of the screen. */
+/*
+ * The hero's own widget over the health bar (HeroSpecificStatusContainer): each hero's has
+ * its own shape, all of them fit in here.
+ */
+.zone-status {
+  left: 220px;
+  bottom: 108px;
+  width: 185px;
+  height: 104px;
+}
+
+/* The buffs right of the number under the mana bar (HeroBuffDebuffPanel). */
+.zone-buffs {
+  left: 236px;
+  bottom: 17px;
+  width: 180px;
+  height: 35px;
+}
+
+/* The score and the timer at the top of the screen (TopBarBacking, 309 wide). */
 .zone-score {
-  left: -260px;
+  left: -154px;
   top: 0;
-  width: 410px;
-  height: 80px;
+  width: 308px;
+  height: 82px;
   cursor: pointer;
+}
+
+/*
+ * The heroes at the top: slanted portraits 128 wide, 98 apart, the first 127.5 off the
+ * middle.
+ */
+.zone-hero {
+  top: 5px;
+  width: 128px;
+  height: 56px;
+  cursor: pointer;
+}
+
+.zone-hero[data-side="left"] {
+  right: calc(127.5px + var(--place) * 98px);
+  clip-path: polygon(3% 0, 77% 0, 98% 100%, 24% 100%);
+}
+
+.zone-hero[data-side="right"] {
+  left: calc(127.5px + var(--place) * 98px);
+  clip-path: polygon(23% 0, 97% 0, 76% 100%, 2% 100%);
+}
+
+/*
+ * Another hero's abilities, drawn over the stream's buttons in the game's sizes: a button is
+ * 126 wide with its frame, an icon 80; an active talent's 102 and 67; the mount's 83 x 54.
+ */
+.command-card > * {
+  position: absolute;
+}
+
+.command-card > [hidden] {
+  display: none;
+}
+
+.card-ability {
+  bottom: -8px;
+  width: 126px;
+  height: 126px;
+  --icon: 23px;
+  --mask: url("img/ui/hud_btn_bg_ability_alphamask.png") 0 0 / 100% 100%;
+  --frame: url("img/ui/storm_ui_ingame_abilitybuttonborder.png") 0 0 / 100% 100%;
+}
+
+.card-ability[data-passive] {
+  --frame: url("img/ui/hud_btn_bg_ability_passive.png") 0 0 / 100% 100%;
+}
+
+.card-ability[data-key="Q"] {
+  left: -251px;
+}
+.card-ability[data-key="W"] {
+  left: -157px;
+}
+.card-ability[data-key="E"] {
+  left: -63px;
+}
+.card-ability[data-key="R"] {
+  left: 31px;
+}
+.card-ability[data-key="D"] {
+  left: 125px;
+}
+
+.card-active {
+  left: calc(-284px + var(--slot) * 94px);
+  bottom: 95px;
+  width: 102px;
+  height: 102px;
+  --icon: 17.5px;
+  --mask: url("img/ui/hud_btn_bg_ability_inventory_alphamask.png") 0 0 / 100% 100%;
+  --frame: url("img/ui/storm_ui_ingame_abilitybuttonborder.png") 0 0 / 100% 100%;
+}
+
+/*
+ * The lock over an active talent of the streamer's, for a hero without a match for it: dark
+ * where the stream has the number, left under the hexagon.
+ */
+.card-active[data-locked] {
+  --frame:
+    radial-gradient(20px 20px at 30px 84px, #0d0b1f 45%, transparent),
+    url("img/ui/storm_ui_ingame_abilitybuttonborder.png") 0 0 / 100% 100%;
+}
+
+.card-mount {
+  left: -339px;
+  bottom: 0;
+  width: 83px;
+  height: 54px;
+  --icon: 1px;
+  --mask: url("img/ui/hud_btn_bg_ability_bookend_l_alphamask.png") 0 0 / 100% 100%;
+  --frame: url("img/ui/hud_btn_bg_ability_bookend_l_normal.png") 3px 0 / 100% 100% no-repeat;
+}
+
+/* The black under an icon covers the stream's own. */
+.command-card > ::before,
+.command-card img {
+  content: "";
+  position: absolute;
+  inset: var(--icon);
+  width: calc(100% - 2 * var(--icon));
+  height: calc(100% - 2 * var(--icon));
+  mask: var(--mask);
+}
+
+.command-card > ::before {
+  background: #000;
+}
+
+.command-card :is(img, span)[hidden] {
+  display: none;
+}
+
+.command-card > ::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--frame);
+}
+
+/* The key (Storm_CommandButtonHotkeyLabel_Small): white in a black outline, over the frame. */
+.command-card span {
+  position: absolute;
+  z-index: 1;
+  left: 36px;
+  bottom: 18px;
+  transform: translateX(-50%);
+  font: 700 21px / 1 "Metronic", sans-serif;
+  color: #fff;
+  text-shadow:
+    -1.5px 0 #000,
+    1.5px 0 #000,
+    0 -1.5px #000,
+    0 1.5px #000,
+    -1px -1px #000,
+    1px -1px #000,
+    -1px 1px #000,
+    1px 1px #000;
+}
+
+.card-active span {
+  left: 30px;
+  bottom: 8px;
+  font-size: 18px;
+}
+
+.card-mount span {
+  left: 22px;
+  bottom: 7px;
+  font-size: 18px;
 }
 
 /* The scoreboard's portraits open a player's talents. */
@@ -141,9 +325,10 @@
 
 /*
  * The talent panel. Its base (Storm_UI_InGame_TalentPanelBase, 452 x 200) lies 25 units
- * from the left and its top 298 above the bottom; only its top 86, the tier buttons'
- * strip, is drawn, so that the portrait and the bars under it stay in sight. The panel
- * is as wide as its rows reach (25 + 452), so a tooltip beside it clears them.
+ * from the left and its top 298 above the bottom. The game draws it under the portrait,
+ * the health bar and the hero's widget; over the video it is cut out around the first two,
+ * and clears over the widget (`data-widget`, when the hero has one on). The panel is as wide
+ * as its rows reach (25 + 452), so a tooltip beside it clears them.
  */
 .talent-panel {
   left: 0;
@@ -171,12 +356,58 @@
 .talent-base {
   /* Half a unit left of the rows: the hexagons drawn on it lie half a unit off the buttons'. */
   left: 24.5px;
-  bottom: 212px;
+  bottom: 98px;
   width: 452px;
-  height: 86px;
+  height: 200px;
   /* A nine-slice 200 high of a texture of 216: its top third keeps its size. */
-  background: url("img/ui/storm_ui_ingame_talentpanelbase.png") 0 0 / 452px 216px no-repeat;
+  border: 0 solid;
+  border-image: url("img/ui/storm_ui_ingame_talentpanelbase.png") 72 20 fill / 72px 20px;
+  /* Over the bar's top edge and around the portrait's hexagon. */
+  clip-path: polygon(0 0, 100% 0, 100% 193px, 210.5px 193px, 212.5px 190px, 158.5px 96px, 49px 96px, 0 181px);
   pointer-events: auto;
+}
+
+/* Another hero's: the stream's widget is the streamer's, so nothing shows through. */
+.talent-panel:not([data-own]) .talent-base {
+  background: #0f0d20;
+}
+
+/*
+ * That hero's widgets instead (CircularHeroUITemplate: the ring, 80 x 84, and the icon, 76,
+ * 2 and 4 into it), as far as two stand side by side.
+ */
+.talent-widgets {
+  left: 246px;
+  bottom: 113px;
+  display: flex;
+  gap: 14px;
+}
+
+.hero-widget {
+  position: relative;
+  width: 80px;
+  height: 84px;
+  pointer-events: auto;
+}
+
+.hero-widget img {
+  position: absolute;
+  left: 2px;
+  top: 4px;
+  width: 76px;
+  height: 76px;
+  mask: url("img/ui/storm_ui_hud_genericheroui_ringicon_mask.png") 0 0 / 100% 100%;
+}
+
+.hero-widget::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("img/ui/storm_ui_hud_chrome_ring.png") 0 0 / 100% 100%;
+}
+
+.talent-panel[data-widget] .talent-base {
+  mask: radial-gradient(130px 66px at 286px 146px, rgb(0 0 0 / 0.1) 0 68%, #000);
 }
 
 /* Whose tree it is, over the top row; not for the streamer's own, which the game shows. */
@@ -401,7 +632,7 @@
 }
 
 /* A picked quest's frame (QuestIconBorder, 64 x 72), a unit above the button's bottom. */
-.talent-tier[data-quest]::after {
+.talent-tier[data-mark="quest"]::after {
   content: "";
   position: absolute;
   left: -14px;
@@ -549,6 +780,13 @@
   font: 400 18px / 32px "Metronic", sans-serif;
   color: #bfd4fd;
   text-shadow: 1px 1px 0 rgb(0 0 0 / 0.75);
+}
+
+/* A quest's progress, and how old it may be. */
+.tooltip-progress {
+  margin-top: 4px;
+  line-height: 24px;
+  white-space: pre-line;
 }
 
 /* What a picked talent adds, a line apart, and the hint about it. */

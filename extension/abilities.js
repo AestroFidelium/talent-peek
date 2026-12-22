@@ -250,7 +250,7 @@ export const ABILITIES = {
           "text": "20%"
         },
         {
-          "text": " of their Maximum health when a nearby minion dies.Locusts lose health over "
+          "text": " of their Maximum health when a nearby minion dies.\n\nLocusts lose health over "
         },
         {
           "color": "bfd4fd",
@@ -393,7 +393,7 @@ export const ABILITIES = {
           "text": "Vector Targeting"
         },
         {
-          "text": "Create a force, pushing Alarak and all enemies hit from the targeted point towards the targeted direction. Deals "
+          "text": "\nCreate a force, pushing Alarak and all enemies hit from the targeted point towards the targeted direction. Deals "
         },
         {
           "color": "bfd4fd",
@@ -5705,7 +5705,7 @@ export const ABILITIES = {
           "text": "50%"
         },
         {
-          "text": " damage against Structures."
+          "text": " damage against Structures.\n\n"
         },
         {
           "color": "ff8000",
@@ -9335,7 +9335,7 @@ export const ABILITIES = {
           "text": "Vector Targeting"
         },
         {
-          "text": "Dispense a slick of oil that lasts for "
+          "text": "\nDispense a slick of oil that lasts for "
         },
         {
           "color": "bfd4fd",
@@ -12404,7 +12404,7 @@ export const ABILITIES = {
           "text": "3"
         },
         {
-          "text": " seconds.If the Shield lasts the full duration, this ability can be reactivated within "
+          "text": " seconds.\n\nIf the Shield lasts the full duration, this ability can be reactivated within "
         },
         {
           "color": "bfd4fd",
@@ -14045,7 +14045,7 @@ export const ABILITIES = {
           "text": "?"
         },
         {
-          "text": " stacks."
+          "text": " stacks.\n\n"
         },
         {
           "icon": "quest"
@@ -16080,7 +16080,7 @@ export const ABILITIES = {
           "text": "1.5"
         },
         {
-          "text": " seconds.Containment Disc automatically activates "
+          "text": " seconds.\n\nContainment Disc automatically activates "
         },
         {
           "color": "bfd4fd",
@@ -16278,7 +16278,7 @@ export const ABILITIES = {
           "text": "3"
         },
         {
-          "text": " Seconds.This ability's base damage provides double healing from Vampiric Touch."
+          "text": " Seconds.\n\nThis ability's base damage provides double healing from Vampiric Touch."
         }
       ]
     },
@@ -17899,7 +17899,7 @@ export const ABILITIES = {
           "text": "1.5"
         },
         {
-          "text": " seconds.Can be canceled during sliding."
+          "text": " seconds.\n\nCan be canceled during sliding."
         }
       ]
     },
@@ -18754,7 +18754,7 @@ export const ABILITIES = {
           "text": "3"
         },
         {
-          "text": " Mana.\n"
+          "text": " Mana.\n\n"
         },
         {
           "icon": "quest"
@@ -19179,7 +19179,7 @@ export const ABILITIES = {
           "text": "50%"
         },
         {
-          "text": " less damage to Structures."
+          "text": " less damage to Structures.\n\n"
         },
         {
           "icon": "quest"
@@ -19646,7 +19646,7 @@ export const ABILITIES = {
           "text": "Vector Targeting"
         },
         {
-          "text": "Summon "
+          "text": "\nSummon "
         },
         {
           "color": "bfd4fd",
@@ -21194,7 +21194,7 @@ export const ABILITIES = {
           "text": "Vector Targeting"
         },
         {
-          "text": "Project a barrier of negative energy in the target direction that lasts "
+          "text": "\nProject a barrier of negative energy in the target direction that lasts "
         },
         {
           "color": "bfd4fd",
@@ -21365,7 +21365,7 @@ export const ABILITIES = {
           "text": "Vector Targeting"
         },
         {
-          "text": "Summon a meteor at the target point that deals "
+          "text": "\nSummon a meteor at the target point that deals "
         },
         {
           "color": "bfd4fd",
@@ -21395,7 +21395,7 @@ export const ABILITIES = {
           "text": "Molten Core: Meteor Shower"
         },
         {
-          "text": "Drop a line of meteor impacts."
+          "text": "\nDrop a line of meteor impacts."
         }
       ]
     },
@@ -21460,7 +21460,7 @@ export const ABILITIES = {
           "text": "Molten Core: Explosive Rune"
         },
         {
-          "text": "Cause a delayed explosion in a large area."
+          "text": "\nCause a delayed explosion in a large area."
         }
       ]
     },
@@ -24024,7 +24024,7 @@ export const ABILITIES = {
           "text": "2"
         },
         {
-          "text": " seconds.Can be cast while Channeling Lurking Arm."
+          "text": " seconds.\n\nCan be cast while Channeling Lurking Arm."
         }
       ]
     },
@@ -25244,7 +25244,7 @@ export const ABILITIES = {
           "text": "20"
         },
         {
-          "text": " seconds. Turrets prioritize the nearest enemy Hero when first created."
+          "text": " seconds. \n\nTurrets prioritize the nearest enemy Hero when first created."
         }
       ]
     },
@@ -25389,7 +25389,7 @@ export const ABILITIES = {
           "text": "1.5"
         },
         {
-          "text": " seconds. "
+          "text": " seconds. \n\n"
         },
         {
           "color": "00ff90",
@@ -25518,7 +25518,7 @@ export const ABILITIES = {
           "text": "1"
         },
         {
-          "text": " Scrap, which can be picked up.Activate to destroy a target Rock-It! Turret."
+          "text": " Scrap, which can be picked up.\n\nActivate to destroy a target Rock-It! Turret."
         }
       ]
     }
@@ -28151,7 +28151,7 @@ export const ABILITIES = {
           "value": 82.0
         },
         {
-          "text": " damage.\n\nIf the first strike hits an enemy Hero, a second strike will occur after a short delay."
+          "text": " damage.\n\nIf the first strike hits an enemy Hero, a second strike will occur after a short delay.\n\n"
         },
         {
           "icon": "quest"
@@ -29527,7 +29527,7 @@ export const ABILITIES = {
           "value": 111.00000000000001
         },
         {
-          "text": ".Charging up this Ability increases its damage up to "
+          "text": ".\n\nCharging up this Ability increases its damage up to "
         },
         {
           "color": "bfd4fd",
@@ -29581,7 +29581,7 @@ export const ABILITIES = {
           "value": 42.00000000000001
         },
         {
-          "text": " damage to enemies in front of her and knocking them away.Charging up this Ability increases its knockback distance, and damage up to "
+          "text": " damage to enemies in front of her and knocking them away.\n\nCharging up this Ability increases its knockback distance, and damage up to "
         },
         {
           "color": "bfd4fd",
@@ -29651,7 +29651,7 @@ export const ABILITIES = {
           "text": "1"
         },
         {
-          "text": " second.Charging up this Ability increases its range."
+          "text": " second.\n\nCharging up this Ability increases its range."
         }
       ]
     },
@@ -29751,7 +29751,7 @@ export const ABILITIES = {
           "text": "3"
         },
         {
-          "text": " seconds if Stunned or Silenced while charging her skills."
+          "text": " seconds if Stunned or Silenced while charging her skills.\n\n"
         },
         {
           "color": "00ff90",
@@ -31112,7 +31112,7 @@ export const ABILITIES = {
           "text": "150"
         },
         {
-          "text": " times, Twin Cleave now revolves twice.Lose "
+          "text": " times, Twin Cleave now revolves twice.\n\nLose "
         },
         {
           "color": "bfd4fd",
@@ -31162,6 +31162,14 @@ export const ABILITIES = {
 export const QUESTS = {
   "Alarak": [
     {
+      "counting": {
+        "counter": {
+          "of": 3,
+          "offset": 10,
+          "rank": 1
+        },
+        "hero": true
+      },
       "icon": "storm_ui_icon_alarak_sadism",
       "name": "Sadism",
       "text": [
@@ -31204,6 +31212,9 @@ export const QUESTS = {
   ],
   "Arthas": [
     {
+      "counting": {
+        "hero": true
+      },
       "icon": "storm_ui_icon_arthas_frostmournehungers_off",
       "name": "Frostmourne Hungers",
       "text": [
@@ -31247,6 +31258,10 @@ export const QUESTS = {
   ],
   "Azmodan": [
     {
+      "counting": {
+        "goal": 450.0,
+        "hero": true
+      },
       "icon": "storm_ui_icon_azmodan_globeofannihilation",
       "name": "Annihilation",
       "text": [
@@ -31328,6 +31343,11 @@ export const QUESTS = {
   ],
   "Butcher": [
     {
+      "counting": {
+        "goal": 200.0,
+        "goes_on": true,
+        "hero": true
+      },
       "icon": "storm_ui_icon_butcher_freshmeat",
       "name": "Fresh Meat",
       "text": [
@@ -31415,6 +31435,10 @@ export const QUESTS = {
   ],
   "Deathwing": [
     {
+      "counting": {
+        "goal": 2000.0,
+        "hero": true
+      },
       "icon": "storm_ui_icon_deathwing_cataclysm",
       "name": "Hour of Twilight",
       "text": [
@@ -31481,6 +31505,10 @@ export const QUESTS = {
   ],
   "Diablo": [
     {
+      "counting": {
+        "goal": 100.0,
+        "hero": true
+      },
       "icon": "storm_ui_icon_diablo_blacksoulstone_var1",
       "name": "Black Soulstone",
       "text": [
@@ -31562,6 +31590,10 @@ export const QUESTS = {
   ],
   "Jaina": [
     {
+      "counting": {
+        "goal": 30000.0,
+        "hero": true
+      },
       "icon": "storm_ui_icon_jaina_frostbite",
       "name": "Frostbite",
       "text": [
@@ -31638,6 +31670,10 @@ export const QUESTS = {
   ],
   "KelThuzad": [
     {
+      "counting": {
+        "goal": 30.0,
+        "hero": true
+      },
       "icon": "storm_ui_icon_kel'thuzad_powerofthecolddark",
       "name": "Master of the Cold Dark",
       "text": [
@@ -31704,6 +31740,10 @@ export const QUESTS = {
   ],
   "Kerrigan": [
     {
+      "counting": {
+        "goal": 250.0,
+        "hero": true
+      },
       "icon": "storm_ui_icon_kerrigan_ravage",
       "name": "Ravage",
       "text": [
@@ -31753,7 +31793,7 @@ export const QUESTS = {
           "text": "125"
         },
         {
-          "text": " additional damage.  Hero kills now provide double stacks."
+          "text": " additional damage.  Hero kills now provide double stacks.\n\n"
         },
         {
           "icon": "quest"
@@ -31784,6 +31824,9 @@ export const QUESTS = {
   ],
   "LostVikings": [
     {
+      "counting": {
+        "hero": true
+      },
       "icon": "storm_ui_icon_lostvikings_vikinghoard",
       "name": "Viking Hoard",
       "text": [
@@ -31802,6 +31845,15 @@ export const QUESTS = {
   ],
   "Maiev": [
     {
+      "counting": {
+        "counter": {
+          "of": 3,
+          "offset": 23,
+          "rank": 2
+        },
+        "goal": 1.0,
+        "hero": true
+      },
       "icon": "storm_ui_icon_maiev_trait",
       "name": "Vigorous Vaulter",
       "text": [
@@ -31817,6 +31869,10 @@ export const QUESTS = {
   ],
   "Medivh": [
     {
+      "counting": {
+        "goal": 40.0,
+        "hero": true
+      },
       "icon": "storm_ui_icon_medivh_arcanemissile",
       "name": "Arcane Rift",
       "text": [
@@ -31866,6 +31922,10 @@ export const QUESTS = {
   ],
   "Muradin": [
     {
+      "counting": {
+        "goal": 160.0,
+        "hero": true
+      },
       "icon": "storm_ui_icon_muradin_stormbolt",
       "name": "It's Hammer Time!",
       "text": [
@@ -31953,6 +32013,10 @@ export const QUESTS = {
   ],
   "Murky": [
     {
+      "counting": {
+        "goal": 400.0,
+        "hero": true
+      },
       "icon": "storm_ui_icon_murky_pufferfish",
       "name": "Puffed Up",
       "text": [
@@ -32019,6 +32083,16 @@ export const QUESTS = {
   ],
   "NexusHunter": [
     {
+      "counting": {
+        "counter": {
+          "of": 2,
+          "offset": 44,
+          "rank": 1
+        },
+        "goal": 150.0,
+        "goes_on": true,
+        "hero": true
+      },
       "icon": "storm_ui_icon_nexushunter_w",
       "name": "Blood Rage",
       "text": [
@@ -32068,6 +32142,10 @@ export const QUESTS = {
   ],
   "Nova": [
     {
+      "counting": {
+        "goal": 5.0,
+        "hero": true
+      },
       "icon": "storm_ui_icon_nova_snipe",
       "name": "Precision Sniper",
       "text": [
@@ -32100,6 +32178,10 @@ export const QUESTS = {
   ],
   "Stitches": [
     {
+      "counting": {
+        "goal": 13.0,
+        "hero": true
+      },
       "icon": "storm_ui_icon_stitches_hook",
       "name": "Extended Hook",
       "text": [
@@ -32122,6 +32204,10 @@ export const QUESTS = {
   ],
   "Sylvanas": [
     {
+      "counting": {
+        "goal": 400.0,
+        "hero": true
+      },
       "icon": "storm_ui_icon_sylvanas_blackarrows",
       "name": "Black Arrows",
       "text": [
@@ -32202,6 +32288,10 @@ export const QUESTS = {
   ],
   "Tyrande": [
     {
+      "counting": {
+        "goal": 40.0,
+        "hero": true
+      },
       "icon": "storm_ui_icon_tyrande_lunarflare",
       "name": "Lunar Blaze",
       "text": [
@@ -32299,6 +32389,14 @@ export const QUESTS = {
   ],
   "Whitemane": [
     {
+      "counting": {
+        "counter": {
+          "of": 4,
+          "offset": 1,
+          "rank": 1
+        },
+        "hero": true
+      },
       "icon": "storm_ui_icon_whitemane_lash",
       "name": "Searing Lash",
       "text": [
@@ -32365,6 +32463,9 @@ export const QUESTS = {
   ],
   "WitchDoctor": [
     {
+      "counting": {
+        "hero": true
+      },
       "icon": "storm_ui_icon_nazeebo_voodooritual",
       "name": "Voodoo Ritual",
       "text": [
@@ -32412,6 +32513,10 @@ export const QUESTS = {
   ],
   "Xalatath": [
     {
+      "counting": {
+        "goal": 100.0,
+        "hero": true
+      },
       "icon": "storm_ui_icon_xalatath_trait",
       "name": "Void Whispers",
       "text": [
@@ -32506,6 +32611,16 @@ export const QUESTS = {
   ],
   "Zuljin": [
     {
+      "counting": {
+        "counter": {
+          "of": 2,
+          "offset": 1,
+          "rank": 1
+        },
+        "goal": 30.0,
+        "goes_on": true,
+        "hero": true
+      },
       "icon": "storm_ui_icon_talent_seasonedmarksman",
       "name": "You Want Axe?",
       "text": [

@@ -1,19 +1,24 @@
-// The video overlay: zones over the game's HUD in the stream, the talent panel the
+// The video overlay: zones over the game's HUD in the stream, the talent panel a hero's
 // portrait opens and the scoreboard the score opens, filled from the snapshots the channel
 // broadcasts (crates/hots-live/src/snapshot.rs; `m` names the streamer, whose hero the HUD
-// zones and the portrait follow). Until a match is broadcast the page shows nothing.
+// zones and the portrait follow). While another hero's talents are open, the ability buttons
+// show that hero's. Until a match is broadcast the page shows nothing.
 //
-// With #demo=<name> it shows one of demo.js's matches; for a look at one part, &board=<stats|talents> opens the scoreboard on a tab,
-// &talents=<player index> opens a player's talent panel, &palette=<default|colorblind>
-// picks the team colours.
+// With #demo=<name> it shows one of demo.js's matches; for a look at one part,
+// &board=<stats|talents> opens the scoreboard on a tab, &talents=<player index> opens a
+// player's talent panel, &palette=<default|colorblind> picks the team colours.
 
+import { CommandCard } from "./command-card.js";
 import { add, desaturate, filterSet, recolor, tint } from "./filters.js";
 import { Hud } from "./hud.js";
 import { listenForSnapshots } from "./live.js";
 import { Scoreboard, teamFilters, view } from "./scoreboard.js";
 import { TalentPanel } from "./talent-panel.js";
-import { fill } from "./tips.js";
+import { TIPPED, fill } from "./tips.js";
 import { Tooltip } from "./tooltip.js";
+
+/** Where a click is ours: the panels, and the zones that open them or tell more. */
+const CLICKABLE = "button, .panel, .talent-panel, [data-more]";
 
 /** The stream's shape: the game fills a 16:9 video, letterboxed in the player. */
 const ASPECT = 16 / 9;
@@ -35,9 +40,6 @@ const DISABLED = [166, 130, 220];
 const QUEST = [180, 142, 76];
 /** The even middle of the tier buttons' HoverImage (ShopButtonHover), which the game adds. */
 const HOVER = [33, 14, 96];
-
-/** What answers the pointer with a tooltip. */
-const TIPPED = "[data-talent], [data-abilities], [data-quest], [data-tip]";
 
 function panelFilters() {
   return filterSet([
@@ -86,7 +88,9 @@ async function main() {
   // Whose talents the panel shows: their index in `players`.
   let shownTalents;
 
-  const tooltip = new Tooltip(document.querySelector(".tooltip"), fill);
+  const tooltip = new Tooltip(document.querySelector(".tooltip"), (anchor, element, full) =>
+    fill(anchor, element, full, players),
+  );
   // The tooltip's text is measured to place it, so the font must be there before the first.
   document.fonts.load('18px "Metronic"');
   document.fonts.addEventListener("loadingdone", () => tooltip.refresh());
@@ -100,19 +104,30 @@ async function main() {
     if (talents.shown && shownTalents === index) talents.hide();
     else if (players[index]) {
       shownTalents = index;
+      talents.element.dataset.player = String(index);
       talents.show(players[index], index === me);
     }
-    tooltip.refresh();
+    drawHud();
+    // What the hint over the portrait told of is done.
+    tooltip.hide();
   };
   const toggleScoreboard = () => {
     if (scoreboard.shown) scoreboard.hide();
     else scoreboard.show();
-    tooltip.refresh();
+    tooltip.hide();
   };
-  const hud = new Hud(document.querySelector(".screen"), {
-    portrait: () => toggleTalents(me),
-    score: toggleScoreboard,
-  });
+  const hud = new Hud(screen, { player: toggleTalents, score: toggleScoreboard });
+  const card = new CommandCard(document.querySelector(".command-card"));
+  // The HUD tells of the hero whose talents are open; the stream's buttons show the
+  // streamer's, so for another hero theirs are drawn over them.
+  const drawHud = () => {
+    const shown = talents.shown ? shownTalents : me;
+    hud.update(players, me, shown);
+    if (players[me] && players[shown] && shown !== me) card.show(players[shown], players[me]);
+    else card.hide();
+    // The panel's base clears over the streamer's widget.
+    talents.element.toggleAttribute("data-widget", !hud.status.hidden);
+  };
 
   // A player's portrait on the scoreboard opens their talents.
   scoreboard.panel.addEventListener("click", (event) => {
@@ -122,6 +137,11 @@ async function main() {
   // The game reads a tooltip whole while Alt is held; Twitch allows no keyboard shortcuts.
   hud.element.addEventListener("click", (event) => {
     if (event.target.closest("[data-abilities]")) tooltip.toggleFull();
+  });
+  // Twitch's helper hears of a double click on the document and the player goes to full
+  // screen and back, as over the bare video. Two quick clicks on ours are not meant for it.
+  document.querySelector(".stage").addEventListener("dblclick", (event) => {
+    if (event.target.closest(CLICKABLE)) event.stopPropagation();
   });
   document.addEventListener("pointerover", (event) => {
     const anchor = event.target.closest?.(TIPPED);
@@ -133,13 +153,13 @@ async function main() {
   const received = (snapshot) => {
     players = snapshot.p ?? [];
     me = snapshot.m;
-    hud.update(players, me);
     if (players.length === 0) scoreboard.hide();
     // The panel follows its player's level and picks; another hero in the seat (a new
     // match) closes it.
     const shown = players[shownTalents];
     if (talents.shown && shown?.h === talents.player?.h) talents.update(shown);
     else talents.hide();
+    drawHud();
     document.fonts.ready.then(() => scoreboard.update(view(snapshot)));
     tooltip.refresh();
   };
