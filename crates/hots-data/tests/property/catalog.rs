@@ -24,6 +24,7 @@ fn an_entry_belongs_to_the_catalog_its_class_names() {
         ("CUnit", Some(Catalog::Unit)),
         ("CHero", Some(Catalog::Hero)),
         ("CTalent", Some(Catalog::Talent)),
+        ("CUpgrade", Some(Catalog::Upgrade)),
         ("CButton", Some(Catalog::Button)),
         // Other catalogs whose class names start like ours.
         ("CHeroRole", None),

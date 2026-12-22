@@ -3,7 +3,7 @@
 use hots_data::hero::LevelScaling;
 use hots_data::markup::Markup;
 use hots_data::number::Precision;
-use hots_data::tooltip::{Context, Growing, Run, render};
+use hots_data::tooltip::{Context, Growing, Run, Scaling, render};
 
 use crate::game_support::{data, palette};
 
@@ -16,7 +16,7 @@ fn runs(markup: &str) -> Vec<Run> {
         &Context {
             data: &data,
             palette: &palette(),
-            scaling: &scaling,
+            scaling: Scaling::Levels(&scaling),
         },
     );
     assert!(rendered.failures.is_empty(), "{:?}", rendered.failures);

@@ -37,3 +37,5 @@ mod markup;
 mod number;
 #[cfg(test)]
 mod path;
+#[cfg(test)]
+mod upgraded;

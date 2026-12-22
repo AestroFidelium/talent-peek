@@ -5,7 +5,9 @@ use std::collections::BTreeMap;
 use serde_json::{Map, Value, json};
 
 use crate::ability::Ability;
+use crate::counting::{Counting, GoalKind, Place, Source};
 use crate::hero::Tier;
+use crate::number::Precision;
 use crate::quest::Quest;
 use crate::talent::TalentText;
 use crate::tooltip::{Rendered, Run};
@@ -17,13 +19,16 @@ const HEADER: &str =
 /// `export const TALENTS = {…};` and `export const TREES = {…};`.
 ///
 /// `TALENTS` gives each talent's `name`; its row's `short` description and `hotkey`
-/// (`label`: `Q` … `Z`, `Heroic (R)`, `Trait`, `Active` or `Passive`; `mark`: `upgrade`
-/// or `quest`);
-/// the `ability` it is (a heroic's button, as `ABILITIES` names it); and its `text`. The
-/// texts are runs of `{"text", "color"}` (`color` as six hex digits, absent for the
-/// tooltip's own); `{"value", "per_level", "digits", "color"}`, a number that a hero of
-/// level `n` reads as `value * (1 + per_level) ** n` with at most `digits` decimals (none
-/// when absent); or `{"icon": "quest"}`.
+/// (`label`: `Q` … `Z`, `Heroic (R)`, `Trait`, `Active` or `Passive`; `mark`: `upgrade` or
+/// `quest`); the `ability` it is (a heroic's button, as `ABILITIES` names it); its `text`;
+/// and, for a quest, its `counting`: the `goal` that completes it, if there is one,
+/// `goes_on` when it counts on after that, `gambit` when it starts there and falls, `hero`
+/// when it goes by a counter that comes with the hero, not with the talent, and the
+/// `counter`'s place among those that come along, when it is not the first: `rank` of `of`,
+/// `offset` types past the first. The texts are runs of `{"text", "color"}` (`color` as six
+/// hex digits, absent for the tooltip's own); `{"value", "per_level", "digits", "color"}`,
+/// a number that a hero of level `n` reads as `value * (1 + per_level) ** n` with at most
+/// `digits` decimals (none when absent); or `{"icon": "quest"}`.
 ///
 /// `TREES` gives each hero's tiers, in order: the `level` each opens at, `heroic` for
 /// the heroics' tier, and its `talents` by column, each with its `id` and the talents it
@@ -61,7 +66,38 @@ fn talent_value(talent: &TalentText) -> Value {
     if let Some(ability) = &talent.ability {
         fields.insert("ability".to_owned(), json!(ability));
     }
+    counting_field(&mut fields, talent.counting.as_ref());
     Value::Object(fields)
+}
+
+fn counting_field(fields: &mut Map<String, Value>, counting: Option<&Counting>) {
+    let Some(Counting { goal, place }) = counting else {
+        return;
+    };
+    let mut counting = Map::new();
+    if let Some(goal) = goal {
+        counting.insert("goal".to_owned(), json!(goal.count));
+        match goal.kind {
+            GoalKind::Final => {}
+            GoalKind::Passed => {
+                counting.insert("goes_on".to_owned(), json!(true));
+            }
+            GoalKind::Gambit => {
+                counting.insert("gambit".to_owned(), json!(true));
+            }
+        }
+    }
+    if place.source == Source::Hero {
+        counting.insert("hero".to_owned(), json!(true));
+    }
+    let Place {
+        offset, rank, of, ..
+    } = place;
+    if *rank > 0 {
+        let counter = json!({ "offset": offset, "rank": rank, "of": of });
+        counting.insert("counter".to_owned(), counter);
+    }
+    fields.insert("counting".to_owned(), Value::Object(counting));
 }
 
 /// The fields of a button's texts: `name`, `short` and `text`.
@@ -104,23 +140,37 @@ fn tier(tier: &Tier) -> Value {
 /// `icon` (the texture's name) and `appended`: lists of talents, any of which adds the
 /// first one's text to the tooltip once picked.
 ///
-/// `QUESTS` gives the quests each hero has from the start, each with its `name`, `text`
-/// and `icon`. What an ability or a hero does not have is left out.
+/// `QUESTS` gives the quests each hero has from the start, each with its `name`, `text`,
+/// `icon` and `counting`. What an ability or a hero does not have is left out.
 #[must_use]
 pub fn abilities_module(
     abilities: &BTreeMap<String, Vec<Ability>>,
     quests: &BTreeMap<String, Vec<Quest>>,
 ) -> String {
-    let abilities: Map<String, Value> = abilities
-        .iter()
-        .map(|(hero, abilities)| (hero.clone(), abilities.iter().map(ability).collect()))
-        .collect();
     let quests: Map<String, Value> = quests
         .iter()
         .filter(|(_, quests)| !quests.is_empty())
         .map(|(hero, quests)| (hero.clone(), quests.iter().map(quest).collect()))
         .collect();
-    HEADER.to_owned() + &constant("ABILITIES", abilities) + &constant("QUESTS", quests)
+    HEADER.to_owned()
+        + &constant("ABILITIES", ability_lists(abilities))
+        + &constant("QUESTS", quests)
+}
+
+/// `export const VEHICLES = {…};`: the abilities on the command card of each vehicle, by
+/// its unit, as `ABILITIES` lists a hero's. Their numbers may be runs of
+/// `{"value", "per_upgrade", "digits", "color"}`, which after `n` upgrades read as
+/// `value + per_upgrade * n`.
+#[must_use]
+pub fn vehicles_module(vehicles: &BTreeMap<String, Vec<Ability>>) -> String {
+    HEADER.to_owned() + &constant("VEHICLES", ability_lists(vehicles))
+}
+
+fn ability_lists(abilities: &BTreeMap<String, Vec<Ability>>) -> Map<String, Value> {
+    abilities
+        .iter()
+        .map(|(of, abilities)| (of.clone(), abilities.iter().map(ability).collect()))
+        .collect()
 }
 
 fn quest(quest: &Quest) -> Value {
@@ -129,6 +179,7 @@ fn quest(quest: &Quest) -> Value {
     if let Some(icon) = &quest.icon {
         fields.insert("icon".to_owned(), json!(icon));
     }
+    counting_field(&mut fields, quest.counting.as_ref());
     Value::Object(fields)
 }
 
@@ -175,10 +226,13 @@ fn run(run: &Run) -> Value {
         Run::Growing { number, color } => {
             fields.insert("value".to_owned(), json!(number.value));
             fields.insert("per_level".to_owned(), json!(number.per_level));
-            let digits = number.precision.digits();
-            if digits > 0 {
-                fields.insert("digits".to_owned(), json!(digits));
-            }
+            digits(&mut fields, number.precision);
+            color
+        }
+        Run::Upgraded { number, color } => {
+            fields.insert("value".to_owned(), json!(number.value));
+            fields.insert("per_upgrade".to_owned(), json!(number.per_upgrade));
+            digits(&mut fields, number.precision);
             color
         }
         Run::QuestIcon => return json!({ "icon": "quest" }),
@@ -187,4 +241,10 @@ fn run(run: &Run) -> Value {
         fields.insert("color".to_owned(), json!(color.to_string()));
     }
     Value::Object(fields)
+}
+
+fn digits(fields: &mut Map<String, Value>, precision: Precision) {
+    if precision.digits() > 0 {
+        fields.insert("digits".to_owned(), json!(precision.digits()));
+    }
 }

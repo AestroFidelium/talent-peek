@@ -24,6 +24,8 @@ pub enum Catalog {
     Talent,
     /// Units (`CUnit`).
     Unit,
+    /// Upgrades (`CUpgrade`): what a match makes stronger as it goes on.
+    Upgrade,
     /// Validators (`CValidator…`).
     Validator,
     /// Weapons (`CWeapon…`).
@@ -37,7 +39,7 @@ pub struct CatalogError(Box<str>);
 
 impl Catalog {
     /// Every catalog.
-    pub const ALL: [Self; 11] = [
+    pub const ALL: [Self; 12] = [
         Self::Abil,
         Self::Accumulator,
         Self::Actor,
@@ -47,6 +49,7 @@ impl Catalog {
         Self::Hero,
         Self::Talent,
         Self::Unit,
+        Self::Upgrade,
         Self::Validator,
         Self::Weapon,
     ];
@@ -64,14 +67,15 @@ impl Catalog {
             Self::Hero => "Hero",
             Self::Talent => "Talent",
             Self::Unit => "Unit",
+            Self::Upgrade => "Upgrade",
             Self::Validator => "Validator",
             Self::Weapon => "Weapon",
         }
     }
 
     /// The catalog an entry belongs to, by its element's class: `CEffectDamage` is an
-    /// effect. Abilities, effects and the like come in subclasses; buttons, heroes, talents
-    /// and units have one class each, and `CHeroRole` or `CTalentProfile` are other catalogs.
+    /// effect. Abilities, effects and the like come in subclasses; buttons, heroes, talents,
+    /// units and upgrades have one class each, and `CHeroRole` or `CTalentProfile` are other catalogs.
     ///
     /// ```
     /// use hots_data::catalog::Catalog;
@@ -91,7 +95,10 @@ impl Catalog {
     }
 
     fn has_subclasses(self) -> bool {
-        !matches!(self, Self::Button | Self::Hero | Self::Talent | Self::Unit)
+        !matches!(
+            self,
+            Self::Button | Self::Hero | Self::Talent | Self::Unit | Self::Upgrade
+        )
     }
 }
 

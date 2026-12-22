@@ -7,6 +7,7 @@ use crate::catalog::Catalog;
 use crate::data::{GameData, LookupError};
 use crate::formula::DataRef;
 use crate::layout::{Key, Layout};
+use crate::listed::ListedAbility;
 use crate::node::Node;
 use crate::path::FieldPath;
 
@@ -14,29 +15,10 @@ use crate::path::FieldPath;
 #[derive(Debug, Clone)]
 pub struct Hero {
     tree: Box<[Tier]>,
-    abilities: Box<[HeroAbility]>,
+    abilities: Box<[ListedAbility]>,
     scaling: LevelScaling,
     /// The units the hero is played as (`Unit`, `AlternateUnitArray`).
     units: Box<[String]>,
-}
-
-/// An ability the hero-select screen lists.
-#[derive(Debug, Clone, PartialEq, Eq)]
-pub struct HeroAbility {
-    /// Its button (`CButton`): name, description and icon.
-    pub button: String,
-    /// The ability (`CAbil…`) it uses, whose cost and cooldown it shows; a passive trait
-    /// has none.
-    pub abil: Option<String>,
-    /// Its key: where the hero's command card puts its button or ability, else what its
-    /// flags make it (heroic, trait, mount); `None` for one the game binds to no key.
-    pub key: Option<Key>,
-    /// Whether it cannot be pressed: the command card shows it as passive or, off the
-    /// card, it uses no ability.
-    pub passive: bool,
-    /// The button the command card shows for it, when that is another in the data: the
-    /// hero-select screen has its own for some (`TracerBlinkHeroSelect`).
-    pub(crate) card_button: Option<String>,
 }
 
 /// A tier of a talent tree: the talents a hero picks one of at a level.
@@ -48,6 +30,15 @@ pub struct Tier {
     pub heroic: bool,
     /// Its talents, by their columns.
     pub talents: Box<[TreeTalent]>,
+}
+
+/// A quest a hero has from the start.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct BaseQuest {
+    /// The behavior that counts it.
+    pub behavior: String,
+    /// The button that names it (the behavior's `Face`).
+    pub button: String,
 }
 
 /// A talent in its tree.
@@ -94,7 +85,7 @@ impl Hero {
             let button = entry.attribute("Button").filter(|id| !id.is_empty())?;
             let abil = entry.attribute("Abil").filter(|id| !id.is_empty());
             let placed = layout.placed(button, abil);
-            Some(HeroAbility {
+            Some(ListedAbility {
                 button: button.to_owned(),
                 abil: abil.map(str::to_owned),
                 key: placed
@@ -133,7 +124,7 @@ impl Hero {
 
     /// The ability its hero-select screen lists that uses `abil`.
     #[must_use]
-    pub fn ability_of(&self, abil: &str) -> Option<&HeroAbility> {
+    pub fn ability_of(&self, abil: &str) -> Option<&ListedAbility> {
         self.abilities
             .iter()
             .find(|ability| ability.abil.as_deref() == Some(abil))
@@ -141,23 +132,41 @@ impl Hero {
 
     /// The abilities its hero-select screen lists, in the order the data lists them.
     #[must_use]
-    pub fn abilities(&self) -> &[HeroAbility] {
+    pub fn abilities(&self) -> &[ListedAbility] {
         &self.abilities
     }
 
-    /// The quests it has from the start, by their buttons (`Face`), each once: the
-    /// behaviors of its units that the data marks as quests
-    /// (`BehaviorCategories[Quest]`). They are what the game's scoreboard lists.
+    /// The quests it has from the start, by their buttons, each once: the behaviors of its
+    /// units that the data marks as quests (`BehaviorCategories[Quest]`). They are what the
+    /// game's scoreboard lists.
     ///
     /// # Errors
     ///
     /// When the parents of a behavior are missing or go round in a circle.
-    pub fn quests(&self, data: &GameData) -> Result<Vec<String>, LookupError> {
+    pub fn quests(&self, data: &GameData) -> Result<Vec<BaseQuest>, LookupError> {
         let is_quest = FieldPath::of(&[("BehaviorCategories", Some("Quest"))]);
         let face = FieldPath::named("Face");
-        let mut quests = Vec::new();
-        for behavior in self
-            .units
+        let mut quests: Vec<BaseQuest> = Vec::new();
+        for behavior in self.behaviors(data) {
+            let field = |path| data.text(Catalog::Behavior, behavior, path);
+            if field(&is_quest)?.as_deref() != Some("1") {
+                continue;
+            }
+            if let Some(button) = field(&face)?
+                && !quests.iter().any(|quest| quest.button == button)
+            {
+                quests.push(BaseQuest {
+                    behavior: behavior.to_owned(),
+                    button,
+                });
+            }
+        }
+        Ok(quests)
+    }
+
+    /// The behaviors its units come with (`BehaviorArray`), as far as the data has them.
+    pub(crate) fn behaviors<'a>(&'a self, data: &'a GameData) -> impl Iterator<Item = &'a str> {
+        self.units
             .iter()
             .filter_map(|unit| data.definitions(Catalog::Unit, unit).ok())
             .flatten()
@@ -165,18 +174,6 @@ impl Hero {
             .filter_map(|behavior| behavior.attribute("Link"))
             // A unit may link a behavior the data does not have.
             .filter(|behavior| data.definitions(Catalog::Behavior, behavior).is_ok())
-        {
-            let field = |path| data.text(Catalog::Behavior, behavior, path);
-            if field(&is_quest)?.as_deref() != Some("1") {
-                continue;
-            }
-            if let Some(button) = field(&face)?
-                && !quests.contains(&button)
-            {
-                quests.push(button);
-            }
-        }
-        Ok(quests)
     }
 
     /// How its numbers grow.

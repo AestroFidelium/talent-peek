@@ -88,6 +88,7 @@ fn a_hero_lists_its_quests_and_one_without_is_left_out() {
             failures: Vec::new(),
         },
         icon: icon.map(str::to_owned),
+        counting: None,
     };
     let module = abilities_module(
         &BTreeMap::new(),

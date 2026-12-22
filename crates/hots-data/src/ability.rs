@@ -6,12 +6,14 @@ use crate::button::{self, ButtonText, TextError};
 use crate::cooldown;
 use crate::cost;
 use crate::data::GameData;
-use crate::hero::{Hero, HeroAbility};
+use crate::hero::Hero;
 use crate::layout::Key;
+use crate::listed::ListedAbility;
 use crate::markup::Markup;
 use crate::palette::Palette;
 use crate::strings::GameStrings;
-use crate::tooltip::{Context, Rendered, render};
+use crate::tooltip::{Context, Rendered, Scaling, render};
+use crate::vehicle::Vehicle;
 
 /// An ability as its tooltip shows it.
 #[derive(Debug, Clone, PartialEq)]
@@ -49,18 +51,52 @@ impl Ability {
         strings: &GameStrings,
         palette: &Palette,
         hero: &Hero,
-        listed: &HeroAbility,
+        listed: &ListedAbility,
     ) -> Result<Self, TextError> {
-        let ButtonText { name, tooltip } = ButtonText::read(data, strings, &listed.button)?;
         let context = Context {
             data,
             palette,
-            scaling: hero.scaling(),
+            scaling: Scaling::Levels(hero.scaling()),
         };
+        let button = listed.card_button.as_deref().unwrap_or(&listed.button);
+        Ok(Self {
+            appended: Appended::of_button(data, hero, button)?,
+            ..Self::draw(&context, strings, listed)?
+        })
+    }
+
+    /// The tooltip of an ability on the command card of `vehicle`.
+    ///
+    /// # Errors
+    ///
+    /// As [`Ability::read`].
+    pub fn of_vehicle(
+        data: &GameData,
+        strings: &GameStrings,
+        palette: &Palette,
+        vehicle: &Vehicle,
+        listed: &ListedAbility,
+    ) -> Result<Self, TextError> {
+        let context = Context {
+            data,
+            palette,
+            scaling: Scaling::Upgrades(vehicle.upgrade()),
+        };
+        Self::draw(&context, strings, listed)
+    }
+
+    /// The tooltip, without what it adds for the talents picked.
+    fn draw(
+        context: &Context<'_>,
+        strings: &GameStrings,
+        listed: &ListedAbility,
+    ) -> Result<Self, TextError> {
+        let data = context.data;
+        let ButtonText { name, tooltip } = ButtonText::read(data, strings, &listed.button)?;
         let draw = |line: Option<String>| {
             line.map(|line| {
                 line.parse::<Markup>()
-                    .map(|markup| render(&markup, &context))
+                    .map(|markup| render(&markup, context))
             })
             .transpose()
         };
@@ -72,12 +108,8 @@ impl Ability {
             name,
             cost: draw(cost::line(data, strings, abil, &listed.button)?)?,
             cooldown: draw(cooldown::line(data, strings, abil, &listed.button)?)?,
-            text: render(&tooltip, &context),
-            appended: Appended::of_button(
-                data,
-                hero,
-                listed.card_button.as_deref().unwrap_or(&listed.button),
-            )?,
+            text: render(&tooltip, context),
+            appended: Vec::new(),
             icon: button::icon(data, &listed.button)?,
         })
     }

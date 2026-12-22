@@ -8,7 +8,7 @@ use crate::markup::Markup;
 use crate::palette::Palette;
 use crate::path::FieldPath;
 use crate::strings::GameStrings;
-use crate::tooltip::{Context, Rendered, render};
+use crate::tooltip::{Context, Rendered, Scaling, render};
 
 /// A button's texts, drawn.
 #[derive(Debug, Clone, PartialEq)]
@@ -41,7 +41,7 @@ impl Face {
         let context = Context {
             data,
             palette,
-            scaling: hero.scaling(),
+            scaling: Scaling::Levels(hero.scaling()),
         };
         let short = short_key
             .and_then(|key| strings.get(&key))

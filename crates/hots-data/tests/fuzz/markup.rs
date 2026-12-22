@@ -25,8 +25,8 @@ fn the_games_loose_markup_is_read_as_the_game_reads_it() {
             "<s val=\"StandardTooltipDetails\">4 seconds",
             "<s val=\"StandardTooltipDetails\">4 seconds</s>",
         ),
-        // `</n>` is a stray close too; `<n>` is a line break.
-        ("a<n/>b</n><n>c", "a<n/>b<n/>c"),
+        // The line break, in the three ways the texts write it.
+        ("a<n/>b</n><n>c", "a<n/>b<n/><n/>c"),
         // Closing an outer tag closes the ones inside it.
         (
             "<c val=\"#A\"><s val=\"B\">x</c>y",

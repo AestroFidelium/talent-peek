@@ -2,9 +2,10 @@
 //! it: Zul'jin's You Want Axe?, whose tokens his Berserker's text only mentions.
 
 use crate::button::{self, TextError};
+use crate::counting::Counting;
 use crate::data::GameData;
 use crate::face::Face;
-use crate::hero::Hero;
+use crate::hero::{BaseQuest, Hero};
 use crate::palette::Palette;
 use crate::strings::GameStrings;
 use crate::tooltip::Rendered;
@@ -22,10 +23,12 @@ pub struct Quest {
     pub text: Rendered,
     /// The name of its icon's texture, if it has one.
     pub icon: Option<String>,
+    /// How it counts, if a token counter counts it.
+    pub counting: Option<Counting>,
 }
 
 impl Quest {
-    /// The quest of `hero` that `button` shows, one of [`Hero::quests`].
+    /// The quest `base` of `hero`, one of [`Hero::quests`].
     ///
     /// # Errors
     ///
@@ -36,14 +39,18 @@ impl Quest {
         strings: &GameStrings,
         palette: &Palette,
         hero: &Hero,
-        button: &str,
+        base: &BaseQuest,
     ) -> Result<Self, TextError> {
+        let button = &base.button;
         let Face { name, short, text } = Face::read(data, strings, palette, hero, button)?;
+        // What a tooltip counts with is not always in the short text.
+        let counting = Counting::of_hero(data, hero, &base.behavior, &text)?;
         Ok(Self {
-            id: button.to_owned(),
+            id: button.clone(),
             name,
             text: short.unwrap_or(text),
             icon: button::icon(data, button)?,
+            counting,
         })
     }
 }

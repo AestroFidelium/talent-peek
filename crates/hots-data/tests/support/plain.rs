@@ -17,6 +17,11 @@ pub(crate) fn plain(runs: &[Run]) -> String {
                     percent.unwrap()
                 )
             }
+            Run::Upgraded { number, .. } => format!(
+                "{} (+{} per upgrade)",
+                number.precision.format(number.value).unwrap(),
+                Precision::HUNDREDTHS.format(number.per_upgrade).unwrap()
+            ),
             Run::QuestIcon => "[quest]".to_owned(),
         })
         .collect()

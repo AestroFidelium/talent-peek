@@ -6,6 +6,9 @@
 #[path = "../support/game.rs"]
 mod game_support;
 #[cfg(test)]
+#[path = "../support/golem.rs"]
+mod golem_support;
+#[cfg(test)]
 #[path = "../support/plain.rs"]
 mod plain_support;
 
@@ -16,11 +19,17 @@ mod appended;
 #[cfg(test)]
 mod cli;
 #[cfg(test)]
+mod counting;
+#[cfg(test)]
 mod data;
 #[cfg(test)]
 mod export;
 #[cfg(test)]
 mod export_abilities;
+#[cfg(test)]
+mod export_counting;
+#[cfg(test)]
+mod export_vehicles;
 #[cfg(test)]
 mod game;
 #[cfg(test)]
@@ -41,3 +50,5 @@ mod talent_row;
 mod tooltip;
 #[cfg(test)]
 mod tree;
+#[cfg(test)]
+mod vehicle;

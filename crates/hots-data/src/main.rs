@@ -1,26 +1,29 @@
-//! hero-texts: writes the texts of the given heroes' talents, or abilities and quests, as the
-//! JavaScript module the extension imports (`extension/talents.js`,
-//! `extension/abilities.js`), to stdout. A number that cannot be computed shows as `?`, a
+//! hero-texts: writes the texts of the given heroes' talents, or abilities and quests, or
+//! of the maps' vehicles, as the JavaScript module the extension imports
+//! (`extension/talents.js`, `extension/abilities.js`, `extension/vehicles.js`), to stdout. A number that cannot be computed shows as `?`, a
 //! text that cannot be read is left out, and both are logged to stderr.
 //!
 //!     hero-texts talents|abilities [--extracted DIR] HERO...
+//!     hero-texts vehicles [--extracted DIR]
 //!
 //! HERO is a hero's `CHero` id, as the snapshot's `h` carries it (Muradin, Crusader).
 
 use std::collections::BTreeMap;
 use std::io::{self, IsTerminal, Write};
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 
 use anyhow::{Context, bail};
 use hots_data::ability::Ability;
-use hots_data::export::{abilities_module, talents_module};
-use hots_data::game::Game;
+use hots_data::export::{abilities_module, talents_module, vehicles_module};
+use hots_data::game::{AbilityText, Game};
 use hots_data::hero::Tier;
 use hots_data::quest::Quest;
 use hots_data::talent::TalentText;
 use hots_data::tooltip::Rendered;
+use hots_data::vehicle::MAPS;
 
-const USAGE: &str = "usage: hero-texts talents|abilities [--extracted DIR] HERO...";
+const USAGE: &str = "usage: hero-texts talents|abilities [--extracted DIR] HERO...
+       hero-texts vehicles [--extracted DIR]";
 
 /// Where the game is extracted to unless `--extracted` says otherwise.
 const EXTRACTED: &str = "/mnt/Projects/HotsExtracted";
@@ -29,6 +32,7 @@ const EXTRACTED: &str = "/mnt/Projects/HotsExtracted";
 enum Kind {
     Talents,
     Abilities,
+    Vehicles,
 }
 
 fn main() -> anyhow::Result<()> {
@@ -40,6 +44,7 @@ fn main() -> anyhow::Result<()> {
     let kind = match args.next().as_deref() {
         Some("talents") => Kind::Talents,
         Some("abilities") => Kind::Abilities,
+        Some("vehicles") => Kind::Vehicles,
         _ => bail!(USAGE),
     };
     let mut root = PathBuf::from(EXTRACTED);
@@ -51,17 +56,19 @@ fn main() -> anyhow::Result<()> {
             heroes.push(arg);
         }
     }
-    if heroes.is_empty() {
+    // The vehicles are the maps', not a hero's.
+    if heroes.is_empty() != matches!(kind, Kind::Vehicles) {
         bail!(USAGE);
     }
 
-    let game = Game::load(&root)?;
+    let mut game = Game::load(&root)?;
     let module = match kind {
         Kind::Talents => {
             let (texts, trees) = talents(&game, &heroes)?;
             talents_module(&texts, &trees)
         }
         Kind::Abilities => abilities_module(&abilities(&game, &heroes)?, &quests(&game, &heroes)?),
+        Kind::Vehicles => vehicles_module(&vehicles(&mut game, &root)?),
     };
     io::stdout().lock().write_all(module.as_bytes())?;
     Ok(())
@@ -99,23 +106,44 @@ fn abilities(game: &Game, heroes: &[String]) -> anyhow::Result<BTreeMap<String, 
     let mut texts = BTreeMap::new();
     for id in heroes {
         let hero = game.hero(id).with_context(|| format!("hero {id}"))?;
-        let mut read = Vec::new();
-        for listed in game.abilities(&hero) {
-            match listed.ability {
-                Ok(ability) => {
-                    let lines = [&ability.cost, &ability.cooldown];
-                    warn_failures(
-                        &listed.id,
-                        lines.into_iter().flatten().chain([&ability.text]),
-                    );
-                    read.push(ability);
-                }
-                Err(error) => tracing::warn!(id = listed.id, %error, "no text"),
-            }
-        }
-        texts.insert(id.clone(), read);
+        texts.insert(id.clone(), readable(game.abilities(&hero)));
     }
     Ok(texts)
+}
+
+/// The abilities of each vehicle, by its unit. A map's mod is added before its vehicles
+/// are read and stays for the next map's, whose own data then comes later.
+fn vehicles(game: &mut Game, root: &Path) -> anyhow::Result<BTreeMap<String, Vec<Ability>>> {
+    let mut texts = BTreeMap::new();
+    for map in &MAPS {
+        game.add_map(root, map.folder)?;
+        for &unit in map.vehicles {
+            let listed = game
+                .vehicle(unit)
+                .with_context(|| format!("vehicle {unit}"))?;
+            texts.insert(unit.to_owned(), readable(listed));
+        }
+    }
+    Ok(texts)
+}
+
+/// The abilities that read; the others are logged.
+fn readable(listed: Vec<AbilityText>) -> Vec<Ability> {
+    let mut read = Vec::new();
+    for listed in listed {
+        match listed.ability {
+            Ok(ability) => {
+                let lines = [&ability.cost, &ability.cooldown];
+                warn_failures(
+                    &listed.id,
+                    lines.into_iter().flatten().chain([&ability.text]),
+                );
+                read.push(ability);
+            }
+            Err(error) => tracing::warn!(id = listed.id, %error, "no text"),
+        }
+    }
+    read
 }
 
 fn quests(game: &Game, heroes: &[String]) -> anyhow::Result<BTreeMap<String, Vec<Quest>>> {
