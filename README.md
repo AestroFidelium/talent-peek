@@ -48,12 +48,12 @@ environment.
   JWT, the request, and when the latest message goes out.
 - `crates/talent-peek` — the command-line program.
 - `crates/hots-data` — the game's data: the heroes' talent trees and the texts of their
-  talents and abilities, with the numbers computed as the game computes them, written
-  as the JavaScript modules the extension imports.
+  talents and abilities (and of the objectives' vehicles), with the numbers computed as
+  the game computes them, written as the JavaScript modules the extension imports.
 - `extension/` — the extension's video overlay: invisible hover zones over the game's
-  ability bar, the talent panel the portrait opens and the scoreboard the score opens.
-  `catalog.js`, `talents.js`, `abilities.js`, `img/` and `fonts/` are copied from the
-  game by `tools/extension-assets.py`.
+  ability bar and quest widgets, the talent panel a hero's portrait opens and the
+  scoreboard the score opens. `catalog.js`, `talents.js`, `abilities.js`, `vehicles.js`,
+  `img/` and `fonts/` are copied from the game by `tools/extension-assets.py`.
 - `docs/` — public pages served by GitHub Pages: the privacy policy and the terms
   of service the Twitch extension listing links to.
 - `assets/` — images for the Twitch listing (`src/` holds the SVG sources,
