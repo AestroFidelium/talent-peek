@@ -35,6 +35,8 @@ export class Hud {
       zone.hidden = ids.length === 0;
       zone.dataset.hero = player?.h ?? "";
       zone.dataset.abilities = ids.join(" ");
+      zone.dataset.picks = (player?.tl ?? []).join(" ");
+      zone.dataset.level = String(player?.l ?? 0);
     }
     this.element.querySelector(".zone-portrait").hidden = !player;
   }

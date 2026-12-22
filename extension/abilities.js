@@ -2,6 +2,38 @@
 export const ABILITIES = {
   "Abathur": [
     {
+      "appended": [
+        [
+          "AbathurMasteryPressurizedGlands"
+        ],
+        [
+          "AbathurReinforcedCarapace"
+        ],
+        [
+          "AbathurSymbioteAdrenalOverload"
+        ],
+        [
+          "AbathurMasteryNeedlespine"
+        ],
+        [
+          "AbathurSymbioteCarapaceNetworkedCarapace"
+        ],
+        [
+          "AbathurMasterySpatialEfficiency"
+        ],
+        [
+          "AbathurSymbioteSpikeBurstSomaTransference"
+        ],
+        [
+          "AbathurMasteryEnvenomedSpikes"
+        ],
+        [
+          "AbathurMasteryAdrenalineBoost"
+        ],
+        [
+          "AbathurSymbioteHivemind"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 4 seconds"
@@ -18,6 +50,17 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "AbathurMasteryEnvenomedNestsToxicNest"
+        ],
+        [
+          "AbathurMasteryProlificDispersal"
+        ],
+        [
+          "AbathurMasteryVileNestsToxicNest"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Charge Cooldown: 10 seconds"
@@ -33,7 +76,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "153 (+4% per level)"
+          "per_level": 0.04,
+          "value": 153.0
         },
         {
           "text": " damage and reveals the enemy for "
@@ -62,6 +106,14 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "AbathurVolatileMutation"
+        ],
+        [
+          "AbathurUltimateEvolutionEvolutionaryLink"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 70 seconds"
@@ -106,6 +158,14 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "AbathurVolatileMutation"
+        ],
+        [
+          "AbathurMasteryEvolutionComplete"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 90 seconds"
@@ -150,6 +210,14 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "AbathurCombatStyleSurvivalInstincts"
+        ],
+        [
+          "AbathurCombatStyleBombardStrain"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 15 seconds"
@@ -193,14 +261,16 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "225 (+4% per level)"
+          "per_level": 0.04,
+          "value": 225.0
         },
         {
           "text": " health and deal "
         },
         {
           "color": "bfd4fd",
-          "text": "36 (+4% per level)"
+          "per_level": 0.04,
+          "value": 36.0
         },
         {
           "text": " damage with each Basic Attack, dealing "
@@ -233,6 +303,20 @@ export const ABILITIES = {
   ],
   "Alarak": [
     {
+      "appended": [
+        [
+          "AlarakOverwhelmingPowerDiscordStrike"
+        ],
+        [
+          "AlarakChaosReigns"
+        ],
+        [
+          "AlarakDissonance"
+        ],
+        [
+          "AlarakLethalOnslaughtDiscordStrike"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 8 seconds"
@@ -261,7 +345,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "165 (+4% per level)"
+          "per_level": 0.04,
+          "value": 165.0
         },
         {
           "text": " damage and are silenced for "
@@ -276,6 +361,17 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "AlarakRuthlessMomentum"
+        ],
+        [
+          "AlarakHinderedMotion"
+        ],
+        [
+          "AlarakAppliedForce"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 12 seconds"
@@ -301,7 +397,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "48 (+4% per level)"
+          "per_level": 0.04,
+          "value": 48.0
         },
         {
           "text": " damage to enemies."
@@ -309,6 +406,17 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "AlarakExtendedLightning"
+        ],
+        [
+          "AlarakNegativelyCharged"
+        ],
+        [
+          "AlarakLightningBarrage"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 6 seconds"
@@ -330,7 +438,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "62 (+4% per level)"
+          "per_level": 0.04,
+          "value": 62.0
         },
         {
           "text": " damage to an enemy and an additional "
@@ -344,7 +453,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "75 (+4% per level)"
+          "per_level": 0.04,
+          "value": 75.0
         },
         {
           "text": " health for each Hero hit."
@@ -373,7 +483,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "200 (+4% per level)"
+          "per_level": 0.04,
+          "value": 200.0
         },
         {
           "text": " damage to all enemies in his path. Distance is increased based on the amount of time channeled, up to "
@@ -416,7 +527,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "275 (+4% per level)"
+          "per_level": 0.04,
+          "value": 275.0
         },
         {
           "text": " damage."
@@ -424,10 +536,28 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "AlarakRuthlessMomentum"
+        ],
+        [
+          "AlarakShowofForce"
+        ],
+        [
+          "AlarakBladeoftheHighlord"
+        ],
+        [
+          "AlarakPureMalice"
+        ],
+        [
+          "AlarakMockingStrikes"
+        ]
+      ],
       "icon": "storm_ui_icon_alarak_sadism",
       "id": "AlarakSadismDummyUI",
       "key": "D",
       "name": "Sadism",
+      "passive": true,
       "text": [
         {
           "text": "Alarak's Ability damage and self-healing are increased by "
@@ -468,6 +598,17 @@ export const ABILITIES = {
   ],
   "Alexstrasza": [
     {
+      "appended": [
+        [
+          "AlexstraszaLiveAndLetLiveGiftOfLife"
+        ],
+        [
+          "AlexstraszaLifeblossomGiftOfLife"
+        ],
+        [
+          "AlexstraszaToughLoveGiftOfLife"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 7 seconds"
@@ -525,6 +666,20 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "AlexstraszaCircleOfLifeAbundance"
+        ],
+        [
+          "AlexstraszaSurgeOfVitalityAbundance"
+        ],
+        [
+          "AlexstraszaVerdantFlourishAbundance"
+        ],
+        [
+          "AlexstraszaOverprotectiveAbundance"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 14 seconds"
@@ -568,6 +723,17 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "AlexstraszaFlamesOfFuryFlameBuffet"
+        ],
+        [
+          "AlexstraszaHeatExhaustionFlameBuffet"
+        ],
+        [
+          "AlexstraszaFireWithinFlameBuffet"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 2 seconds"
@@ -589,7 +755,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "75 (+4% per level)"
+          "per_level": 0.04,
+          "value": 75.0
         },
         {
           "text": " damage over "
@@ -603,7 +770,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "125 (+4% per level)"
+          "per_level": 0.04,
+          "value": 125.0
         },
         {
           "text": " bonus damage upon impact, Slows them by "
@@ -632,6 +800,14 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "AlexstraszaDraconicDisciplineDragonqueen"
+        ],
+        [
+          "AlexstraszaAncientFlameFlameBuffet"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 130 seconds"
@@ -654,21 +830,24 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "500 (+4% per level)"
+          "per_level": 0.04,
+          "value": 500.0
         },
         {
           "text": " Health.\n\nWhile Dragonqueen is active, Alexstrasza's Abilities are empowered, and her Basic Attacks deal "
         },
         {
           "color": "bfd4fd",
-          "text": "143 (+4% per level)"
+          "per_level": 0.04,
+          "value": 143.0
         },
         {
           "text": " damage and heal allied Heroes for "
         },
         {
           "color": "bfd4fd",
-          "text": "43 (+4% per level)"
+          "per_level": 0.04,
+          "value": 43.0
         },
         {
           "text": " in an arc in front of her. Additionally, the duration of incoming Stuns, Roots, and Slows, is reduced by "
@@ -690,6 +869,11 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "AlexstraszaRitualOfLife"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 50 seconds"
@@ -711,7 +895,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "480 (+4% per level)"
+          "per_level": 0.04,
+          "value": 480.0
         },
         {
           "text": " Health over "
@@ -740,6 +925,11 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "AlexstraszaOnRubyWingsCleansingFlame"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 100 seconds"
@@ -782,14 +972,16 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "135 (+4% per level)"
+          "per_level": 0.04,
+          "value": 135.0
         },
         {
           "text": " damage to enemies and heal allied Heroes for "
         },
         {
           "color": "bfd4fd",
-          "text": "300 (+4% per level)"
+          "per_level": 0.04,
+          "value": 300.0
         },
         {
           "text": " Health.\n\n"
@@ -806,6 +998,23 @@ export const ABILITIES = {
   ],
   "Amazon": [
     {
+      "appended": [
+        [
+          "AmazonThunderstroke"
+        ],
+        [
+          "AmazonInnerLight"
+        ],
+        [
+          "AmazonFendGroundingRod"
+        ],
+        [
+          "AmazonPowerStrike"
+        ],
+        [
+          "AmazonStaticElectricity"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: "
@@ -831,14 +1040,16 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "158 (+4% per level)"
+          "per_level": 0.04,
+          "value": 158.0
         },
         {
           "text": " damage to the first enemy hit and splits into two lightning bolts that deal "
         },
         {
           "color": "bfd4fd",
-          "text": "158 (+4% per level)"
+          "per_level": 0.04,
+          "value": 158.0
         },
         {
           "text": " damage to enemies in their path."
@@ -846,6 +1057,14 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "AmazonSeraphsHymn"
+        ],
+        [
+          "AmazonPowerStrike"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 15 seconds"
@@ -874,7 +1093,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "50 (+4% per level)"
+          "per_level": 0.04,
+          "value": 50.0
         },
         {
           "text": " damage and Blind enemies in the target area for "
@@ -903,6 +1123,20 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "AmazonImpale"
+        ],
+        [
+          "AmazonFendGroundingRod"
+        ],
+        [
+          "AmazonFendWarMatron"
+        ],
+        [
+          "AmazonStaticElectricity"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 10 seconds"
@@ -931,7 +1165,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "64 (+4% per level)"
+          "per_level": 0.04,
+          "value": 64.0
         },
         {
           "text": " damage to enemies in front of Cassia every "
@@ -953,6 +1188,26 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "AmazonPlateoftheWhale"
+        ],
+        [
+          "AmazonSurgeOfLight"
+        ],
+        [
+          "AmazonWarTraveler"
+        ],
+        [
+          "AmazonFendGlovesOfAlacrity"
+        ],
+        [
+          "AmazonTitansRevenge"
+        ],
+        [
+          "Amazon-AvoidanceRockstopper"
+        ]
+      ],
       "icon": "storm_ui_icon_cassia_avoidance_b",
       "id": "AmazonAvoidance",
       "key": "D",
@@ -992,6 +1247,11 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "AmazonInfiniteLightning"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 60 seconds"
@@ -1020,7 +1280,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "180 (+4% per level)"
+          "per_level": 0.04,
+          "value": 180.0
         },
         {
           "text": " damage to enemies hit."
@@ -1028,6 +1289,11 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "AmazonImprisoningLight"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 60 seconds"
@@ -1056,7 +1322,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "225 (+4% per level)"
+          "per_level": 0.04,
+          "value": 225.0
         },
         {
           "text": " damage and Stunning them for "
@@ -1073,6 +1340,26 @@ export const ABILITIES = {
   ],
   "Ana": [
     {
+      "appended": [
+        [
+          "AnaHealingDartSpeedSerum"
+        ],
+        [
+          "AnaHealingDartPurifyingDarts"
+        ],
+        [
+          "AnaHealingDartSmellingSalts"
+        ],
+        [
+          "AnaHealingDartSharpshooter"
+        ],
+        [
+          "AnaHealingDartConcentratedDoses"
+        ],
+        [
+          "AnaDetachableBoxMagazine"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 2 seconds"
@@ -1094,7 +1381,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "195 (+4% per level)"
+          "per_level": 0.04,
+          "value": 195.0
         },
         {
           "text": " Health. Does not affect full Health Heroes."
@@ -1102,6 +1390,17 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "AnaBioticGrenadeContactHealing"
+        ],
+        [
+          "AnaBioticGrenadeBioticEnhancements"
+        ],
+        [
+          "AnaBioticGrenadeAntiHealer"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 16 seconds"
@@ -1123,7 +1422,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "152 (+4% per level)"
+          "per_level": 0.04,
+          "value": 152.0
         },
         {
           "text": " Health and receive "
@@ -1144,7 +1444,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "60 (+4% per level)"
+          "per_level": 0.04,
+          "value": 60.0
         },
         {
           "text": " damage and receive "
@@ -1180,6 +1481,17 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "AnaSleepingDartSlumberShells"
+        ],
+        [
+          "AnaOverdose"
+        ],
+        [
+          "AnaSleepDartNightTerrors"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 14 seconds"
@@ -1220,6 +1532,11 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "AnaNanoInfusion"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 70 seconds"
@@ -1274,6 +1591,11 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "AnaEyeOfHorusDeadeye"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 60 seconds"
@@ -1302,14 +1624,16 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "225 (+4% per level)"
+          "per_level": 0.04,
+          "value": 225.0
         },
         {
           "text": " and enemies are damaged for "
         },
         {
           "color": "bfd4fd",
-          "text": "135 (+4% per level)"
+          "per_level": 0.04,
+          "value": 135.0
         },
         {
           "text": ". Deals "
@@ -1324,17 +1648,27 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "AnaShrikeVampiricRounds"
+        ],
+        [
+          "AnaMindNumbingAgent"
+        ]
+      ],
       "icon": "storm_ui_icon_ana_shrike",
       "id": "AnaTraitShrikeSniper",
       "key": "D",
       "name": "Shrike",
+      "passive": true,
       "text": [
         {
           "text": "Basic Attacks apply a Dose to enemies, dealing "
         },
         {
           "color": "bfd4fd",
-          "text": "40 (+4% per level)"
+          "per_level": 0.04,
+          "value": 40.0
         },
         {
           "text": " damage over "
@@ -1393,6 +1727,17 @@ export const ABILITIES = {
   ],
   "Anduin": [
     {
+      "appended": [
+        [
+          "AnduinFlashHealEvenhandedBlessings"
+        ],
+        [
+          "AnduinFlashHealBindingHeal"
+        ],
+        [
+          "AnduinFlashHealRenew"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 5 seconds"
@@ -1421,7 +1766,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "280 (+4% per level)"
+          "per_level": 0.04,
+          "value": 280.0
         },
         {
           "text": "."
@@ -1429,6 +1775,20 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "AnduinDivineStarPowerWordShield"
+        ],
+        [
+          "AnduinDivineStarMoralCompass"
+        ],
+        [
+          "AnduinDivineStarSpeedOfThePious"
+        ],
+        [
+          "AnduinDivineStarHolyNova"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 10 seconds"
@@ -1450,14 +1810,16 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "140 (+4% per level)"
+          "per_level": 0.04,
+          "value": 140.0
         },
         {
           "text": " damage to enemies and then returns to Anduin, healing allied Heroes for "
         },
         {
           "color": "bfd4fd",
-          "text": "130 (+4% per level)"
+          "per_level": 0.04,
+          "value": 130.0
         },
         {
           "text": " in a wider path. Healing increases by "
@@ -1472,6 +1834,17 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "AnduinSurgeofLight"
+        ],
+        [
+          "AnduinPiercingLight"
+        ],
+        [
+          "AnduinCensure"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 9 seconds"
@@ -1493,7 +1866,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "175 (+4% per level)"
+          "per_level": 0.04,
+          "value": 175.0
         },
         {
           "text": " damage to the first enemy Hero hit and Rooting them for "
@@ -1508,6 +1882,11 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "AnduinHolyWordSalvationLightOfStormwind"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 80 seconds"
@@ -1551,6 +1930,11 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "AnduinInnerFire"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 60 seconds"
@@ -1579,7 +1963,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "150 (+4% per level)"
+          "per_level": 0.04,
+          "value": 150.0
         },
         {
           "text": " damage to enemies and Stunning them for "
@@ -1593,7 +1978,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "165 (+4% per level)"
+          "per_level": 0.04,
+          "value": 165.0
         },
         {
           "text": " damage per enemy Hero hit. Lasts for "
@@ -1608,6 +1994,17 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "AnduinLeapOfFaithEnchantBootsLionsSpeed"
+        ],
+        [
+          "AnduinLeapOfFaithGlyphOfFaith"
+        ],
+        [
+          "AnduinVariansLegacy"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 70 seconds"
@@ -1630,7 +2027,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "32 (+4% per level)"
+          "per_level": 0.04,
+          "value": 32.0
         },
         {
           "text": "."
@@ -1640,6 +2038,14 @@ export const ABILITIES = {
   ],
   "Anubarak": [
     {
+      "appended": [
+        [
+          "AnubarakMasteryBedOfBarbs"
+        ],
+        [
+          "AnubarakDebilitation"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 12 seconds"
@@ -1661,7 +2067,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "90 (+4% per level)"
+          "per_level": 0.04,
+          "value": 90.0
         },
         {
           "text": " damage. Stuns for "
@@ -1676,6 +2083,20 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "AnubarakNerubianArmor"
+        ],
+        [
+          "AnubarakMasteryShedExoskeletonHardenCarapace"
+        ],
+        [
+          "AnubarakCombatStyleChitinousPlating"
+        ],
+        [
+          "AnubarakMasteryUrticatingSpines"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 7 seconds"
@@ -1704,7 +2125,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "340 (+4% per level)"
+          "per_level": 0.04,
+          "value": 340.0
         },
         {
           "text": " damage over "
@@ -1719,6 +2141,20 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "AnubarakMasteryUnderkingBurrowCharge"
+        ],
+        [
+          "AnubarakSubterraneanShield"
+        ],
+        [
+          "AnubarakMasteryEpicenterBurrowCharge"
+        ],
+        [
+          "AnubarakDebilitation"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 14 seconds"
@@ -1740,7 +2176,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "91 (+4% per level)"
+          "per_level": 0.04,
+          "value": 91.0
         },
         {
           "text": " damage and briefly stunning enemies in a small area upon surfacing, slowing them by "
@@ -1762,6 +2199,11 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "AnubarakLocustSwarmHiveMaster"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 100 seconds"
@@ -1783,14 +2225,16 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "68 (+4% per level)"
+          "per_level": 0.04,
+          "value": 68.0
         },
         {
           "text": " damage per second to nearby enemies. Each enemy damaged restores "
         },
         {
           "color": "bfd4fd",
-          "text": "24 (+4% per level)"
+          "per_level": 0.04,
+          "value": 24.0
         },
         {
           "text": " Health. Lasts "
@@ -1805,6 +2249,11 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "AnubarakCocoonCryptweave"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 70 seconds"
@@ -1834,6 +2283,17 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "AnubarakCombatStyleLegionOfBeetles"
+        ],
+        [
+          "AnubarakMasteryLeechingScarabs"
+        ],
+        [
+          "AnubarakScarabHostBeetleJuiced"
+        ]
+      ],
       "icon": "storm_ui_icon_anubarak_scarabhost",
       "id": "AnubarakScarabHostTrait",
       "key": "D",
@@ -1851,7 +2311,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "20 (+4% per level)"
+          "per_level": 0.04,
+          "value": 20.0
         },
         {
           "text": " damage."
@@ -1861,6 +2322,17 @@ export const ABILITIES = {
   ],
   "Artanis": [
     {
+      "appended": [
+        [
+          "ArtanisTwinBladesReactiveParry"
+        ],
+        [
+          "ArtanisBladeDashSolariteReaper"
+        ],
+        [
+          "ArtanisBladeDashTemplarsZeal"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 10 seconds"
@@ -1882,14 +2354,16 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "63 (+4% per level)"
+          "per_level": 0.04,
+          "value": 63.0
         },
         {
           "text": " damage to enemies, then return and deal "
         },
         {
           "color": "bfd4fd",
-          "text": "171 (+4% per level)"
+          "per_level": 0.04,
+          "value": 171.0
         },
         {
           "text": " damage. Every enemy hit reduces the cooldown on Shield Overload by "
@@ -1911,6 +2385,23 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "ArtanisTwinBladesAmateurOpponent"
+        ],
+        [
+          "ArtanisTwinBladesReactiveParry"
+        ],
+        [
+          "ArtanisTwinBladesTripleStrike"
+        ],
+        [
+          "ArtanisTwinBladesTitanKiller"
+        ],
+        [
+          "ArtanisTwinBladesZealotCharge"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 4 seconds"
@@ -1940,6 +2431,17 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "ArtanisPhasePrismPsionicSynergy"
+        ],
+        [
+          "ArtanisPhasePrismChronoSurge"
+        ],
+        [
+          "ArtanisPhasePrismGravitonVortex"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 12 seconds"
@@ -1961,7 +2463,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "66 (+4% per level)"
+          "per_level": 0.04,
+          "value": 66.0
         },
         {
           "text": " damage to the first Hero hit and swaps Artanis's position with theirs. Hitting a Hero also grants Artanis Unstoppable for "
@@ -1976,6 +2479,29 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "ArtanisProtectorOfAiur"
+        ],
+        [
+          "ArtanisShieldOverloadShieldBattery"
+        ],
+        [
+          "ArtanisShieldOverloadShieldSurge"
+        ],
+        [
+          "ArtanisShieldOverloadPhaseBulwark"
+        ],
+        [
+          "ArtanisShieldOverloadForceofWill"
+        ],
+        [
+          "ArtanisTwinBladesBladesofaTemplar"
+        ],
+        [
+          "ArtanisPlasmaBurn"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 24 seconds"
@@ -1998,7 +2524,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "365 (+4% per level)"
+          "per_level": 0.04,
+          "value": 365.0
         },
         {
           "text": " Shield for "
@@ -2020,6 +2547,11 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "ArtanisSpearofAdunSuppressionPulseOrbitalBombardment"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 50 seconds"
@@ -2041,7 +2573,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "114 (+4% per level)"
+          "per_level": 0.04,
+          "value": 114.0
         },
         {
           "text": " damage and Blinding enemies for "
@@ -2056,6 +2589,11 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "ArtanisSpearofAdunPurifierBeamTargetPurified"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 70 seconds"
@@ -2077,7 +2615,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "184 (+4% per level)"
+          "per_level": 0.04,
+          "value": 184.0
         },
         {
           "text": " damage per second for "
@@ -2094,6 +2633,17 @@ export const ABILITIES = {
   ],
   "Arthas": [
     {
+      "appended": [
+        [
+          "ArthasMasteryFrostPresenceHowlingBlast"
+        ],
+        [
+          "ArthasDeathlord"
+        ],
+        [
+          "ArthasMasteryImmortalCoilDeathCoil"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 9 seconds"
@@ -2115,14 +2665,16 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "164 (+4% per level)"
+          "per_level": 0.04,
+          "value": 164.0
         },
         {
           "text": " damage to target enemy.\n\nCan be self-cast to heal for "
         },
         {
           "color": "bfd4fd",
-          "text": "275 (+4% per level)"
+          "per_level": 0.04,
+          "value": 275.0
         },
         {
           "text": " Health."
@@ -2130,6 +2682,17 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "ArthasMasteryFrostPresenceHowlingBlast"
+        ],
+        [
+          "ArthasShatteredArmor"
+        ],
+        [
+          "ArthasDeathchill"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 10 seconds"
@@ -2158,7 +2721,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "68 (+4% per level)"
+          "per_level": 0.04,
+          "value": 68.0
         },
         {
           "text": " damage."
@@ -2166,6 +2730,20 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "ArthasBoreanWinds"
+        ],
+        [
+          "ArthasIcyTalons"
+        ],
+        [
+          "ArthasMasteryBitingColdFrozenTempest"
+        ],
+        [
+          "ArthasMasteryRemorselessWinterFrozenTempest"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 1 second"
@@ -2187,7 +2765,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "36 (+4% per level)"
+          "per_level": 0.04,
+          "value": 36.0
         },
         {
           "text": " damage per second to nearby enemies and Slow them by "
@@ -2230,6 +2809,11 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "ArthasMasteryLegionOfNorthrendArmyoftheDead"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 18 seconds"
@@ -2252,14 +2836,16 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "20 (+4% per level)"
+          "per_level": 0.04,
+          "value": 20.0
         },
         {
           "text": " damage. Reactivate to sacrifice a ghoul, healing Arthas for "
         },
         {
           "color": "bfd4fd",
-          "text": "240 (+4% per level)"
+          "per_level": 0.04,
+          "value": 240.0
         },
         {
           "text": " Health. Stores up to "
@@ -2288,6 +2874,11 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "ArthasMasteryAbsoluteZeroSummonSindragosa"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 100 seconds"
@@ -2309,7 +2900,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "230 (+4% per level)"
+          "per_level": 0.04,
+          "value": 230.0
         },
         {
           "text": " damage and Slows enemies by "
@@ -2338,6 +2930,17 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "ArthasMasteryFrostStrikeFrostmourneHungers"
+        ],
+        [
+          "ArthasMasteryFrostmourneFeedsFrostmourneHungers"
+        ],
+        [
+          "ArthasDeathPact"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 12 seconds"
@@ -2353,7 +2956,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "71 (+4% per level)"
+          "per_level": 0.04,
+          "value": 71.0
         },
         {
           "text": " bonus damage. Dealing damage restores "
@@ -2394,6 +2998,23 @@ export const ABILITIES = {
   ],
   "Auriel": [
     {
+      "appended": [
+        [
+          "AurielIncreasingClaritySacredSweepTalent"
+        ],
+        [
+          "AurielRighteousAssaultSacredSweepTalent"
+        ],
+        [
+          "AurielMajesticSpanSacredSweepTalent"
+        ],
+        [
+          "AurielBlindingFlashSacredSweepTalent"
+        ],
+        [
+          "AurielConvergingForceSacredSweepTalent"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 8 seconds"
@@ -2409,14 +3030,16 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "40 (+4% per level)"
+          "per_level": 0.04,
+          "value": 40.0
         },
         {
           "text": " damage to enemies and an additional "
         },
         {
           "color": "bfd4fd",
-          "text": "160 (+4% per level)"
+          "per_level": 0.04,
+          "value": 160.0
         },
         {
           "text": " damage to enemies caught in the center."
@@ -2424,6 +3047,17 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "AurielSearingLightRayOfHeavenTalent"
+        ],
+        [
+          "AurielGlimmerofHopeRayOfHeavenTalent"
+        ],
+        [
+          "AurielReservoirofHopeRayOfHeavenTalent"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 4 seconds"
@@ -2440,6 +3074,17 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "AurielHeavyBurdenDetainmentStrikeTalent"
+        ],
+        [
+          "AurielRepeatedOffenseDetainmentStrikeTalent"
+        ],
+        [
+          "AurielPiercingLashDetainmentStrikeTalent"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 12 seconds"
@@ -2455,7 +3100,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "55 (+4% per level)"
+          "per_level": 0.04,
+          "value": 55.0
         },
         {
           "text": " damage to the first enemy Hero hit and knock them back. If they collide with terrain, they are also stunned for "
@@ -2469,7 +3115,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "165 (+4% per level)"
+          "per_level": 0.04,
+          "value": 165.0
         },
         {
           "text": " damage."
@@ -2477,6 +3124,20 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "AurielEmpathicLinkBestowHopeTalent"
+        ],
+        [
+          "AurielEnergizedCordRayOfHeavenTalent"
+        ],
+        [
+          "AurielWillofHeavenBestowHopeTalent"
+        ],
+        [
+          "AurielWrathofHeavenBestowHopeTalent"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 1.5 seconds"
@@ -2539,6 +3200,11 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "AurielDiamondResolveCrystalAegisTalent"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 60 seconds"
@@ -2561,7 +3227,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "255 (+4% per level)"
+          "per_level": 0.04,
+          "value": 255.0
         },
         {
           "text": " damage to all nearby enemies."
@@ -2569,6 +3236,11 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "AurielLightSpeedResurrectTalent"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 100 seconds"
@@ -2608,6 +3280,29 @@ export const ABILITIES = {
   ],
   "Azmodan": [
     {
+      "appended": [
+        [
+          "AzmodanGreed"
+        ],
+        [
+          "AzmodanGluttony"
+        ],
+        [
+          "AzmodanWrath"
+        ],
+        [
+          "AzmodanBombardment"
+        ],
+        [
+          "AzmodanArtOfChaos"
+        ],
+        [
+          "AzmodanTotalAnnihilation"
+        ],
+        [
+          "InescapableAnnihilation"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 10 seconds"
@@ -2629,7 +3324,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "176 (+4% per level)"
+          "per_level": 0.04,
+          "value": 176.0
         },
         {
           "text": " damage on impact.  Deals "
@@ -2706,6 +3402,20 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "AzmodanArmyOfHell"
+        ],
+        [
+          "AzmodanHellforgedArmor"
+        ],
+        [
+          "AzmodanBattleborn"
+        ],
+        [
+          "AzmodanBrutishVanguard"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Charge Cooldown: 10 seconds"
@@ -2727,7 +3437,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "53 (+4% per level)"
+          "per_level": 0.04,
+          "value": 53.0
         },
         {
           "text": " damage per Attack. Loses Health over "
@@ -2749,6 +3460,20 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "AzmodanMasterofDestruction"
+        ],
+        [
+          "AzmodanCydaeasKiss"
+        ],
+        [
+          "AzmodanHellRift"
+        ],
+        [
+          "AzmodanSinsGrasp"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 6 seconds"
@@ -2770,7 +3495,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "128"
+          "per_level": 0.04,
+          "value": 128.0
         },
         {
           "text": " damage per second for "
@@ -2784,7 +3510,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "340 (+4% per level)"
+          "per_level": 0.04,
+          "value": 340.0
         },
         {
           "text": " damage to the target.\n\nAzmodan's Movement Speed is reduced by "
@@ -2799,6 +3526,11 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "AzmodanSiegebreaker"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 100 seconds"
@@ -2820,21 +3552,24 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "85 (+4% per level)"
+          "per_level": 0.04,
+          "value": 85.0
         },
         {
           "text": " damage per impact. Grunts deal "
         },
         {
           "color": "bfd4fd",
-          "text": "30 (+4% per level)"
+          "per_level": 0.04,
+          "value": 30.0
         },
         {
           "text": " damage, have "
         },
         {
           "color": "bfd4fd",
-          "text": "750 (+4% per level)"
+          "per_level": 0.04,
+          "value": 750.0
         },
         {
           "text": " Health and last up to "
@@ -2848,7 +3583,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "40 (+4% per level)"
+          "per_level": 0.04,
+          "value": 40.0
         },
         {
           "text": " damage to nearby enemies, doubled against enemy Heroes.\n\nUsable while Channeling All Shall Burn."
@@ -2856,6 +3592,11 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "AzmodanBlackPool"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 20 seconds"
@@ -2885,6 +3626,17 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "AzmodanHellforgedArmor"
+        ],
+        [
+          "AzmodanBattleborn"
+        ],
+        [
+          "AzmodanChainOfCommand"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 60 seconds"
@@ -2917,6 +3669,17 @@ export const ABILITIES = {
   ],
   "Barbarian": [
     {
+      "appended": [
+        [
+          "BarbarianPoisonedSpear"
+        ],
+        [
+          "BarbarianMysticalSpear"
+        ],
+        [
+          "BarbarianCompositeSpear"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 13 seconds"
@@ -2932,7 +3695,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "173 (+4% per level)"
+          "per_level": 0.04,
+          "value": 173.0
         },
         {
           "text": " damage and briefly stunning them. If this hits an enemy, generate "
@@ -2947,6 +3711,17 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "BarbarianFuriousBlow"
+        ],
+        [
+          "BarbarianShatteredGround"
+        ],
+        [
+          "BarbarianGiantSlammer"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 1 second"
@@ -2968,14 +3743,16 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "176 (+4% per level)"
+          "per_level": 0.04,
+          "value": 176.0
         },
         {
           "text": " damage to the target enemy, and "
         },
         {
           "color": "bfd4fd",
-          "text": "44 (+4% per level)"
+          "per_level": 0.04,
+          "value": 44.0
         },
         {
           "text": " to enemies behind the target."
@@ -2983,6 +3760,17 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "BarbarianHurricane"
+        ],
+        [
+          "BarbarianLifeFunnel"
+        ],
+        [
+          "BarbarianRuthless"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 5 seconds"
@@ -3004,7 +3792,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "138 (+4% per level)"
+          "per_level": 0.04,
+          "value": 138.0
         },
         {
           "text": " damage a second to nearby enemies for "
@@ -3026,6 +3815,11 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "BarbarianArreatCrater"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 60 seconds"
@@ -3041,7 +3835,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "135 (+4% per level)"
+          "per_level": 0.04,
+          "value": 135.0
         },
         {
           "text": " damage to nearby enemies, and stunning them for "
@@ -3056,6 +3851,11 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "BarbarianStridingGiant"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 60 seconds"
@@ -3107,10 +3907,22 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "BarbarianWarPaint"
+        ],
+        [
+          "BarbarianShotOfFury"
+        ],
+        [
+          "BarbarianNoEscape"
+        ]
+      ],
       "icon": "storm_ui_icon_sonya_fury",
       "id": "BarbarianFury",
       "key": "D",
       "name": "Fury",
+      "passive": true,
       "text": [
         {
           "text": "Use Fury instead of Mana, which is gained by taking damage or dealing Basic Attack damage. Using a Basic or Heroic Ability grants "
@@ -3134,6 +3946,26 @@ export const ABILITIES = {
   ],
   "Butcher": [
     {
+      "appended": [
+        [
+          "ButcherMasteryHamstringInvigoration"
+        ],
+        [
+          "ButcherMasteryHamstringChopMeat"
+        ],
+        [
+          "ButcherMasteryHamstringFlailAxe"
+        ],
+        [
+          "ButcherMasteryHamstringCheapShot"
+        ],
+        [
+          "ButcherMasteryHamstringBrutalStrike"
+        ],
+        [
+          "ButcherMasteryHamstringCripplingSlam"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 4 seconds"
@@ -3155,7 +3987,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "110 (+4% per level)"
+          "per_level": 0.04,
+          "value": 110.0
         },
         {
           "text": " damage and Slow enemies by "
@@ -3177,6 +4010,11 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "ButcherMasteryButchersBrandInsatiableBlade"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 14 seconds"
@@ -3198,7 +4036,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "37 (+4% per level)"
+          "per_level": 0.04,
+          "value": 37.0
         },
         {
           "text": " damage to an enemy and Brand them for "
@@ -3227,6 +4066,17 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "ButcherMasteryRuthlessOnslaughtUnrelentingPursuit"
+        ],
+        [
+          "ButcherMeatShield"
+        ],
+        [
+          "ButcherMasteryRuthlessOnslaughtSavageCharge"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 15 seconds"
@@ -3255,7 +4105,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "119 (+4% per level)"
+          "per_level": 0.04,
+          "value": 119.0
         },
         {
           "text": " damage."
@@ -3263,6 +4114,11 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "ButcherMasterySlaughterhouse"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 90 seconds"
@@ -3291,7 +4147,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "171 (+4% per level)"
+          "per_level": 0.04,
+          "value": 171.0
         },
         {
           "text": " damage and causes the enemy to be chained to the post and Silenced for "
@@ -3306,6 +4163,11 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "ButcherMasteryFiresofHell"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 60 seconds"
@@ -3334,7 +4196,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "500 (+4% per level)"
+          "per_level": 0.04,
+          "value": 500.0
         },
         {
           "text": " damage to enemies.\n\nCan be cast while using Ruthless Onslaught."
@@ -3342,6 +4205,17 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "ButcherMasteryFreshMeatVictuals"
+        ],
+        [
+          "ButcherCleaver"
+        ],
+        [
+          "ButcherMasteryFreshMeatBloodFrenzy"
+        ]
+      ],
       "icon": "storm_ui_icon_butcher_freshmeat",
       "id": "ButcherFreshMeat",
       "key": "D",
@@ -3431,6 +4305,17 @@ export const ABILITIES = {
   ],
   "Chen": [
     {
+      "appended": [
+        [
+          "ChenDeadlyStrike"
+        ],
+        [
+          "ChenPressurePoint"
+        ],
+        [
+          "ChenFlyingLeap"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 5 seconds"
@@ -3452,7 +4337,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "130 (+4% per level)"
+          "per_level": 0.04,
+          "value": 130.0
         },
         {
           "text": " damage."
@@ -3460,6 +4346,23 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "ChenEyeOfTheTiger"
+        ],
+        [
+          "ChenAccumulatingFlame"
+        ],
+        [
+          "ChenWitheringFlames"
+        ],
+        [
+          "ChenMasteryKegSmashATouchOfHoney"
+        ],
+        [
+          "ChenRingofFire"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 5 seconds"
@@ -3481,7 +4384,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "50 (+4% per level)"
+          "per_level": 0.04,
+          "value": 50.0
         },
         {
           "text": " damage and soak enemies in Brew for "
@@ -3524,6 +4428,14 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "ChenGiftOfTheOxStagger"
+        ],
+        [
+          "ChenCelerity"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 18 seconds"
@@ -3561,6 +4473,11 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "ChenMasteryWanderingKegUntappedPotential"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 60 seconds"
@@ -3590,7 +4507,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "59"
+          "per_level": 0.04,
+          "value": 59.0
         },
         {
           "text": " damage to enemies in the way and knocking them back. Lasts for "
@@ -3605,6 +4523,11 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "ChenElementalConduit"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 120 seconds"
@@ -3663,6 +4586,29 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "ChenFreshestIngredients"
+        ],
+        [
+          "ChenStormstoutSecretRecipe"
+        ],
+        [
+          "ChenBrewmastersBalance"
+        ],
+        [
+          "ChenMasteryFortifyingBrewEnoughToShare"
+        ],
+        [
+          "ChenComboStrikes"
+        ],
+        [
+          "ChenPurifyingBrew"
+        ],
+        [
+          "ChenEnergizingBrew"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 7 seconds"
@@ -3685,14 +4631,16 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "190 (+4% per level)"
+          "per_level": 0.04,
+          "value": 190.0
         },
         {
           "text": " temporary Shields per second, up to a maximum of "
         },
         {
           "color": "bfd4fd",
-          "text": "570 (+4% per level)"
+          "per_level": 0.04,
+          "value": 570.0
         },
         {
           "text": " while drinking. Shields persist for "
@@ -3709,6 +4657,20 @@ export const ABILITIES = {
   ],
   "Cho": [
     {
+      "appended": [
+        [
+          "ChoUppercut"
+        ],
+        [
+          "ChoPowerSurge"
+        ],
+        [
+          "ChoSurgingDash"
+        ],
+        [
+          "ChoFrenziedFists"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 12 seconds"
@@ -3724,7 +4686,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "46 (+4% per level)"
+          "per_level": 0.04,
+          "value": 46.0
         },
         {
           "text": " damage. The dash range increases by up to "
@@ -3739,6 +4702,14 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "ChoConsumingFire"
+        ],
+        [
+          "ChoFirestarter"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 12 seconds"
@@ -3754,7 +4725,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "150 (+4% per level)"
+          "per_level": 0.04,
+          "value": 150.0
         },
         {
           "text": " damage over "
@@ -3768,7 +4740,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "40 (+4% per level)"
+          "per_level": 0.04,
+          "value": 40.0
         },
         {
           "text": " when an enemy is Ignited."
@@ -3776,6 +4749,14 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "ChoRollback"
+        ],
+        [
+          "ChoRunicFeedback"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 8 seconds"
@@ -3791,14 +4772,16 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "91 (+4% per level)"
+          "per_level": 0.04,
+          "value": 91.0
         },
         {
           "text": " damage to enemies in its path. Gall can use Runic Blast to detonate it to deal "
         },
         {
           "color": "bfd4fd",
-          "text": "210 (+4% per level)"
+          "per_level": 0.04,
+          "value": 210.0
         },
         {
           "text": " damage in an area."
@@ -3806,6 +4789,11 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "ChoCthunsGift"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 15 seconds"
@@ -3821,7 +4809,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "150 (+4.5% per level)"
+          "per_level": 0.045,
+          "value": 150.0
         },
         {
           "text": " damage, pushing enemies away, and Stunning them for "
@@ -3850,6 +4839,11 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "ChoFavorOfTheOldGods"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 40 seconds"
@@ -3886,7 +4880,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "175 (+4% per level)"
+          "per_level": 0.04,
+          "value": 175.0
         },
         {
           "text": " damage."
@@ -3894,6 +4889,20 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "ChoCallousedHide"
+        ],
+        [
+          "ChoTheWillofCho"
+        ],
+        [
+          "ChoEnragedRegeneration"
+        ],
+        [
+          "ChoFuelForTheFlame"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 5 seconds"
@@ -3926,6 +4935,26 @@ export const ABILITIES = {
   ],
   "Chromie": [
     {
+      "appended": [
+        [
+          "ChromieSandBlastOnceAgainTheFirstTime"
+        ],
+        [
+          "ChromieSandBlastBronzeTalons"
+        ],
+        [
+          "ChromieSandBlastGnomeSpeedAhead"
+        ],
+        [
+          "ChromieSandBlastShiftingSands"
+        ],
+        [
+          "ChromieSandBlastFastForward"
+        ],
+        [
+          "ChromieSandBlastPiercingSands"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 3 seconds"
@@ -3954,7 +4983,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "305 (+4% per level)"
+          "per_level": 0.04,
+          "value": 305.0
         },
         {
           "text": " damage to the first enemy hit. Deals "
@@ -3983,6 +5013,14 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "ChromieDragonsBreathDeepBreathing"
+        ],
+        [
+          "ChromieDragonsBreathMobiusLoop"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 14 seconds"
@@ -4022,7 +5060,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "215 (+4% per level)"
+          "per_level": 0.04,
+          "value": 215.0
         },
         {
           "text": " damage each."
@@ -4030,6 +5069,17 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "ChromieTimeTrapAndorhalAnomaly"
+        ],
+        [
+          "ChromieTimeTrapChronicConditions"
+        ],
+        [
+          "ChromieTimeTrapTimeTroubles"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 15 seconds"
@@ -4073,10 +5123,19 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "ChromieTimewalkersPursuit"
+        ],
+        [
+          "ChromieAProperGreeting"
+        ]
+      ],
       "icon": "storm_ui_icon_chromie_timetraveler",
       "id": "ChromieTimewalkerTrait",
       "key": "D",
       "name": "Timewalker",
+      "passive": true,
       "text": [
         {
           "text": "Chromie has traveled to the future, and as such, will learn her Talents "
@@ -4098,6 +5157,11 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "ChromieSlowingSandsUnravelling"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 5 seconds"
@@ -4141,6 +5205,11 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "ChromieTemporalLoopStuckInALoop"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 50 seconds"
@@ -4186,6 +5255,17 @@ export const ABILITIES = {
   ],
   "Crusader": [
     {
+      "appended": [
+        [
+          "CrusaderMasteryPunishSubdue"
+        ],
+        [
+          "CrusaderMasteryShieldGlareSinsExposed"
+        ],
+        [
+          "CrusaderMasteryPunishRoar"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 8 seconds"
@@ -4207,7 +5287,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "113 (+4% per level)"
+          "per_level": 0.04,
+          "value": 113.0
         },
         {
           "text": " damage and Slowing enemies by "
@@ -4229,6 +5310,17 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "CrusaderMasteryCondemnEternalRetaliation"
+        ],
+        [
+          "CrusaderMasteryCondemnConviction"
+        ],
+        [
+          "CrusaderCondemnShrinkingVacuum"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 10 seconds"
@@ -4264,7 +5356,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "55 (+4% per level)"
+          "per_level": 0.04,
+          "value": 55.0
         },
         {
           "text": " damage. Deals "
@@ -4279,6 +5372,14 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "CrusaderZealousGlare"
+        ],
+        [
+          "CrusaderMasteryShieldGlareHolyRenewal"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 13 seconds"
@@ -4300,7 +5401,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "59 (+4% per level)"
+          "per_level": 0.04,
+          "value": 59.0
         },
         {
           "text": " damage to enemies and Blind them for "
@@ -4315,6 +5417,11 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "CrusaderMasteryFallingSwordHeavensFury"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 50 seconds"
@@ -4343,7 +5450,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "225 (+4% per level)"
+          "per_level": 0.04,
+          "value": 225.0
         },
         {
           "text": " damage and are Stunned for "
@@ -4358,6 +5466,11 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "CrusaderMasteryBlessedShieldRadiatingFaith"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 65 seconds"
@@ -4379,7 +5492,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "114 (+4% per level)"
+          "per_level": 0.04,
+          "value": 114.0
         },
         {
           "text": " damage and Stun the first enemy hit for "
@@ -4400,7 +5514,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "57 (+4% per level)"
+          "per_level": 0.04,
+          "value": 57.0
         },
         {
           "text": " damage and Stunning them for "
@@ -4415,6 +5530,11 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "CrusaderMasteryIronSkinHoldYourGround"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 22 seconds"
@@ -4430,7 +5550,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "810 (+4% per level)"
+          "per_level": 0.04,
+          "value": 810.0
         },
         {
           "text": " damage for "
@@ -4447,6 +5568,20 @@ export const ABILITIES = {
   ],
   "DVa": [
     {
+      "appended": [
+        [
+          "DVaBoostersRushdown"
+        ],
+        [
+          "DVaBoostersHitTheNitrous"
+        ],
+        [
+          "DvaGetOnThePoint"
+        ],
+        [
+          "DVaInForTheKill"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 10 seconds"
@@ -4476,7 +5611,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "135 (+4% per level)"
+          "per_level": 0.04,
+          "value": 135.0
         },
         {
           "text": " damage and are knocked away. \n\nD.Va cannot be Slowed while Boosters are active, and each enemy can only be hit once per use."
@@ -4484,6 +5620,20 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "DVaDefenseMatrixAggressionMatrix"
+        ],
+        [
+          "DVaDefenseMatrixFusionGenerator"
+        ],
+        [
+          "DVaTargetLocked"
+        ],
+        [
+          "DVaDefenseMatrixDivertingPower"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 12 seconds"
@@ -4514,6 +5664,11 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "DVaSelfDestructNuclearOption"
+        ]
+      ],
       "icon": "storm_ui_icon_dva_selfdestruct",
       "id": "DVaMechSelfDestruct",
       "key": "E",
@@ -4531,14 +5686,16 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "400 (+4% per level)"
+          "per_level": 0.04,
+          "value": 400.0
         },
         {
           "text": " to "
         },
         {
           "color": "bfd4fd",
-          "text": "1100 (+4% per level)"
+          "per_level": 0.04,
+          "value": 1100.0
         },
         {
           "text": " damage in a large area, depending on distance from center. Deals "
@@ -4589,6 +5746,17 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "DVaSelfDestructNuclearOption"
+        ],
+        [
+          "DVaBigShotPewPewPew"
+        ],
+        [
+          "DVaHeadshot"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 6 seconds"
@@ -4604,7 +5772,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "150 (+4% per level)"
+          "per_level": 0.04,
+          "value": 150.0
         },
         {
           "text": " damage to all enemies in a line. Heroes hit have their Movement Speed Slowed by "
@@ -4633,10 +5802,28 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "DVaFullMetal"
+        ],
+        [
+          "DVaMechProMoves"
+        ],
+        [
+          "DVaLiquidCooling"
+        ],
+        [
+          "DVaMechEmergencyShielding"
+        ],
+        [
+          "DVaMechAblativeArmor"
+        ]
+      ],
       "icon": "storm_ui_icon_dva_mechmode",
       "id": "DVaMechMechMode",
       "key": "D",
       "name": "Mech Mode",
+      "passive": true,
       "text": [
         {
           "text": "When D.Va's Mech dies, she is ejected out after "
@@ -4664,7 +5851,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "22 (+4% per level)"
+          "per_level": 0.04,
+          "value": 22.0
         },
         {
           "text": " damage in a large area every "
@@ -4686,6 +5874,11 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "DVaBunnyHopStopAndPop"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 70 seconds"
@@ -4708,7 +5901,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "78 (+4% per level)"
+          "per_level": 0.04,
+          "value": 78.0
         },
         {
           "text": " damage in a large area. Every "
@@ -4744,6 +5938,11 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "DVaTimingAttack"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Charge Cooldown: 19 seconds"
@@ -4773,7 +5972,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "40 (+4% per level)"
+          "per_level": 0.04,
+          "value": 40.0
         },
         {
           "text": " damage in a small area and Slowing by "
@@ -4811,6 +6011,17 @@ export const ABILITIES = {
   ],
   "Deathwing": [
     {
+      "appended": [
+        [
+          "DeathwingInfernus"
+        ],
+        [
+          "DeathwingWickedInferno"
+        ],
+        [
+          "DeathwingConflagration"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 3 seconds"
@@ -4839,7 +6050,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "20 (+4% per level)"
+          "per_level": 0.04,
+          "value": 20.0
         },
         {
           "text": " damage every "
@@ -4861,6 +6073,14 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "DeathwingDragonSoul"
+        ],
+        [
+          "DeathwingHeatWave"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 7 seconds"
@@ -4889,7 +6109,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "100 (+4% per level)"
+          "per_level": 0.04,
+          "value": 100.0
         },
         {
           "text": " damage to nearby enemies.\n\n"
@@ -4904,6 +6125,11 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "DeathwingRuination"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 6 seconds"
@@ -4932,7 +6158,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "60 (+4% per level)"
+          "per_level": 0.04,
+          "value": 60.0
         },
         {
           "text": " damage to enemies and Slowing them by "
@@ -4953,7 +6180,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "120 (+4% per level)"
+          "per_level": 0.04,
+          "value": 120.0
         },
         {
           "text": " damage.\n\n"
@@ -4968,6 +6196,14 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "DeathwingBurnBeneathMyShadow"
+        ],
+        [
+          "DeathwingStoodInTheFire"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 90 seconds"
@@ -4990,14 +6226,16 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "90 (+4% per level)"
+          "per_level": 0.04,
+          "value": 90.0
         },
         {
           "text": " damage on impact and leaving scorched ground that deals "
         },
         {
           "color": "bfd4fd",
-          "text": "36 (+4% per level)"
+          "per_level": 0.04,
+          "value": 36.0
         },
         {
           "text": " damage a second. Lasts "
@@ -5070,6 +6308,26 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "DeathwingFirestorm"
+        ],
+        [
+          "DeathwingDeathDrop"
+        ],
+        [
+          "DeathwingSkyfall"
+        ],
+        [
+          "DeathwingGazeOntoDestruction"
+        ],
+        [
+          "DeathwingArrivalOfAGod"
+        ],
+        [
+          "DeathwingDestroyersRampage"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 20 seconds"
@@ -5107,6 +6365,23 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "DeathwingMoltenBlood"
+        ],
+        [
+          "DeathwingDraconicMight"
+        ],
+        [
+          "DeathwingDragonsIre"
+        ],
+        [
+          "DeathwingFireAndFury"
+        ],
+        [
+          "DeathwingDestroyersRampage"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 20 seconds"
@@ -5116,6 +6391,7 @@ export const ABILITIES = {
       "id": "DeathwingAspectOfDeath",
       "key": "D",
       "name": "Aspect of Death",
+      "passive": true,
       "text": [
         {
           "text": "Deathwing is fitted with "
@@ -5153,6 +6429,23 @@ export const ABILITIES = {
   ],
   "Deckard": [
     {
+      "appended": [
+        [
+          "DeckardPotionOfShielding"
+        ],
+        [
+          "DeckardRejuvenationPotion"
+        ],
+        [
+          "DeckardPotionOfRevival"
+        ],
+        [
+          "DeckardSuperHealingPotion"
+        ],
+        [
+          "DeckardBottomlessFlask"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 4 seconds"
@@ -5174,7 +6467,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "285 (+4% per level)"
+          "per_level": 0.04,
+          "value": 285.0
         },
         {
           "text": ".\n\nLimit "
@@ -5189,6 +6483,26 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "DeckardGemSapphire"
+        ],
+        [
+          "DeckardGemRuby"
+        ],
+        [
+          "DeckardKanaisCube"
+        ],
+        [
+          "DeckardCubeMastery"
+        ],
+        [
+          "DeckardGemEmerald"
+        ],
+        [
+          "DeckardPerfectGems"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 12 seconds"
@@ -5217,7 +6531,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "80 (+4% per level)"
+          "per_level": 0.04,
+          "value": 80.0
         },
         {
           "text": " damage to all enemies in the area and Slowing them by "
@@ -5239,6 +6554,17 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "DeckardScrollOfIdentify"
+        ],
+        [
+          "DeckardFieldStudy"
+        ],
+        [
+          "DeckardScrollOfStoneCurse"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 16 seconds"
@@ -5267,7 +6593,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "150 (+4% per level)"
+          "per_level": 0.04,
+          "value": 150.0
         },
         {
           "text": " damage to enemies inside and Roots them for "
@@ -5282,10 +6609,16 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "DeckardSafetyInNumbers"
+        ]
+      ],
       "icon": "storm_ui_icon_deckard_protectors_of_cain",
       "id": "DeckardFortitudeOfTheFaithful",
       "key": "D",
       "name": "Fortitude of the Faithful",
+      "passive": true,
       "text": [
         {
           "text": "When at least "
@@ -5314,6 +6647,11 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "DeckardRespectTheElderly"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 70 seconds"
@@ -5357,6 +6695,11 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "DeckardMorenados"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: "
@@ -5393,7 +6736,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "20 (+4% per level)"
+          "per_level": 0.04,
+          "value": 20.0
         },
         {
           "text": " damage to Heroes hit."
@@ -5403,6 +6747,17 @@ export const ABILITIES = {
   ],
   "Dehaka": [
     {
+      "appended": [
+        [
+          "DehakaDragTalentFeedingFrenzy"
+        ],
+        [
+          "DehakaDragTalentParalyzingEnzymes"
+        ],
+        [
+          "DehakaDragTalentElongatedTongue"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 15 seconds"
@@ -5424,7 +6779,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "160 (+4% per level)"
+          "per_level": 0.04,
+          "value": 160.0
         },
         {
           "text": " damage to the first enemy hit, Stunning and dragging them with him for "
@@ -5439,6 +6795,26 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "DehakaDarkSwarmTalentEnduringSwarm"
+        ],
+        [
+          "DehakaEssenceCollectionOneWhoCollectsTalent"
+        ],
+        [
+          "DehakaEssenceCollectionTalentHeroStalker"
+        ],
+        [
+          "DehakaDarkSwarmTalentSymbiosis"
+        ],
+        [
+          "DehakaBrushstalkerFerociousStalker"
+        ],
+        [
+          "DehakaPrimalSwarm"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 10 seconds"
@@ -5460,7 +6836,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "48 (+4% per level)"
+          "per_level": 0.04,
+          "value": 48.0
         },
         {
           "text": " damage every "
@@ -5482,6 +6859,14 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "DehakaBurrowTalentLurkerStrain"
+        ],
+        [
+          "DehakaTunnelingClaws"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 20 seconds"
@@ -5518,6 +6903,17 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "DehakaEssenceCollectionTalentEnhancedAgility"
+        ],
+        [
+          "DehakaPackLeaderBrushstalkerTalent"
+        ],
+        [
+          "DehakaBrushstalkerApexPredator"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 240 seconds"
@@ -5569,6 +6965,23 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "DehakaEssenceCollectionTalentTissueRegeneration"
+        ],
+        [
+          "DehakaEssenceCollectionTalentHeroStalker"
+        ],
+        [
+          "DehakaEssenceCollectionOneWhoCollectsTalent"
+        ],
+        [
+          "DehakaPrimalRage"
+        ],
+        [
+          "DehakaEssenceClaws"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 1 second"
@@ -5620,6 +7033,11 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "DehakaIsolationTalentContagion"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 60 seconds"
@@ -5641,7 +7059,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "200 (+4% per level)"
+          "per_level": 0.04,
+          "value": 200.0
         },
         {
           "text": " damage, revealing, Silencing, and Slowing them "
@@ -5670,6 +7089,11 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "DehakaAdaptationChangeIsSurvivalTalent"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 60 seconds"
@@ -5708,6 +7132,20 @@ export const ABILITIES = {
   ],
   "DemonHunter": [
     {
+      "appended": [
+        [
+          "DemonHunterMasteryPuncturingArrow"
+        ],
+        [
+          "DemonHunterMasteryMonsterHunterHungeringArrow"
+        ],
+        [
+          "DemonHunterMasteryFrostShot"
+        ],
+        [
+          "DemonHunterMasterySiphoningArrow"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 10 seconds"
@@ -5729,7 +7167,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "140 (+4% per level)"
+          "per_level": 0.04,
+          "value": 140.0
         },
         {
           "text": " damage to the first target hit, then seeks up to "
@@ -5743,7 +7182,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "80 (+4% per level)"
+          "per_level": 0.04,
+          "value": 80.0
         },
         {
           "text": " damage. Can hit an enemy multiple times."
@@ -5751,6 +7191,23 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "DemonHunterMultishotFireAtWill"
+        ],
+        [
+          "DemonHunterMasteryArsenal"
+        ],
+        [
+          "DemonHunterMasteryFrostShot"
+        ],
+        [
+          "DemonHunterMasterySiphoningArrow"
+        ],
+        [
+          "DemonHunterPunishment"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 13 seconds"
@@ -5780,6 +7237,17 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "DemonHunterMasteryRepeatingArrowVault"
+        ],
+        [
+          "DemonHunterDeathDealer"
+        ],
+        [
+          "DemonHunterVaultAcrobat"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 10 seconds"
@@ -5816,6 +7284,11 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "DemonHunterMasteryDeathSiphon"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 60 seconds"
@@ -5844,7 +7317,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "70 (+4% per level)"
+          "per_level": 0.04,
+          "value": 70.0
         },
         {
           "text": " damage per hit, prioritizing Heroes over Minions. Valla is able to move and use Vault while strafing. Lasts for "
@@ -5859,6 +7333,11 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "DemonHunterMasteryStormofVengeance"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Charge Cooldown: 50 seconds"
@@ -5880,7 +7359,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "250 (+4% per level)"
+          "per_level": 0.04,
+          "value": 250.0
         },
         {
           "text": " damage and Stuns enemies in the target area for "
@@ -5902,10 +7382,31 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "DemonHunterCreedoftheHunter"
+        ],
+        [
+          "DemonHunterCombatStyleHotPursuit"
+        ],
+        [
+          "DemonHunterCombatStyleTemperedByDiscipline"
+        ],
+        [
+          "DemonHunterGloom"
+        ],
+        [
+          "DemonHunterSeethingHatred"
+        ],
+        [
+          "DemonHunterFarflightQuiver"
+        ]
+      ],
       "icon": "storm_ui_icon_valla_hatred",
       "id": "DemonHunterHatred",
       "key": "D",
       "name": "Hatred",
+      "passive": true,
       "text": [
         {
           "text": "Basic Attacks grant a stack of Hatred, up to "
@@ -5943,6 +7444,23 @@ export const ABILITIES = {
   ],
   "Diablo": [
     {
+      "appended": [
+        [
+          "DiabloMasteryFeastOnFearBlackSoulstone"
+        ],
+        [
+          "DiabloShadowChargeSacrificialSoul"
+        ],
+        [
+          "DiabloDevastatingCharge"
+        ],
+        [
+          "DiabloShadowChargeOverpowerCruelty"
+        ],
+        [
+          "DiabloTalentDominationOverpower"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 12 seconds"
@@ -5964,7 +7482,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "45 (+4% per level)"
+          "per_level": 0.04,
+          "value": 45.0
         },
         {
           "text": " damage and gaining "
@@ -5992,7 +7511,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "140 (+4% per level)"
+          "per_level": 0.04,
+          "value": 140.0
         },
         {
           "text": " damage."
@@ -6000,6 +7520,20 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "DiabloFireStompSoulsToTheFlame"
+        ],
+        [
+          "DiabloShadowChargeOverpowerEternalFlames"
+        ],
+        [
+          "DiabloHellfire"
+        ],
+        [
+          "DiabloDebilitatingFlames"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 8 seconds"
@@ -6021,14 +7555,16 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "11 (+4% per level)"
+          "per_level": 0.04,
+          "value": 11.0
         },
         {
           "text": " damage each. Once they reach maximum range they return, dealing an additional "
         },
         {
           "color": "bfd4fd",
-          "text": "34 (+4% per level)"
+          "per_level": 0.04,
+          "value": 34.0
         },
         {
           "text": " damage. Diablo heals for "
@@ -6043,6 +7579,20 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "DiabloMasteryFeastOnFearBlackSoulstone"
+        ],
+        [
+          "DiabloShadowChargeOverpowerCruelty"
+        ],
+        [
+          "DiabloTalentDominationOverpower"
+        ],
+        [
+          "DiabloOverpowerOverpoweringNightmare"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 12 seconds"
@@ -6064,7 +7614,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "80 (+4% per level)"
+          "per_level": 0.04,
+          "value": 80.0
         },
         {
           "text": " damage and Stunning for "
@@ -6079,6 +7630,11 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "DiabloMasteryDyingBreathApocalypse"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 90 seconds"
@@ -6107,7 +7663,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "137 (+4% per level)"
+          "per_level": 0.04,
+          "value": 137.0
         },
         {
           "text": " damage and Stunning them for "
@@ -6122,6 +7679,11 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "DiabloMasteryHellstormLightningBreath"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 90 seconds"
@@ -6157,7 +7719,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "50 (+4% per level)"
+          "per_level": 0.04,
+          "value": 50.0
         },
         {
           "text": " damage every "
@@ -6193,10 +7756,25 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "DiabloMasteryDevilsDueBlackSoulstone"
+        ],
+        [
+          "DiabloLifeLeech"
+        ],
+        [
+          "DiabloMalevolence"
+        ],
+        [
+          "DiabloDiabolicalMomentum"
+        ]
+      ],
       "icon": "storm_ui_icon_diablo_blacksoulstone_var1",
       "id": "DiabloBlackSoulstone",
       "key": "D",
       "name": "Black Soulstone",
+      "passive": true,
       "text": [
         {
           "icon": "quest"
@@ -6276,6 +7854,23 @@ export const ABILITIES = {
   ],
   "Dryad": [
     {
+      "appended": [
+        [
+          "DryadBlossomSwell"
+        ],
+        [
+          "DryadSplinteredSpear"
+        ],
+        [
+          "DryadChokingPollen"
+        ],
+        [
+          "DryadAcceleratedContamination"
+        ],
+        [
+          "DryadIntensifyingToxin"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 8 seconds"
@@ -6304,7 +7899,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "160 (+4% per level)"
+          "per_level": 0.04,
+          "value": 160.0
         },
         {
           "text": " damage."
@@ -6312,6 +7908,23 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "DryadWildVigor"
+        ],
+        [
+          "DryadEndlessSpores"
+        ],
+        [
+          "DryadStarWoodSpear"
+        ],
+        [
+          "DryadInvigoratingSpores"
+        ],
+        [
+          "DryadLetThemWither"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 10 seconds"
@@ -6355,6 +7968,11 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "DryadSentinelWisp"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 30 seconds"
@@ -6392,17 +8010,36 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "DryadNaturalPerspective"
+        ],
+        [
+          "DryadNaturesCulling"
+        ],
+        [
+          "DryadSiphoningToxin"
+        ],
+        [
+          "DryadUnfairAdvantage"
+        ],
+        [
+          "DryadIntensifyingToxin"
+        ]
+      ],
       "icon": "storm_ui_icon_lunara_stiflingblossom",
       "id": "DryadNaturesToxin",
       "key": "D",
       "name": "Nature's Toxin",
+      "passive": true,
       "text": [
         {
           "text": "Lunara's Basic Attacks and damaging Abilities poison their target, dealing "
         },
         {
           "color": "bfd4fd",
-          "text": "33 (+4% per level)"
+          "per_level": 0.04,
+          "value": 33.0
         },
         {
           "text": " damage a second for "
@@ -6431,6 +8068,11 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "DryadForTheWildlands"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Charge Cooldown: 15 seconds"
@@ -6452,7 +8094,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "184 (+4% per level)"
+          "per_level": 0.04,
+          "value": 184.0
         },
         {
           "text": " damage to all enemies in a line.\n\nStores up to "
@@ -6467,6 +8110,11 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "DryadBoundlessStrideTalent"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 20 seconds"
@@ -6502,7 +8150,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "271 (+4% per level)"
+          "per_level": 0.04,
+          "value": 271.0
         },
         {
           "text": " damage.\n\nStores up to "
@@ -6517,6 +8166,11 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "DryadSentinelWisp"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 1 second"
@@ -6535,6 +8189,17 @@ export const ABILITIES = {
   ],
   "FaerieDragon": [
     {
+      "appended": [
+        [
+          "BrightwingDreamShotArcaneFlare"
+        ],
+        [
+          "BrightwingArcaneFlareStickyFlare"
+        ],
+        [
+          "BrightwingArcaneFlareHush!"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 6 seconds"
@@ -6556,14 +8221,16 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "75 (+4% per level)"
+          "per_level": 0.04,
+          "value": 75.0
         },
         {
           "text": " damage to enemies hit, and an additional "
         },
         {
           "color": "bfd4fd",
-          "text": "105 (+4% per level)"
+          "per_level": 0.04,
+          "value": 105.0
         },
         {
           "text": " damage to enemies in the center. If a Hero is hit by the center, Soothing Mist's passive healing instantly activates."
@@ -6571,6 +8238,17 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "BrightwingGreaterPolymorphPolymorph"
+        ],
+        [
+          "BrightwingUnstableAnomalyPolymorph"
+        ],
+        [
+          "FaerieDragonMasteryCritterize"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 12 seconds"
@@ -6607,6 +8285,20 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "BrightwingPixieBoostPixieDust"
+        ],
+        [
+          "BrightwingPixieDustSafetyDust"
+        ],
+        [
+          "BrightwingPixieDustPixiePower"
+        ],
+        [
+          "BrightwingFaerieProtector"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 10 seconds"
@@ -6657,6 +8349,11 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "BrightwingInvisibleFriends"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Charge Cooldown: 9 seconds"
@@ -6678,7 +8375,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "200 (+4% per level)"
+          "per_level": 0.04,
+          "value": 200.0
         },
         {
           "text": ".\n\nStores up to "
@@ -6693,6 +8391,11 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "BrightwingIntensiveWinds"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 50 seconds"
@@ -6721,7 +8424,12 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "225 "
+          "per_level": 0.04,
+          "value": 225.0
+        },
+        {
+          "color": "bfd4fd",
+          "text": " "
         },
         {
           "text": "damage and pushing enemies away."
@@ -6729,6 +8437,17 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "BrightwingPhaseShiftHyperShift"
+        ],
+        [
+          "BrightwingPhaseShiftPeekaboo"
+        ],
+        [
+          "BrightwingSpeedyDragon"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 40 seconds"
@@ -6759,6 +8478,14 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "BrightwingMagicSpit"
+        ],
+        [
+          "BrightwingCriticalMistCalmingMist"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 75 seconds"
@@ -6781,7 +8508,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "110 (+4% per level)"
+          "per_level": 0.04,
+          "value": 110.0
         },
         {
           "text": " every "
@@ -6798,6 +8526,20 @@ export const ABILITIES = {
   ],
   "Falstad": [
     {
+      "appended": [
+        [
+          "FalstadHammerangGatheringStorm"
+        ],
+        [
+          "FalstadMasteryHammerangSecretWeapon"
+        ],
+        [
+          "FalstadHammerangBOOMerang"
+        ],
+        [
+          "FalstadMasteryCripplingHammerHammerang"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 10 seconds"
@@ -6819,7 +8561,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "80 (+4% per level)"
+          "per_level": 0.04,
+          "value": 80.0
         },
         {
           "text": " damage and Slowing enemies hit by "
@@ -6840,7 +8583,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "95 (+4% per level)"
+          "per_level": 0.04,
+          "value": 95.0
         },
         {
           "text": " damage to nearby enemies."
@@ -6848,6 +8592,20 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "FalstadLightningRodDishonorableDischarge"
+        ],
+        [
+          "FalstadMasteryLightningRodStaticShield"
+        ],
+        [
+          "FalstadMasteryLightningRodChargedUp"
+        ],
+        [
+          "FalstadMasteryLightningRodThunderstrikes"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 12 seconds"
@@ -6869,14 +8627,16 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "107 (+4% per level)"
+          "per_level": 0.04,
+          "value": 107.0
         },
         {
           "text": " damage to an enemy, and an additional "
         },
         {
           "color": "bfd4fd",
-          "text": "75 (+4% per level)"
+          "per_level": 0.04,
+          "value": 75.0
         },
         {
           "text": " damage every "
@@ -6905,6 +8665,14 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "FalstadMasteryUpdraftBarrelRoll"
+        ],
+        [
+          "FalstadMasteryAfterburner"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 13 seconds"
@@ -6926,7 +8694,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "171 (+4% per level)"
+          "per_level": 0.04,
+          "value": 171.0
         },
         {
           "text": " point Shield for "
@@ -6941,6 +8710,11 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "FalstadMasteryCalloftheWildhammerHinterlandBlast"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 120 seconds"
@@ -6969,7 +8743,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "475 (+4.75% per level)"
+          "per_level": 0.0475,
+          "value": 475.0
         },
         {
           "text": " damage to enemies within a long line. The cooldown is reduced by "
@@ -6984,6 +8759,11 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "FalstadMasteryMightyGustWindTunnel"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 60 seconds"
@@ -7020,6 +8800,20 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "FalstadTalentHammerGains"
+        ],
+        [
+          "FalstadMasteryBarrelRollFlowRider"
+        ],
+        [
+          "FalstadTailwindSustainedWinds"
+        ],
+        [
+          "FalstadMasteryAerieGustsTailwind"
+        ]
+      ],
       "icon": "storm_ui_icon_falstad_tailwind",
       "id": "FalstadTailwind",
       "key": "D",
@@ -7045,6 +8839,11 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "FalstadMasteryFlightEpicMount"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 75 seconds"
@@ -7063,6 +8862,17 @@ export const ABILITIES = {
   ],
   "Fenix": [
     {
+      "appended": [
+        [
+          "FenixAdvancedTargeting"
+        ],
+        [
+          "FenixCombatAdvantage"
+        ],
+        [
+          "FenixSecondaryFire"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 12 seconds"
@@ -7078,7 +8888,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "135 (+4% per level)"
+          "per_level": 0.04,
+          "value": 135.0
         },
         {
           "text": " damage to enemies hit and Slowing them by "
@@ -7100,6 +8911,26 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "FenixMobileOffense"
+        ],
+        [
+          "FenixArsenalSynergy"
+        ],
+        [
+          "FenixTargetAcquired"
+        ],
+        [
+          "FenixOffensiveCadence"
+        ],
+        [
+          "FenixArsenalOvercharge"
+        ],
+        [
+          "FenixSingularityCharge"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 0.5 seconds"
@@ -7165,6 +8996,14 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "FenixWarpWarfare"
+        ],
+        [
+          "FenixAdaniumShell"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 17 seconds"
@@ -7195,17 +9034,42 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "FenixEmergencyProtocol"
+        ],
+        [
+          "FenixDivertPowerWeaponsTalent"
+        ],
+        [
+          "FenixDampeningField"
+        ],
+        [
+          "FenixRapidRecharge"
+        ],
+        [
+          "FenixAuxiliaryShields"
+        ],
+        [
+          "FenixPhotonicWeaponry"
+        ],
+        [
+          "FenixUnconqueredSpirit"
+        ]
+      ],
       "icon": "storm_ui_icon_fenix_shield_1",
       "id": "FenixShieldCapacitor",
       "key": "D",
       "name": "Shield Capacitor",
+      "passive": true,
       "text": [
         {
           "text": "Fenix has a permanent "
         },
         {
           "color": "bfd4fd",
-          "text": "760 (+4% per level)"
+          "per_level": 0.04,
+          "value": 760.0
         },
         {
           "text": " Shield which regenerates at "
@@ -7256,7 +9120,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "79 (+4% per level)"
+          "per_level": 0.04,
+          "value": 79.0
         },
         {
           "text": " damage each. Deals "
@@ -7271,6 +9136,11 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "FenixArmageddonBeam"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 100 seconds"
@@ -7300,7 +9170,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "112 (+4% per level)"
+          "per_level": 0.04,
+          "value": 112.0
         },
         {
           "text": " damage every "
@@ -7317,6 +9188,23 @@ export const ABILITIES = {
   ],
   "Firebat": [
     {
+      "appended": [
+        [
+          "FirebatNewHabits"
+        ],
+        [
+          "FirebatIgniteMeltdown"
+        ],
+        [
+          "FirebatWeaponIncineratorGauntlets"
+        ],
+        [
+          "FirebatIgniteHeatTreatment"
+        ],
+        [
+          "FirebatWeaponBurnNotice"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 90 seconds"
@@ -7339,7 +9227,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "40 (+4% per level)"
+          "per_level": 0.04,
+          "value": 40.0
         },
         {
           "text": " damage to nearby enemies every "
@@ -7368,6 +9257,11 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "FirebatFlameStreamSuppressiveFire"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 4 seconds"
@@ -7389,14 +9283,16 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "76 (+4% per level)"
+          "per_level": 0.04,
+          "value": 76.0
         },
         {
           "text": " damage to enemies hit, and an additional "
         },
         {
           "color": "bfd4fd",
-          "text": "120 (+4% per level)"
+          "per_level": 0.04,
+          "value": 120.0
         },
         {
           "text": " damage to non-Structure enemies hit by both streams. Flame Stream Ignites Oil Spills it comes in contact with."
@@ -7404,6 +9300,20 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "FirebatOilSpillOilDispersal"
+        ],
+        [
+          "FirebatOilSpillNanomachineCoating"
+        ],
+        [
+          "FirebatOilSpillGrillandKill"
+        ],
+        [
+          "FirebatOilSpillAdhesivePetroleum"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Charge Cooldown: 12 seconds"
@@ -7450,7 +9360,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "16 (+4% per level)"
+          "per_level": 0.04,
+          "value": 16.0
         },
         {
           "text": " damage to them every "
@@ -7464,7 +9375,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "49 (+4% per level)"
+          "per_level": 0.04,
+          "value": 49.0
         },
         {
           "text": " Health every "
@@ -7486,6 +9398,17 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "FirebatJetPropulsionFuelLeak"
+        ],
+        [
+          "FirebatJetPropulsionCollisionCourse"
+        ],
+        [
+          "FirebatJetPropulsionThermalProtection"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 10 seconds"
@@ -7514,7 +9437,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "52 (+4% per level)"
+          "per_level": 0.04,
+          "value": 52.0
         },
         {
           "text": " damage to all nearby enemy Heroes and Stuns them for "
@@ -7529,6 +9453,11 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "FirebatBunkerDropFortifiedBunker"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 85 seconds"
@@ -7557,7 +9486,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "1435 (+4% per level)"
+          "per_level": 0.04,
+          "value": 1435.0
         },
         {
           "text": " Health. Blaze and his allies can enter and exit the Bunker at will. While in the Bunker, occupants gain access to Flamethrower, dealing "
@@ -7593,6 +9523,11 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "FirebatCombustionFlashFire"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 80 seconds"
@@ -7628,7 +9563,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "55 (+4% per level)"
+          "per_level": 0.04,
+          "value": 55.0
         },
         {
           "text": " damage to them every "
@@ -7666,6 +9602,17 @@ export const ABILITIES = {
   ],
   "Gall": [
     {
+      "appended": [
+        [
+          "GallEdgeOfMadness"
+        ],
+        [
+          "GallDoubleTrouble"
+        ],
+        [
+          "GallSearingShadows"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 3 seconds"
@@ -7681,7 +9628,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "135 (+5% per level)"
+          "per_level": 0.05,
+          "value": 135.0
         },
         {
           "text": " damage to enemies in the area."
@@ -7689,6 +9637,17 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "GallRisingDread"
+        ],
+        [
+          "GallTwilightNova"
+        ],
+        [
+          "GallLeadenOrb"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 6 seconds"
@@ -7704,7 +9663,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "126 (+5% per level)"
+          "per_level": 0.05,
+          "value": 126.0
         },
         {
           "text": " damage to enemies."
@@ -7712,6 +9672,11 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "GallShadowboltVolleyShadowfury"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 60 seconds"
@@ -7748,7 +9713,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "87 (+4% per level)"
+          "per_level": 0.04,
+          "value": 87.0
         },
         {
           "text": " damage to the first target hit. The bolts fire towards your mouse."
@@ -7756,6 +9722,17 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "GallBombsAway"
+        ],
+        [
+          "GallRunicPersistence"
+        ],
+        [
+          "GallDeafeningBlast"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 0.5 seconds"
@@ -7771,7 +9748,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "210 (+4% per level)"
+          "per_level": 0.04,
+          "value": 210.0
         },
         {
           "text": " damage around it."
@@ -7779,6 +9757,11 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "GallShiftingNether"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 80 seconds"
@@ -7815,7 +9798,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "353 (+5% per level)"
+          "per_level": 0.05,
+          "value": 353.0
         },
         {
           "text": " damage."
@@ -7823,6 +9807,14 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "GallKeepMoving"
+        ],
+        [
+          "GallTaskmaster"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 30 seconds"
@@ -7853,6 +9845,20 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "GallOgreRampage"
+        ],
+        [
+          "GallPsychoticBreak"
+        ],
+        [
+          "GallShadowsnare"
+        ],
+        [
+          "GallTheWillofGall"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 5 seconds"
@@ -7892,6 +9898,17 @@ export const ABILITIES = {
   ],
   "Garrosh": [
     {
+      "appended": [
+        [
+          "GarroshGroundbreakerWarbreaker"
+        ],
+        [
+          "GarroshGroundbreakerIntimidation"
+        ],
+        [
+          "GarroshGroundbreakerDefensiveMeasures"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 8 seconds"
@@ -7913,7 +9930,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "81 (+4% per level)"
+          "per_level": 0.04,
+          "value": 81.0
         },
         {
           "text": " damage to enemies in an area. Heroes hit on the outer edge are Stunned for "
@@ -7942,6 +9960,20 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "GarroshBloodthirstThirstforBattle"
+        ],
+        [
+          "GarroshBloodthirstInFortheKill"
+        ],
+        [
+          "GarroshOppressor"
+        ],
+        [
+          "GarroshBloodthirstBloodcraze"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 12 seconds"
@@ -7963,7 +9995,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "156 (+4% per level)"
+          "per_level": 0.04,
+          "value": 156.0
         },
         {
           "text": " damage to an enemy and heal for "
@@ -7985,6 +10018,20 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "GarroshWreckingBallUnrivaledStrength"
+        ],
+        [
+          "GarroshGroundbreakerMortalCombo"
+        ],
+        [
+          "GarroshWreckingBallEarthshaker"
+        ],
+        [
+          "GarroshWreckingBallTitanicMight"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 16 seconds"
@@ -8006,7 +10053,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "91 (+4% per level)"
+          "per_level": 0.04,
+          "value": 91.0
         },
         {
           "text": " damage to enemies near the impact and Slowing them by "
@@ -8028,6 +10076,11 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "GarroshIntotheFrayLoktarOgar"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 45 seconds"
@@ -8056,7 +10109,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "91 (+4% per level)"
+          "per_level": 0.04,
+          "value": 91.0
         },
         {
           "text": " damage to nearby enemies upon impact and Slows them by "
@@ -8078,6 +10132,11 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "GarroshWarlordsChallengeDeathWish"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 50 seconds"
@@ -8107,6 +10166,11 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "GarroshDecimateDeadlyCalm"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Charge Cooldown: 8 seconds"
@@ -8128,7 +10192,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "50 (+4% per level)"
+          "per_level": 0.04,
+          "value": 50.0
         },
         {
           "text": " damage to nearby enemies and Slow them by "
@@ -8171,10 +10236,19 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "GarroshArmorUpDoubleUp"
+        ],
+        [
+          "GarroshArmorUpSeasonedSoldier"
+        ]
+      ],
       "icon": "storm_ui_icon_garrosh_armor_up",
       "id": "GarroshArmorUp",
       "key": "D",
       "name": "Armor Up",
+      "passive": true,
       "text": [
         {
           "text": "Garrosh gains "
@@ -8198,6 +10272,17 @@ export const ABILITIES = {
   ],
   "Genji": [
     {
+      "appended": [
+        [
+          "GenjiShurikenShurikenMastery"
+        ],
+        [
+          "GenjiShurikenShingan"
+        ],
+        [
+          "GenjiShurikenSharpenedStars"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Charge Cooldown: 12 seconds"
@@ -8226,7 +10311,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "65 (+4% per level)"
+          "per_level": 0.04,
+          "value": 65.0
         },
         {
           "text": " damage to the first enemy hit.\n\nStores up to "
@@ -8241,6 +10327,23 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "GenjiDeflectDragonClaw"
+        ],
+        [
+          "GenjiDeflectAugmentedGuard"
+        ],
+        [
+          "GenjiDeflectPerfectDefense"
+        ],
+        [
+          "GenjiDeflectReflect"
+        ],
+        [
+          "GenjiDeflectZanshin"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 16 seconds"
@@ -8269,7 +10372,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "55 (+4% per level)"
+          "per_level": 0.04,
+          "value": 55.0
         },
         {
           "text": " damage.\n\nTotal Damage Deflected: "
@@ -8281,6 +10385,23 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "GenjiSwiftStrikeSwiftAsTheWind"
+        ],
+        [
+          "GenjiSwiftStrikeStrikeAtTheHeart"
+        ],
+        [
+          "GenjiSwiftStrikeFlowLikeWater"
+        ],
+        [
+          "GenjiSwiftStrikeFinalCut"
+        ],
+        [
+          "GenjiSwiftStrikeSteadyBlade"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 12 seconds"
@@ -8302,7 +10423,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "190 (+4% per level)"
+          "per_level": 0.04,
+          "value": 190.0
         },
         {
           "text": " damage to all enemies in a line. Enemy Heroes that die within "
@@ -8317,6 +10439,11 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "GenjiDragonbladeTheDragonBecomesMe"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 100 seconds"
@@ -8345,7 +10472,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "240 (+4% per level)"
+          "per_level": 0.04,
+          "value": 240.0
         },
         {
           "text": " damage."
@@ -8353,6 +10481,11 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "GenjiXStrikeLivingWeapon"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 75 seconds"
@@ -8374,7 +10507,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "145 (+4% per level)"
+          "per_level": 0.04,
+          "value": 145.0
         },
         {
           "text": " damage. The slashes detonate after "
@@ -8388,7 +10522,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "290 (+4% per level)"
+          "per_level": 0.04,
+          "value": 290.0
         },
         {
           "text": " damage to enemies in their area."
@@ -8396,6 +10531,20 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "GenjiCyberAgilityAgileDismount"
+        ],
+        [
+          "GenjiCyberAgilityPathfinder"
+        ],
+        [
+          "GenjiCyberAgilityCyberShield"
+        ],
+        [
+          "GenjiWayOfTheShimadaTalent"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 20 seconds"
@@ -8414,6 +10563,14 @@ export const ABILITIES = {
   ],
   "Greymane": [
     {
+      "appended": [
+        [
+          "GreymaneGilneanCocktailPerfectAim"
+        ],
+        [
+          "GreymaneGilneanCocktailIncendiaryElixir"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 9 seconds"
@@ -8435,14 +10592,16 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "55 (+4% per level)"
+          "per_level": 0.04,
+          "value": 55.0
         },
         {
           "text": " damage to the first enemy hit and explodes for "
         },
         {
           "color": "bfd4fd",
-          "text": "220 (+4% per level)"
+          "per_level": 0.04,
+          "value": 220.0
         },
         {
           "text": " damage to enemies in a cone behind them.\n\n"
@@ -8457,6 +10616,23 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "GreymaneInnerBeastWolfheart"
+        ],
+        [
+          "GreymaneInnerBeastViciousness"
+        ],
+        [
+          "GreymaneInnerBeastInsatiable"
+        ],
+        [
+          "GreymaneInnerBeastOnTheProwl"
+        ],
+        [
+          "GreymaneEagerWolf"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 20 seconds"
@@ -8500,6 +10676,14 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "GreymaneDarkflightThickSkin"
+        ],
+        [
+          "GreymaneDarkflightDisengageRunningWild"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 5 seconds"
@@ -8528,7 +10712,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "88 (+4% per level)"
+          "per_level": 0.04,
+          "value": 88.0
         },
         {
           "text": " damage.\n\n"
@@ -8550,6 +10735,11 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "GreymaneGoForTheThroatUnleashed"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 80 seconds"
@@ -8578,7 +10768,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "355 (+4% per level)"
+          "per_level": 0.04,
+          "value": 355.0
         },
         {
           "text": " damage. If this kills them, the Ability can be used a second time within "
@@ -8593,6 +10784,11 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "GreymaneCursedBulletGilneanRoulette"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 30 seconds"
@@ -8629,10 +10825,28 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "GreymaneWorgenFormQuicksilverBullets"
+        ],
+        [
+          "GreymaneWizenedDuelist"
+        ],
+        [
+          "GreymaneWorgenFormAlphaKiller"
+        ],
+        [
+          "GreymaneHuntersBlunderbuss"
+        ],
+        [
+          "GreymaneToothAndClaw"
+        ]
+      ],
       "icon": "storm_ui_icon_greymane_curseoftheworgen",
       "id": "GreymaneWorgenForm",
       "key": "D",
       "name": "Curse of the Worgen",
+      "passive": true,
       "text": [
         {
           "text": "Greymane can use certain Abilities to shapeshift between a "
@@ -8684,6 +10898,20 @@ export const ABILITIES = {
   ],
   "Guldan": [
     {
+      "appended": [
+        [
+          "GuldanFelFlamePursuitOfFlame"
+        ],
+        [
+          "GuldanFelFlameBoundByShadow"
+        ],
+        [
+          "GuldanFelFlameFelArmor"
+        ],
+        [
+          "GuldanFelFlameRampantHellfire"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 1.5 seconds"
@@ -8705,7 +10933,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "210 (+4.5% per level)"
+          "per_level": 0.045,
+          "value": 210.0
         },
         {
           "text": " damage to enemies."
@@ -8713,6 +10942,20 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "GuldanChaoticEnergy"
+        ],
+        [
+          "GuldanDrainLifeHealthFunnel"
+        ],
+        [
+          "GuldanCorruptionCurseOfExhaustion"
+        ],
+        [
+          "GuldanDrainLifeHarvestLife"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 10 seconds"
@@ -8735,14 +10978,16 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "132 (+4% per level)"
+          "per_level": 0.04,
+          "value": 132.0
         },
         {
           "text": " damage per second and healing Gul'dan for "
         },
         {
           "color": "bfd4fd",
-          "text": "188 (+4% per level)"
+          "per_level": 0.04,
+          "value": 188.0
         },
         {
           "text": " Health per second."
@@ -8750,6 +10995,14 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "GuldanCorruptionEchoedCorruption"
+        ],
+        [
+          "GuldanCorruptionRuinousAffliction"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 14 seconds"
@@ -8771,7 +11024,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "204 (+4.5% per level)"
+          "per_level": 0.045,
+          "value": 204.0
         },
         {
           "text": " damage over "
@@ -8793,6 +11047,20 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "GuldanLifeTapImprovedLifeTap"
+        ],
+        [
+          "GuldanLifeTapHungerforPower"
+        ],
+        [
+          "GuldanDarkBargain"
+        ],
+        [
+          "GuldanLifeTapDarknessWithin"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 0.5 seconds"
@@ -8822,6 +11090,11 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "GuldanHorrifyHaunt"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 80 seconds"
@@ -8850,7 +11123,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "120 (+4% per level)"
+          "per_level": 0.04,
+          "value": 120.0
         },
         {
           "text": " damage to enemy Heroes in an area and Fear them for "
@@ -8865,6 +11139,11 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "GuldanRainOfDestructionDeepImpact"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 70 seconds"
@@ -8900,7 +11179,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "165 (+4% per level)"
+          "per_level": 0.04,
+          "value": 165.0
         },
         {
           "text": " damage in a small area."
@@ -8910,6 +11190,29 @@ export const ABILITIES = {
   ],
   "Hanzo": [
     {
+      "appended": [
+        [
+          "HanzoTargetPractice"
+        ],
+        [
+          "HanzoExplosiveArrows"
+        ],
+        [
+          "HanzoTheDragonHungers"
+        ],
+        [
+          "HanzoSharpenedArrowheads"
+        ],
+        [
+          "HanzoFleetofFoot"
+        ],
+        [
+          "HanzoFlawlessTechnique"
+        ],
+        [
+          "HanzoPiercingArrows"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 4 seconds"
@@ -8931,7 +11234,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "291 (+4% per level)"
+          "per_level": 0.04,
+          "value": 291.0
         },
         {
           "text": " damage to the first enemy hit. Storm Bow's range increases the longer it is Channeled."
@@ -8939,6 +11243,23 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "HanzoSimpleGeometry"
+        ],
+        [
+          "HanzoSerratedArrows"
+        ],
+        [
+          "HanzoNeverOutmatched"
+        ],
+        [
+          "HanzoPiercingArrows"
+        ],
+        [
+          "HanzoGiantSlayer"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 8 seconds"
@@ -8960,7 +11281,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "88 (+4% per level)"
+          "per_level": 0.04,
+          "value": 88.0
         },
         {
           "text": " to the first enemy Hero hit. Scatter Arrow can collide with terrain and Structures, splitting into "
@@ -8981,7 +11303,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "88 (+4% per level)"
+          "per_level": 0.04,
+          "value": 88.0
         },
         {
           "text": " damage each to the first enemy hit."
@@ -8989,6 +11312,11 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "HanzoBullseye"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 20 seconds"
@@ -9024,7 +11352,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "165 (+4% per level)"
+          "per_level": 0.04,
+          "value": 165.0
         },
         {
           "text": " damage to them and follows them as they move."
@@ -9032,6 +11361,23 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "HanzoRedemption"
+        ],
+        [
+          "HanzoIgnoreAllDistractions"
+        ],
+        [
+          "HanzoNinjaAssassin"
+        ],
+        [
+          "HanzoMountedArchery"
+        ],
+        [
+          "HanzoPerfectAgility"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 25 seconds"
@@ -9048,6 +11394,11 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "HanzoTheDragonAwakens"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 60 seconds"
@@ -9076,7 +11427,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "84 (+4% per level)"
+          "per_level": 0.04,
+          "value": 84.0
         },
         {
           "text": " damage every "
@@ -9098,6 +11450,11 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "HanzoPOTG"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 70 seconds"
@@ -9119,7 +11476,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "130 (+4% per level)"
+          "per_level": 0.04,
+          "value": 130.0
         },
         {
           "text": " damage to all nearby enemies and Stunning them for "
@@ -9133,7 +11491,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "260 (+4% per level)"
+          "per_level": 0.04,
+          "value": 260.0
         },
         {
           "text": " and the Stun duration to "
@@ -9147,7 +11506,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "390 (+4% per level)"
+          "per_level": 0.04,
+          "value": 390.0
         },
         {
           "text": " and the Stun duration to "
@@ -9164,6 +11524,26 @@ export const ABILITIES = {
   ],
   "Hogger": [
     {
+      "appended": [
+        [
+          "HoggerBruteForce"
+        ],
+        [
+          "HoggerSeeingRed"
+        ],
+        [
+          "HoggerDenseBlastingPowder"
+        ],
+        [
+          "HoggerBloodthirst"
+        ],
+        [
+          "HoggerHeadbanger"
+        ],
+        [
+          "HoggerFurzerker"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 12 seconds"
@@ -9179,14 +11559,16 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "140 (+4% per level)"
+          "per_level": 0.04,
+          "value": 140.0
         },
         {
           "text": " damage to enemies hit and knocking them away. If an enemy hits terrain, deal an additional "
         },
         {
           "color": "bfd4fd",
-          "text": "150 (+4% per level)"
+          "per_level": 0.04,
+          "value": 150.0
         },
         {
           "text": " damage, Stun for "
@@ -9208,6 +11590,20 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "HoggerJourneymanCooking"
+        ],
+        [
+          "HoggerDenseBlastingPowder"
+        ],
+        [
+          "HoggerKablooie"
+        ],
+        [
+          "HoggerFurzerker"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 8 seconds"
@@ -9230,7 +11626,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "180 (+4% per level)"
+          "per_level": 0.04,
+          "value": 180.0
         },
         {
           "text": " damage and are Slowed by "
@@ -9259,6 +11656,26 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "HoggerAggroRange"
+        ],
+        [
+          "HoggerSeeingRed"
+        ],
+        [
+          "HoggerDustDevil"
+        ],
+        [
+          "HoggerPummel"
+        ],
+        [
+          "HoggerBloodthirst"
+        ],
+        [
+          "HoggerFurzerker"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 14 seconds"
@@ -9288,7 +11705,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "44 (+4% per level)"
+          "per_level": 0.04,
+          "value": 44.0
         },
         {
           "text": " damage to nearby non-Structure enemies. Damage against Heroes is increased by "
@@ -9303,6 +11721,14 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "HoggerBonestoGnaw"
+        ],
+        [
+          "HoggerGarbageFire"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 20 seconds"
@@ -9318,7 +11744,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "102 (+4% per level)"
+          "per_level": 0.04,
+          "value": 102.0
         },
         {
           "text": " damage in an area, knocking enemies away, and acting as terrain for up to "
@@ -9350,6 +11777,7 @@ export const ABILITIES = {
       "icon": "storm_ui_icon_hogger_rage",
       "id": "HoggerRage",
       "name": "Rage",
+      "passive": true,
       "text": [
         {
           "text": "Rage is gained by taking damage or dealing Basic Attack damage. Hogger's Basic Ability cooldowns refresh "
@@ -9378,6 +11806,11 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "HoggerSecretStash"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 60 seconds"
@@ -9393,7 +11826,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "100 (+4% per level)"
+          "per_level": 0.04,
+          "value": 100.0
         },
         {
           "text": " damage and Slowing enemies by "
@@ -9429,6 +11863,11 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "HoggerPowerSpike"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 70 seconds"
@@ -9451,7 +11890,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "335 (+4% per level)"
+          "per_level": 0.04,
+          "value": 335.0
         },
         {
           "text": " damage and are Stunned for "
@@ -9465,7 +11905,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "230 (+4% per level)"
+          "per_level": 0.04,
+          "value": 230.0
         },
         {
           "text": " damage and are Stunned for "
@@ -9482,6 +11923,20 @@ export const ABILITIES = {
   ],
   "Illidan": [
     {
+      "appended": [
+        [
+          "IllidanMasteryRapidChaseDive"
+        ],
+        [
+          "IllidanMasteryFriendOrFoeDive"
+        ],
+        [
+          "IllidanReflexiveBlock"
+        ],
+        [
+          "IllidanMasteryMarkedforDeathDive"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 6 seconds"
@@ -9497,7 +11952,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "66 (+4% per level)"
+          "per_level": 0.04,
+          "value": 66.0
         },
         {
           "text": " damage and flipping to the other side of the target."
@@ -9505,6 +11961,20 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "IllidanMasteryImmolationSweepingStrike"
+        ],
+        [
+          "IllidanMasteryBatteredAssaultSweepingStrike"
+        ],
+        [
+          "IllidanMasteryUnboundSweepingStrike"
+        ],
+        [
+          "IllidanNimbleDefender"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 8 seconds"
@@ -9520,7 +11990,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "119 (+4% per level)"
+          "per_level": 0.04,
+          "value": 119.0
         },
         {
           "text": " damage to enemies along the way. Hitting an enemy increases Illidan's Basic Attack damage by "
@@ -9542,6 +12013,14 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "IllidanElusiveStrike"
+        ],
+        [
+          "IllidanMasterySixthSenseEvasion"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 15 seconds"
@@ -9565,6 +12044,11 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "IllidanMasteryDemonicFormMetamorphosis"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 120 seconds"
@@ -9580,14 +12064,16 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "46 (+4% per level)"
+          "per_level": 0.04,
+          "value": 46.0
         },
         {
           "text": " damage in the area. Temporarily increases maximum Health by "
         },
         {
           "color": "bfd4fd",
-          "text": "220 (+4% per level)"
+          "per_level": 0.04,
+          "value": 220.0
         },
         {
           "text": " for each Hero hit by the initial impact. Lasts for "
@@ -9602,6 +12088,11 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "IllidanMasteryNowhereToHideTheHunt"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 100 seconds"
@@ -9617,7 +12108,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "251 (+4% per level)"
+          "per_level": 0.04,
+          "value": 251.0
         },
         {
           "text": " damage on impact and stunning for "
@@ -9632,10 +12124,19 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "IllidanSweepingStrikesThirstingBlade"
+        ],
+        [
+          "IllidanCombatStyleHuntersOnslaught"
+        ]
+      ],
       "icon": "storm_ui_icon_illidan_betrayersthirst",
       "id": "IllidanBetrayersThirst",
       "key": "D",
       "name": "Betrayer's Thirst",
+      "passive": true,
       "text": [
         {
           "text": "Basic Attacks heal for "
@@ -9659,6 +12160,20 @@ export const ABILITIES = {
   ],
   "Imperius": [
     {
+      "appended": [
+        [
+          "ImperiusCelestialChargeImpalingLight"
+        ],
+        [
+          "ImperiusCelestialChargeFlashOfAnger"
+        ],
+        [
+          "ImperiusCelestialChargePatheticMortals"
+        ],
+        [
+          "ImperiusCelestialChargeCelestialSwiftness"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 10 seconds"
@@ -9680,7 +12195,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "35 (+4% per level)"
+          "per_level": 0.04,
+          "value": 35.0
         },
         {
           "text": " damage. If an enemy Hero is hit, Channel to Stun for "
@@ -9694,7 +12210,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "80 (+4% per level)"
+          "per_level": 0.04,
+          "value": 80.0
         },
         {
           "text": " additional damage when it fully finishes."
@@ -9702,6 +12219,14 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "ImperiusSolarionsFireConsumingFlame"
+        ],
+        [
+          "ImperiusSolarionsFireBlazeOfGlory"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 8 seconds"
@@ -9723,7 +12248,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "110 (+4% per level)"
+          "per_level": 0.04,
+          "value": 110.0
         },
         {
           "text": " damage. Enemies hit by the center take "
@@ -9752,6 +12278,23 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "ImperiusMoltenArmorSovereignArmor"
+        ],
+        [
+          "ImperiusMoltenArmorDivineRage"
+        ],
+        [
+          "ImperiusMoltenArmorHeatOfBattle"
+        ],
+        [
+          "ImperiusMoltenArmorMeltingTouch"
+        ],
+        [
+          "ImperiusMoltenWrath"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 12 seconds"
@@ -9780,7 +12323,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "19 (+4% per level)"
+          "per_level": 0.04,
+          "value": 19.0
         },
         {
           "text": " damage every "
@@ -9823,6 +12367,11 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "ImperiusAngelicArmamentsHeavenlyHost"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 70 seconds"
@@ -9844,7 +12393,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "850 (+4% per level)"
+          "per_level": 0.04,
+          "value": 850.0
         },
         {
           "text": " Shield for "
@@ -9872,7 +12422,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "140 (+4% per level)"
+          "per_level": 0.04,
+          "value": 140.0
         },
         {
           "text": " damage to the first enemy hit."
@@ -9880,6 +12431,11 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "ImperiusWrathOfTheAngirisUnrelentingDescent"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 80 seconds"
@@ -9915,7 +12471,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "250 (+4% per level)"
+          "per_level": 0.04,
+          "value": 250.0
         },
         {
           "text": " damage to them, increased by "
@@ -9937,10 +12494,25 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "ImperiusValorousBrandBurnTheImpure"
+        ],
+        [
+          "ImperiusValorousBrandBattleHunger"
+        ],
+        [
+          "ImperiusPressForward"
+        ],
+        [
+          "ImperiusValorousBrandBrandOfSolarion"
+        ]
+      ],
       "icon": "storm_ui_icon_imperius_trait",
       "id": "ImperiusValorousBrand",
       "key": "D",
       "name": "Valorous Brand",
+      "passive": true,
       "text": [
         {
           "text": "Each Basic Ability marks enemy Heroes hit for "
@@ -9961,7 +12533,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "75 (+4% per level)"
+          "per_level": 0.04,
+          "value": 75.0
         },
         {
           "text": " per mark."
@@ -9971,6 +12544,17 @@ export const ABILITIES = {
   ],
   "Jaina": [
     {
+      "appended": [
+        [
+          "JainaFrostboltWintersReach"
+        ],
+        [
+          "JainaFrostboltFrostShards"
+        ],
+        [
+          "JainaFrostboltIceLance"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 4 seconds"
@@ -9992,7 +12576,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "184 (+4% per level)"
+          "per_level": 0.04,
+          "value": 184.0
         },
         {
           "text": " damage and Chill the target."
@@ -10000,6 +12585,17 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "JainaBlizzardSnowstorm"
+        ],
+        [
+          "JainaBlizzardStormFront"
+        ],
+        [
+          "JainaIcefuryWand"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 15 seconds"
@@ -10028,7 +12624,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "142"
+          "per_level": 0.04,
+          "value": 142.0
         },
         {
           "text": " damage each. Damaged enemies are Chilled."
@@ -10036,6 +12633,17 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "JainaConeOfColdIceFloes"
+        ],
+        [
+          "JainaConeOfColdNorthernExposure"
+        ],
+        [
+          "JainaConeOfColdNumbingBlast"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 10 seconds"
@@ -10057,7 +12665,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "220"
+          "per_level": 0.04,
+          "value": 220.0
         },
         {
           "text": " damage and Chill targets."
@@ -10065,6 +12674,11 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "JainaRingOfFrostColdSnap"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 70 seconds"
@@ -10093,7 +12707,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "310 (+4% per level)"
+          "per_level": 0.04,
+          "value": 310.0
         },
         {
           "text": " damage and Roots enemies for "
@@ -10115,6 +12730,11 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "JainaSummonWaterElementalWintermute"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 60 seconds"
@@ -10136,7 +12756,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "62 (+4% per level)"
+          "per_level": 0.04,
+          "value": 62.0
         },
         {
           "text": " damage, splash for "
@@ -10158,10 +12779,28 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "JainaFrostbiteLingeringChill"
+        ],
+        [
+          "JainaFrostbiteDeepChill"
+        ],
+        [
+          "JainaFrostbiteArcaneIntellect"
+        ],
+        [
+          "JainaFrostbiteIceBarrier"
+        ],
+        [
+          "JainaFingersOfFrost"
+        ]
+      ],
       "icon": "storm_ui_icon_jaina_frostbite",
       "id": "JainaTraitFrostbite",
       "key": "D",
       "name": "Frostbite",
+      "passive": true,
       "text": [
         {
           "text": "Jaina's Abilities Chill targets, Slowing them by "
@@ -10236,6 +12875,29 @@ export const ABILITIES = {
   ],
   "Junkrat": [
     {
+      "appended": [
+        [
+          "JunkratFragLauncherTrickyShuffles"
+        ],
+        [
+          "JunkratFragLauncherExtraWoundTimers"
+        ],
+        [
+          "JunkratFragLauncherTasteForExplosions"
+        ],
+        [
+          "JunkratFragLauncherBombsAwayTalent"
+        ],
+        [
+          "JunkratFragLauncherBurstFire"
+        ],
+        [
+          "JunkratFragLauncherEndlessNades"
+        ],
+        [
+          "JunkratFragLauncherCannonball"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Charge Cooldown: 12 seconds"
@@ -10251,7 +12913,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "124 (+4% per level)"
+          "per_level": 0.04,
+          "value": 124.0
         },
         {
           "text": " damage to nearby enemies. Grenades can ricochet off of terrain. Deals "
@@ -10273,6 +12936,20 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "JunkratConcussionMineBlowEmUp"
+        ],
+        [
+          "JunkratConcussionMineBOOMPOW"
+        ],
+        [
+          "JunkratConcussionMineBoggedDown"
+        ],
+        [
+          "JunkratConcussionMineRipperAir"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 16 seconds"
@@ -10288,7 +12965,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "180 (+4% per level)"
+          "per_level": 0.04,
+          "value": 180.0
         },
         {
           "text": " damage to nearby enemies and knocking them back. Junkrat can also be affected by Concussion Mine, but takes no damage.\n\nLimit "
@@ -10303,6 +12981,23 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "JunkratConcussionMineBlowEmUp"
+        ],
+        [
+          "JunkratSteelTrapChatteringTeeth"
+        ],
+        [
+          "JunkratSteelTrapStickyWicket"
+        ],
+        [
+          "JunkratSteelTrapBigAs"
+        ],
+        [
+          "JunkratSteelTrapGottaTrapEmAll"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 15 seconds"
@@ -10325,7 +13020,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "130 (+4% per level)"
+          "per_level": 0.04,
+          "value": 130.0
         },
         {
           "text": " damage to the first enemy that walks over it and Roots them for "
@@ -10347,10 +13043,19 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "JunkratTotalMayhemDirtyTricksterTalent"
+        ],
+        [
+          "JunkratIHateWaitingTalent"
+        ]
+      ],
       "icon": "storm_ui_icon_junkrat_bomb_pack",
       "id": "JunkratTotalMayhem",
       "key": "D",
       "name": "Total Mayhem",
+      "passive": true,
       "text": [
         {
           "text": "Upon dying, drop "
@@ -10371,7 +13076,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "250 (+4% per level)"
+          "per_level": 0.04,
+          "value": 250.0
         },
         {
           "text": " damage to nearby enemies. Deals "
@@ -10393,6 +13099,14 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "JunkratRIPTireExtraOomph"
+        ],
+        [
+          "JunkratRocketRidePuckishScamp"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 75 seconds"
@@ -10408,7 +13122,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "530 (+4% per level)"
+          "per_level": 0.04,
+          "value": 530.0
         },
         {
           "text": " Health that lasts "
@@ -10422,14 +13137,16 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "720 (+4% per level)"
+          "per_level": 0.04,
+          "value": 720.0
         },
         {
           "text": " damage to enemies near the center gradually reduced to "
         },
         {
           "color": "bfd4fd",
-          "text": "445 (+4% per level)"
+          "per_level": 0.04,
+          "value": 445.0
         },
         {
           "text": " to enemies on the edge."
@@ -10437,6 +13154,11 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "JunkratRocketRidePuckishScamp"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 75 seconds"
@@ -10466,7 +13188,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "935 (+4% per level)"
+          "per_level": 0.04,
+          "value": 935.0
         },
         {
           "text": " damage to nearby enemies and activating Total Mayhem. "
@@ -10490,6 +13213,24 @@ export const ABILITIES = {
   ],
   "Kaelthas": [
     {
+      "appended": [
+        [
+          "KaelthasFlamestrikeConvection"
+        ],
+        [
+          "KaelthasFlamestrikeBurnedFlesh",
+          "KaelthasTwinSpheres"
+        ],
+        [
+          "KaelthasFlamestrikeFuryOfTheSunwell"
+        ],
+        [
+          "KaelthasTwinSpheres"
+        ],
+        [
+          "KaelthasMasteryFlamethrower"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 7 seconds"
@@ -10518,7 +13259,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "345 (+4% per level)"
+          "per_level": 0.04,
+          "value": 345.0
         },
         {
           "text": " damage in an area. \n\nVerdant Spheres increases the radius by "
@@ -10533,6 +13275,30 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "KaelthasLivingBombSunKingsFury",
+          "KaelthasTwinSpheres"
+        ],
+        [
+          "KaelthasLivingBombPyromaniac"
+        ],
+        [
+          "KaelthasLivingBombBackdraft"
+        ],
+        [
+          "KaelthasLivingBombFissionBomb"
+        ],
+        [
+          "KaelthasLivingBombIgnite"
+        ],
+        [
+          "KaelthasTwinSpheres"
+        ],
+        [
+          "KaelthasMasterOfFlames"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 10 seconds"
@@ -10554,7 +13320,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "126 (+4% per level)"
+          "per_level": 0.04,
+          "value": 126.0
         },
         {
           "text": " damage over "
@@ -10568,7 +13335,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "215 (+4% per level)"
+          "per_level": 0.04,
+          "value": 215.0
         },
         {
           "text": " damage to all nearby enemies.  Other Heroes damaged by this explosion are also affected by Living Bomb, though the secondary explosions cannot spread.\n\nVerdant Spheres makes this Ability cost no Mana and have no cooldown."
@@ -10576,6 +13344,14 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "KaelthasGravityLapseNetherWind"
+        ],
+        [
+          "KaelthasGravityLapseEnergyRoil"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 12 seconds"
@@ -10619,6 +13395,11 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "KaelthasPhoenixRebirth"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 60 seconds"
@@ -10640,7 +13421,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "84 (+4% per level)"
+          "per_level": 0.04,
+          "value": 84.0
         },
         {
           "text": " damage to enemies along the way. The Phoenix persists for "
@@ -10654,14 +13436,16 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "84 (+4% per level)"
+          "per_level": 0.04,
+          "value": 84.0
         },
         {
           "text": " damage and splashing for "
         },
         {
           "color": "bfd4fd",
-          "text": "42 (+4% per level)"
+          "per_level": 0.04,
+          "value": 42.0
         },
         {
           "text": " damage."
@@ -10669,6 +13453,11 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "KaelthasPyroblastPresenceOfMind"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 100 seconds"
@@ -10697,14 +13486,16 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "810 (+5% per level)"
+          "per_level": 0.05,
+          "value": 810.0
         },
         {
           "text": " damage to an enemy Hero and "
         },
         {
           "color": "bfd4fd",
-          "text": "405 (+5% per level)"
+          "per_level": 0.05,
+          "value": 405.0
         },
         {
           "text": " damage to enemies nearby."
@@ -10712,6 +13503,21 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "KaelthasVerdantSpheresFelInfusion"
+        ],
+        [
+          "KaelthasFlamestrikeManaTap"
+        ],
+        [
+          "KaelthasMasterySunfireEnchantment",
+          "KaelthasTwinSpheres"
+        ],
+        [
+          "KaelthasTwinSpheres"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: "
@@ -10734,6 +13540,17 @@ export const ABILITIES = {
   ],
   "KelThuzad": [
     {
+      "appended": [
+        [
+          "KelThuzadThePlaguelands"
+        ],
+        [
+          "KelThuzadAcceleratedDecay"
+        ],
+        [
+          "KelThuzadArcaneEchoes"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 5 seconds"
@@ -10762,7 +13579,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "150 (+2.5% per level)"
+          "per_level": 0.025,
+          "value": 150.0
         },
         {
           "text": " damage to enemies in the area. The explosion leaves behind a pool of decay that lasts "
@@ -10776,7 +13594,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "82 (+2.5% per level)"
+          "per_level": 0.025,
+          "value": 82.0
         },
         {
           "text": " damage every "
@@ -10791,6 +13610,14 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "KelThuzadBlightedFrost"
+        ],
+        [
+          "KelThuzadIcyGrasp"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 8 seconds"
@@ -10819,7 +13646,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "180 (+2.5% per level)"
+          "per_level": 0.025,
+          "value": 180.0
         },
         {
           "text": " damage to enemies inside and Slowing them by "
@@ -10848,6 +13676,20 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "KelThuzadBarbedChains"
+        ],
+        [
+          "KelThuzadStripShields"
+        ],
+        [
+          "KelThuzadChainsOfIce"
+        ],
+        [
+          "KelThuzadChainLink"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 10 seconds"
@@ -10869,7 +13711,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "97 (+2.5% per level)"
+          "per_level": 0.025,
+          "value": 97.0
         },
         {
           "text": " damage to the first enemy Hero hit. For "
@@ -10891,10 +13734,25 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "KelThuzadPhylactery"
+        ],
+        [
+          "KelThuzadChillingTouch"
+        ],
+        [
+          "KelThuzadHungeringCold"
+        ],
+        [
+          "KelThuzadPowerOfIcecrown"
+        ]
+      ],
       "icon": "storm_ui_icon_kel'thuzad_powerofthecolddark",
       "id": "KelThuzadMasterOfTheColdDark",
       "key": "D",
       "name": "Master of the Cold Dark",
+      "passive": true,
       "text": [
         {
           "icon": "quest"
@@ -10968,6 +13826,11 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "KelThuzadDeathchill"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 50 seconds"
@@ -10989,14 +13852,16 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "115 (+2.5% per level)"
+          "per_level": 0.025,
+          "value": 115.0
         },
         {
           "text": " damage to its target and "
         },
         {
           "color": "bfd4fd",
-          "text": "275 (+2.5% per level)"
+          "per_level": 0.025,
+          "value": 275.0
         },
         {
           "text": " damage to enemies in the area. All enemies hit by Frost Blast are Rooted for "
@@ -11011,6 +13876,11 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "KelThuzadMightOfTheScourge"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 16 seconds"
@@ -11039,7 +13909,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "320 (+2.5% per level)"
+          "per_level": 0.025,
+          "value": 320.0
         },
         {
           "text": " damage to enemy Heroes in its area. If an enemy Hero is hit, set its cooldown to "
@@ -11056,6 +13927,23 @@ export const ABILITIES = {
   ],
   "Kerrigan": [
     {
+      "appended": [
+        [
+          "KerriganRavageSiphoningImpact"
+        ],
+        [
+          "KerriganRavageRavagingFerocity"
+        ],
+        [
+          "KerriganRavageQueenOfBlades"
+        ],
+        [
+          "KerriganRavageBoundlessFury"
+        ],
+        [
+          "KerriganRavageMountingPotency"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Charge Cooldown: 8 seconds"
@@ -11077,7 +13965,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "115 (+4% per level)"
+          "per_level": 0.04,
+          "value": 115.0
         },
         {
           "text": " damage. If the enemy dies within "
@@ -11185,6 +14074,14 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "KerriganImpalingBladesKineticFulmination"
+        ],
+        [
+          "KerriganImpalingBladesPainfulSpikes"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 9 seconds"
@@ -11213,7 +14110,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "150 (+4% per level)"
+          "per_level": 0.04,
+          "value": 150.0
         },
         {
           "text": " damage to enemies within the target area, Stunning them for "
@@ -11228,6 +14126,14 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "KerriganPrimalGraspPsionicPulse"
+        ],
+        [
+          "KerriganPrimalGraspPsionicBarrier"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 8 seconds"
@@ -11249,7 +14155,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "40 (+4% per level)"
+          "per_level": 0.04,
+          "value": 40.0
         },
         {
           "text": " damage. After "
@@ -11263,7 +14170,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "160 (+4% per level)"
+          "per_level": 0.04,
+          "value": 160.0
         },
         {
           "text": " damage to nearby enemies."
@@ -11271,6 +14179,14 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "KerriganUnbridledEnergy"
+        ],
+        [
+          "KerriganOmegastormMaelstrom"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 90 seconds"
@@ -11292,7 +14208,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "74 (+4% per level)"
+          "per_level": 0.04,
+          "value": 74.0
         },
         {
           "text": " damage per second to nearby enemies. Lasts for "
@@ -11307,6 +14224,14 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "KerriganUnbridledEnergy"
+        ],
+        [
+          "KerriganTorrasqueSummonUltralisk"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 80 seconds"
@@ -11335,7 +14260,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "225 (+4% per level)"
+          "per_level": 0.04,
+          "value": 225.0
         },
         {
           "text": " damage to the first enemy Hero hit and Stunning them for "
@@ -11357,10 +14283,19 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "KerriganAssimilationMastery"
+        ],
+        [
+          "KerriganAssimilationVolatilePower"
+        ]
+      ],
       "icon": "storm_ui_icon_kerrigan_assimilation",
       "id": "KerriganAssimilation",
       "key": "D",
       "name": "Assimilation",
+      "passive": true,
       "text": [
         {
           "text": "Gain "
@@ -11392,13 +14327,22 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "1004 (+4% per level)"
+          "per_level": 0.04,
+          "value": 1004.0
         }
       ]
     }
   ],
   "L90ETC": [
     {
+      "appended": [
+        [
+          "ETCCrowdSurfer"
+        ],
+        [
+          "ETCMasteryShowStopper"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 12 seconds"
@@ -11420,7 +14364,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "105 (+4% per level)"
+          "per_level": 0.04,
+          "value": 105.0
         },
         {
           "text": " damage and Stunning enemies hit for "
@@ -11435,6 +14380,23 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "L90ETCMasteryFaceMeltLoudSpeakers"
+        ],
+        [
+          "L90ETCMasteryFaceMeltPinballWizard"
+        ],
+        [
+          "ETCMasteryMicCheck"
+        ],
+        [
+          "ETCMasteryEncore"
+        ],
+        [
+          "ETCMasteryFaceSmelt"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 10 seconds"
@@ -11456,7 +14418,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "68 (+4% per level)"
+          "per_level": 0.04,
+          "value": 68.0
         },
         {
           "text": " damage to nearby enemies, knocking them back."
@@ -11464,6 +14427,20 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "ETCMasteryGuitarHero"
+        ],
+        [
+          "ETCMasteryProgRock"
+        ],
+        [
+          "ETCMasteryHammeron"
+        ],
+        [
+          "ETCMasteryGuitarSoloAggressiveShredding"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 9 seconds"
@@ -11485,7 +14462,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "66 (+4% per level)"
+          "per_level": 0.04,
+          "value": 66.0
         },
         {
           "text": " Health per second for "
@@ -11500,6 +14478,11 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "L90ETCMasteryMoshPitTourBus"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 120 seconds"
@@ -11536,6 +14519,11 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "L90ETCMasteryStageDiveCrowdPleaser"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 75 seconds"
@@ -11564,7 +14552,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "330 (+4% per level)"
+          "per_level": 0.04,
+          "value": 330.0
         },
         {
           "text": " damage to enemies in the area, and slowing them by "
@@ -11586,6 +14575,20 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "ETCBlockParty"
+        ],
+        [
+          "ETCMasterySpeedMetal"
+        ],
+        [
+          "ETCCombatStyleEchoPedal"
+        ],
+        [
+          "L90ETCMasteryDeathMetal"
+        ]
+      ],
       "icon": "storm_ui_icon_etc_rockstar",
       "id": "L90ETCRockstar",
       "key": "D",
@@ -11620,6 +14623,20 @@ export const ABILITIES = {
   ],
   "Leoric": [
     {
+      "appended": [
+        [
+          "LeoricMasteryConsumeVitalitySkeletalSwing"
+        ],
+        [
+          "LeoricMasteryGhastlyReachSkeletalSwing"
+        ],
+        [
+          "LeoricMasteryParalyzingRageSkeletalSwing"
+        ],
+        [
+          "LeoricSkeletalSwingKneelPeasantsTalent"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 12 seconds"
@@ -11641,7 +14658,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "150 (+4% per level)"
+          "per_level": 0.04,
+          "value": 150.0
         },
         {
           "text": " damage and Slowing enemies by "
@@ -11677,6 +14695,26 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "LeoricMasteryWillingVesselDrainHope"
+        ],
+        [
+          "LeoricMasteryDrainMomentumDrainHope"
+        ],
+        [
+          "LeoricMasteryHopelessnessDrainHope"
+        ],
+        [
+          "LeoricMasteryUnyieldingDespairDrainHope"
+        ],
+        [
+          "LeoricDrainHopeCrushingHopeTalent"
+        ],
+        [
+          "LeoricBurningDespairTalent"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 10 seconds"
@@ -11727,6 +14765,14 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "LeoricWraithWalkOminousWraithTalent"
+        ],
+        [
+          "LeoricMasteryRoyalFocusWraithWalk"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 14 seconds"
@@ -11763,6 +14809,11 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "LeoricMasteryBuriedAliveEntomb"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 50 seconds"
@@ -11792,6 +14843,11 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "LeoricMasteryDeathMarchMarchoftheBlackKing"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 50 seconds"
@@ -11820,7 +14876,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "250 (+4% per level)"
+          "per_level": 0.04,
+          "value": 250.0
         },
         {
           "text": " damage, and Heroes hit heal Leoric for "
@@ -11835,10 +14892,22 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "LeoricMasteryFealtyUntoDeathUndying"
+        ],
+        [
+          "LeoricMasterySpectralLeech"
+        ],
+        [
+          "LeoricMithrilMaceTalent"
+        ]
+      ],
       "icon": "storm_ui_icon_leoric_trait",
       "id": "LeoricUndyingTrait",
       "key": "D",
       "name": "Undying",
+      "passive": true,
       "text": [
         {
           "text": "Leoric becomes a ghost when he dies, and resurrects upon reaching full Health. Leoric deals no damage while dead.\n\n"
@@ -11869,6 +14938,20 @@ export const ABILITIES = {
   ],
   "LiLi": [
     {
+      "appended": [
+        [
+          "LiLiFreeDrinks"
+        ],
+        [
+          "LiLiMasteryHealingBrewTheGoodStuff"
+        ],
+        [
+          "LiLiMasteryHealingBrewTwoForOne"
+        ],
+        [
+          "LiLiPickMeUp"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 4 seconds"
@@ -11897,7 +14980,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "210 (+4% per level)"
+          "per_level": 0.04,
+          "value": 210.0
         },
         {
           "text": " Health."
@@ -11905,6 +14989,20 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "LiLiMasteryCloudSerpentSerpentSidekick"
+        ],
+        [
+          "LiLiWindSerpent"
+        ],
+        [
+          "LiLiMasteryCloudSerpentLightningSerpent"
+        ],
+        [
+          "LiLiBlessingsOfYulon"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 11 seconds"
@@ -11926,14 +15024,16 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "26 (+4% per level)"
+          "per_level": 0.04,
+          "value": 26.0
         },
         {
           "text": " damage and heals the ally for "
         },
         {
           "color": "bfd4fd",
-          "text": "20 (+4% per level)"
+          "per_level": 0.04,
+          "value": 20.0
         },
         {
           "text": ". Lasts for "
@@ -11948,6 +15048,20 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "LiLiMasteryBlindingWindSurgingWinds"
+        ],
+        [
+          "LiLiMasteryBlindingWindMassVortex"
+        ],
+        [
+          "LiLiHinderingWinds"
+        ],
+        [
+          "LiLiMasteryBlindingWindGaleForce"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 12 seconds"
@@ -11976,7 +15090,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "133 (+4% per level)"
+          "per_level": 0.04,
+          "value": 133.0
         },
         {
           "text": " damage. Heroes hit are Blinded and Slowed by "
@@ -11998,6 +15113,11 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "LiLiMasteryJugof1000CupsJugof1000000Cups"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 20 seconds"
@@ -12047,7 +15167,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "75 (+4% per level)"
+          "per_level": 0.04,
+          "value": 75.0
         },
         {
           "text": " Health."
@@ -12055,6 +15176,11 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "LiLiMasteryWaterDragonDoubleDragon"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 50 seconds"
@@ -12090,7 +15216,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "300 (+4% per level)"
+          "per_level": 0.04,
+          "value": 300.0
         },
         {
           "text": " damage and slowing their Movement Speed by "
@@ -12112,6 +15239,17 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "LiLiEagerAdventurer"
+        ],
+        [
+          "LiLiMasteryFastFeetSafetySprint"
+        ],
+        [
+          "LiLiShakeItOff"
+        ]
+      ],
       "icon": "storm_ui_icon_lili_fastfeet",
       "id": "LiLiFastFeet",
       "key": "D",
@@ -12146,9 +15284,21 @@ export const ABILITIES = {
   ],
   "LostVikings": [
     {
+      "appended": [
+        [
+          "LostVikingsMasteryOlafTheStout"
+        ],
+        [
+          "LostVikingsMasteryHunkaBurningOlaf"
+        ],
+        [
+          "LostVikingsMasteryLargeAndInCharge"
+        ]
+      ],
       "icon": "storm_ui_icon_lostvikings_selectolaf",
       "id": "LostVikingSelectOlaf",
       "name": "Select Olaf",
+      "passive": true,
       "text": [
         {
           "text": "Olaf can charge enemies and slow their Movement Speed by "
@@ -12184,9 +15334,21 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "LostVikingsMasteryExplosiveAttacks"
+        ],
+        [
+          "LostVikingsMasteryPainDontHurt"
+        ],
+        [
+          "LostVikingsMasteryBaleogTheFierce"
+        ]
+      ],
       "icon": "storm_ui_icon_lostvikings_selectbaleog",
       "id": "LostVikingSelectBaleog",
       "name": "Select Baleog",
+      "passive": true,
       "text": [
         {
           "text": "Baleog's Basic Attacks deal "
@@ -12201,9 +15363,21 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "LostVikingsMasterySpyGames"
+        ],
+        [
+          "LostVikingsMasteryErikTheSwift"
+        ],
+        [
+          "LostVikingsMasteryItsASabotage"
+        ]
+      ],
       "icon": "storm_ui_icon_lostvikings_selecterik",
       "id": "LostVikingSelectErik",
       "name": "Select Erik",
+      "passive": true,
       "text": [
         {
           "text": "Erik moves faster than the other Vikings and has increased Basic Attack range."
@@ -12211,6 +15385,11 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "LostVikingsGoGoGo64KBMarathon"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 30 seconds"
@@ -12241,6 +15420,11 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "LostVikingsMasteryWereOnABoat"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 90 seconds"
@@ -12256,14 +15440,16 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "128 (+4% per level)"
+          "per_level": 0.04,
+          "value": 128.0
         },
         {
           "text": " damage per second and can fire a mortar that deals "
         },
         {
           "color": "bfd4fd",
-          "text": "228 (+4% per level)"
+          "per_level": 0.04,
+          "value": 228.0
         },
         {
           "text": " damage in an area.  The boat has increased Health for each Viking inside. If the boat is destroyed by enemies, all Vikings are Stunned for "
@@ -12289,6 +15475,11 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "LostVikingsMasteryCheckpointReached"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 100 seconds"
@@ -12320,6 +15511,7 @@ export const ABILITIES = {
       "id": "LostVikingsVikingHoardHeroSelect",
       "key": "D",
       "name": "Viking Hoard",
+      "passive": true,
       "text": [
         {
           "text": "Gathering a Regeneration Globe with a Viking permanently increases all their Health Regeneration by "
@@ -12336,6 +15528,17 @@ export const ABILITIES = {
   ],
   "Lucio": [
     {
+      "appended": [
+        [
+          "LucioSoundwaveSubwoofer"
+        ],
+        [
+          "LucioSoundwaveOffTheWall"
+        ],
+        [
+          "LucioSoundwaveGoodVibrations"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 8 seconds"
@@ -12357,7 +15560,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "105 (+4% per level)"
+          "per_level": 0.04,
+          "value": 105.0
         },
         {
           "text": " damage to enemies in an area and knock them back."
@@ -12365,6 +15569,23 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "LucioCrossfadePartyMixQuest"
+        ],
+        [
+          "LucioReverseAmp"
+        ],
+        [
+          "LucioCrossfadeAllTogetherTalent"
+        ],
+        [
+          "LucioPassiveHouseParty"
+        ],
+        [
+          "LucioItemSummerAnthem"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 0.5 seconds"
@@ -12387,7 +15608,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "15 (+4% per level)"
+          "per_level": 0.04,
+          "value": 15.0
         },
         {
           "text": " health per second.\n\n"
@@ -12409,6 +15631,17 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "LucioAmpItUpRejuvenescencia"
+        ],
+        [
+          "LucioAmpItUpUpTheFrequency"
+        ],
+        [
+          "LucioAmpItUpUpToEleven"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 13 seconds"
@@ -12444,7 +15677,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "112 (+4% per level)"
+          "per_level": 0.04,
+          "value": 112.0
         },
         {
           "text": " Health per second and "
@@ -12466,6 +15700,17 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "LucioWallRideAccelerando"
+        ],
+        [
+          "LucioPassiveSmoothMoves"
+        ],
+        [
+          "LucioWallRideSlip"
+        ]
+      ],
       "icon": "storm_ui_icon_lucio_wallride",
       "id": "LucioWallRideShop",
       "key": "Z",
@@ -12491,6 +15736,11 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "LucioSoundBarrierBossaNova"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 80 seconds"
@@ -12519,7 +15769,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "1488 (+4% per level)"
+          "per_level": 0.04,
+          "value": 1488.0
         },
         {
           "text": " point Shield that rapidly decays over "
@@ -12534,6 +15785,11 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "LucioCrossfadeMixingFire"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 25 seconds per ally"
@@ -12555,14 +15811,16 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "230 (+4% per level)"
+          "per_level": 0.04,
+          "value": 230.0
         },
         {
           "text": ", Lúcio is healed for "
         },
         {
           "color": "bfd4fd",
-          "text": "80 (+4% per level)"
+          "per_level": 0.04,
+          "value": 80.0
         },
         {
           "text": ", and both gain Unstoppable for "
@@ -12577,6 +15835,14 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "LucioPushOffSupersonic"
+        ],
+        [
+          "LucioPushOffHeavyCasters"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 20 seconds"
@@ -12592,7 +15858,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "100 (+4% per level)"
+          "per_level": 0.04,
+          "value": 100.0
         },
         {
           "text": " damage and are Slowed by "
@@ -12616,6 +15883,26 @@ export const ABILITIES = {
   ],
   "Maiev": [
     {
+      "appended": [
+        [
+          "MaievFanOfKnivesNaishasMemento"
+        ],
+        [
+          "MaievFanOfKnivesPinDown"
+        ],
+        [
+          "MaievFanOfKnivesBladeDance"
+        ],
+        [
+          "MaievFanOfKnivesElunesWrath"
+        ],
+        [
+          "MaievFanOfKnivesBladedArmor"
+        ],
+        [
+          "MaievSpiritOfVengeanceVengefulKnives"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 4 seconds"
@@ -12637,7 +15924,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "152 (+4% per level)"
+          "per_level": 0.04,
+          "value": 152.0
         },
         {
           "text": " damage to enemies in a crescent area.\n\nHitting at least "
@@ -12659,6 +15947,23 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "MaievUmbralBindBondsOfJustice"
+        ],
+        [
+          "MaievUmbralBindPursuitOfVengeance"
+        ],
+        [
+          "MaievUmbralBindBondsOfCorruption"
+        ],
+        [
+          "MaievUmbralBindChainGang"
+        ],
+        [
+          "MaievUmbralBindCruelChain"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 14 seconds"
@@ -12687,7 +15992,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "110 (+4% per level)"
+          "per_level": 0.04,
+          "value": 110.0
         },
         {
           "text": " damage and breaking the tether."
@@ -12695,6 +16001,17 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "MaievSpiritOfVengeanceSuddenVengeance"
+        ],
+        [
+          "MaievSpiritOfVengeanceRuthlessSpirit"
+        ],
+        [
+          "MaievSpiritOfVengeanceShadowArmor"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 13 seconds"
@@ -12716,7 +16033,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "150 (+4% per level)"
+          "per_level": 0.04,
+          "value": 150.0
         },
         {
           "text": " damage to enemies along both paths. If an enemy Hero is hit, reduce the cooldown by "
@@ -12849,6 +16167,17 @@ export const ABILITIES = {
   ],
   "MalGanis": [
     {
+      "appended": [
+        [
+          "MalGanisFelClawsBlackClaws"
+        ],
+        [
+          "MalGanisFelClawsWillOfTichondrius"
+        ],
+        [
+          "MalGanisFelClawsVanquishTheWeak"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 8 seconds"
@@ -12870,7 +16199,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "66 (+4% per level)"
+          "per_level": 0.04,
+          "value": 66.0
         },
         {
           "text": " damage to enemies.\n\nReactivate to slash up to "
@@ -12892,6 +16222,23 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "MalGanisNecroticEmbraceWingedGuard"
+        ],
+        [
+          "MalGanisNecroticEmbraceMightOfSargeras"
+        ],
+        [
+          "MalGanisNecroticEmbraceFueledByTorment"
+        ],
+        [
+          "MalGanisNecroticEmbraceEchoOfDoom"
+        ],
+        [
+          "MalGanisNecroticEmbracePlagueBats"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 8 seconds"
@@ -12913,7 +16260,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "121 (+4% per level)"
+          "per_level": 0.04,
+          "value": 121.0
         },
         {
           "text": " damage to nearby enemies and gaining "
@@ -12935,6 +16283,20 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "MalGanisNightRushSpreadingPlague"
+        ],
+        [
+          "MalGanisNightRushDeepSleep"
+        ],
+        [
+          "MalGanisNightRushTheNightBeckons"
+        ],
+        [
+          "MalGanisNightRushAloneInTheDark"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 14 seconds"
@@ -12985,6 +16347,11 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "MalGanisCarrionSwarmSeekerSwarm"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 100 seconds"
@@ -13020,7 +16387,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "120 (+4% per level)"
+          "per_level": 0.04,
+          "value": 120.0
         },
         {
           "text": " damage per second to enemies.\n\nVampiric Touch heals for "
@@ -13035,6 +16403,11 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "MalGanisDarkConversionWrathOfNathreza"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 60 seconds"
@@ -13071,10 +16444,25 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "MalGanisVampiricTouchVampiricAura"
+        ],
+        [
+          "MalGanisVampiricTouchTimeToFeed"
+        ],
+        [
+          "MalGanisVampiricTouchBloodRush"
+        ],
+        [
+          "MalGanisVampiricTouchFrenziedAssault"
+        ]
+      ],
       "icon": "storm_ui_icon_malganis_trait",
       "id": "MalGanisVampiricTouch",
       "key": "D",
       "name": "Vampiric Touch",
+      "passive": true,
       "text": [
         {
           "text": "Mal'Ganis heals for "
@@ -13098,6 +16486,32 @@ export const ABILITIES = {
   ],
   "Malfurion": [
     {
+      "appended": [
+        [
+          "MalfurionRejuvenation"
+        ],
+        [
+          "MalfurionWildGrowthTalent"
+        ],
+        [
+          "MalfurionNaturesCureRegrowth"
+        ],
+        [
+          "MalfurionRegrowthNaturesSwiftness"
+        ],
+        [
+          "MalfurionYserasGift"
+        ],
+        [
+          "MalfurionRegrowthNaturesBalance"
+        ],
+        [
+          "MalfurionMoonfireMoonlitHarmonyTalent"
+        ],
+        [
+          "MalfurionLifebloomRegrowth"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 5 seconds"
@@ -13119,7 +16533,12 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "380 (+4% per level) "
+          "per_level": 0.04,
+          "value": 380.0
+        },
+        {
+          "color": "bfd4fd",
+          "text": " "
         },
         {
           "text": "Health over "
@@ -13134,6 +16553,26 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "MalfurionCelestialAlignment"
+        ],
+        [
+          "MalfurionWildGrowthTalent"
+        ],
+        [
+          "MalfurionMasteryHinderingMoonfire"
+        ],
+        [
+          "MalfurionRegrowthNaturesBalance"
+        ],
+        [
+          "MalfurionMoonfireMoonlitHarmonyTalent"
+        ],
+        [
+          "MalfurionMasteryLunarShower"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 3 seconds"
@@ -13155,7 +16594,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "90 (+4% per level)"
+          "per_level": 0.04,
+          "value": 90.0
         },
         {
           "text": " damage to enemies in an area and reveal them for "
@@ -13169,7 +16609,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "130 (+4% per level)"
+          "per_level": 0.04,
+          "value": 130.0
         },
         {
           "text": " Health for each enemy Hero hit by Moonfire."
@@ -13177,6 +16618,20 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "MalfurionEntanglingRootsDeepRootsTalent"
+        ],
+        [
+          "MalfurionMasteryVengefulRoots"
+        ],
+        [
+          "MalfurionEntanglingRootsEmeraldDreams"
+        ],
+        [
+          "MalfurionMasteryTenaciousRootsEntanglingRoots"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 12 seconds"
@@ -13205,7 +16660,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "117 (+4% per level)"
+          "per_level": 0.04,
+          "value": 117.0
         },
         {
           "text": " damage over the duration. Affected area grows over "
@@ -13220,6 +16676,11 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "MalfurionMasterySerenity"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 80 seconds"
@@ -13241,7 +16702,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "80 (+4% per level)"
+          "per_level": 0.04,
+          "value": 80.0
         },
         {
           "text": " Health per second for "
@@ -13263,6 +16725,11 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "MalfurionMasteryAstralCommunion"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 90 seconds"
@@ -13291,7 +16758,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "310"
+          "per_level": 0.04,
+          "value": 310.0
         },
         {
           "text": " damage in a large area around Malfurion, Silencing enemies making them unable to use Abilities for "
@@ -13306,6 +16774,14 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "MalfurionCombatStyleShandosClarity"
+        ],
+        [
+          "MalfurionRevitalizeInnervateTalent"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 25 seconds"
@@ -13349,10 +16825,22 @@ export const ABILITIES = {
   ],
   "Malthael": [
     {
+      "appended": [
+        [
+          "MalthaelBlackHarvest"
+        ],
+        [
+          "MalthaelEtherealExistence"
+        ],
+        [
+          "MalthaelMementoMori"
+        ]
+      ],
       "icon": "storm_ui_icon_malthael_reapersmark",
       "id": "MalthaelReapersMark",
       "key": "D",
       "name": "Reaper's Mark",
+      "passive": true,
       "text": [
         {
           "text": "Basic Attacks cleave in an area in front of Malthael and afflict non-Structure targets with "
@@ -13388,6 +16876,20 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "MalthaelDieAlone"
+        ],
+        [
+          "MalthaelColdHand"
+        ],
+        [
+          "MalthaelSoulSiphon"
+        ],
+        [
+          "MalthaelSoulCollector"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 2 seconds"
@@ -13416,14 +16918,16 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "100 (+4% per level)"
+          "per_level": 0.04,
+          "value": 100.0
         },
         {
           "text": " damage and healing Malthael for "
         },
         {
           "color": "bfd4fd",
-          "text": "25 (+4% per level)"
+          "per_level": 0.04,
+          "value": 25.0
         },
         {
           "text": " per target hit. Heroic targets heal Malthael for an additional "
@@ -13438,6 +16942,17 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "MalthaelDeathsReach"
+        ],
+        [
+          "MalthaelMassacre"
+        ],
+        [
+          "MalthaelMortality"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 5 seconds"
@@ -13466,7 +16981,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "59 (+4% per level)"
+          "per_level": 0.04,
+          "value": 59.0
         },
         {
           "text": " damage and refreshing "
@@ -13481,6 +16997,14 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "MalthaelThrowingShade"
+        ],
+        [
+          "MalthaelFinalCurtain"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 8 seconds"
@@ -13517,6 +17041,11 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "MalthaelReaperOfSouls"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 60 seconds"
@@ -13560,6 +17089,11 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "MalthaelAngelOfDeath"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 70 seconds"
@@ -13629,6 +17163,17 @@ export const ABILITIES = {
   ],
   "Medic": [
     {
+      "appended": [
+        [
+          "MedicLifeSupport"
+        ],
+        [
+          "MedicExtendedCare"
+        ],
+        [
+          "MedicFirstResponder"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 0.5 seconds"
@@ -13650,7 +17195,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "172 (+4% per level)"
+          "per_level": 0.04,
+          "value": 172.0
         },
         {
           "text": " Health per second as long as they are in range. After not channeling Healing Beam for "
@@ -13672,6 +17218,26 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "MedicCellularReactor"
+        ],
+        [
+          "MedicPhysicalTherapy"
+        ],
+        [
+          "MedicVanadiumPlating"
+        ],
+        [
+          "MedicMediDrone"
+        ],
+        [
+          "MedicShieldSequencer"
+        ],
+        [
+          "MedicHospiceCare"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 11 seconds"
@@ -13702,6 +17268,26 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "MedicClear"
+        ],
+        [
+          "MedicBlastShield"
+        ],
+        [
+          "MedicEMPGrenade"
+        ],
+        [
+          "MedicSystemShock"
+        ],
+        [
+          "MedicBedsideManner"
+        ],
+        [
+          "MedicSecondOpinion"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 12 seconds"
@@ -13717,7 +17303,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "208 (+4% per level)"
+          "per_level": 0.04,
+          "value": 208.0
         },
         {
           "text": " to nearby enemies and knocking them away."
@@ -13725,6 +17312,11 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "MedicHyperactivity"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 70 seconds"
@@ -13762,6 +17354,11 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "MedicSafeZone"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 45 seconds"
@@ -13785,10 +17382,16 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "MedicTraumaTrigger"
+        ]
+      ],
       "icon": "storm_ui_icon_medic_caduceusreactor",
       "id": "MedicCaduceusReactor",
       "key": "D",
       "name": "Caduceus Reactor",
+      "passive": true,
       "text": [
         {
           "text": "While channeling Healing Beam, Lt. Morales regenerates "
@@ -13805,6 +17408,20 @@ export const ABILITIES = {
   ],
   "Medivh": [
     {
+      "appended": [
+        [
+          "MedivhMysticAssault"
+        ],
+        [
+          "MedivhArcaneRiftArcaneCharge"
+        ],
+        [
+          "MedivhTemporalFlux"
+        ],
+        [
+          "MedivhArcaneRiftGuardianOfTirisfal"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 7 seconds"
@@ -13826,7 +17443,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "185 (+4% per level)"
+          "per_level": 0.04,
+          "value": 185.0
         },
         {
           "text": " damage to enemies in its path. If an enemy Hero is hit, reduce its cooldown by "
@@ -13889,6 +17507,23 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "MedivhForceOfWillArcaneExplosion"
+        ],
+        [
+          "MedivhForceofMagic"
+        ],
+        [
+          "MedivhForceOfWillCircleOfProtection"
+        ],
+        [
+          "MedivhForceOfWillEnduringWill"
+        ],
+        [
+          "MedivhForceOfWillReabsorption"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 8 seconds"
@@ -13925,6 +17560,20 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "MedivhPortalPortalMastery"
+        ],
+        [
+          "MedivhPortalMageArmor"
+        ],
+        [
+          "MedivhPortalRavenFamiliar"
+        ],
+        [
+          "MedivhPortalStablePortal"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 20 seconds"
@@ -13954,6 +17603,11 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "MedivhPolyBombGlyphOfPolyBomb"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 40 seconds"
@@ -13983,6 +17637,11 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "MedivhLeyLineSealMedivhCheats"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 80 seconds"
@@ -14019,10 +17678,19 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "MedivhTransformRavenRavensIntellect"
+        ],
+        [
+          "MedivhTransformRavenWindsOfCelerity"
+        ]
+      ],
       "icon": "storm_ui_icon_medivh_ravenform",
       "id": "MedivhRavenForm",
       "key": "D",
       "name": "Raven Form",
+      "passive": true,
       "text": [
         {
           "text": "Instead of mounting, Medivh can transform into a raven, increasing Movement Speed by "
@@ -14039,6 +17707,20 @@ export const ABILITIES = {
   ],
   "MeiOW": [
     {
+      "appended": [
+        [
+          "MeiOWHeavyPack"
+        ],
+        [
+          "MeiOWSlushball"
+        ],
+        [
+          "MeiOWFreshPowder"
+        ],
+        [
+          "MeiOWTheBigOne"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 10 seconds"
@@ -14060,7 +17742,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "70 (+4% per level)"
+          "per_level": 0.04,
+          "value": 70.0
         },
         {
           "text": " damage, are Slowed by "
@@ -14082,6 +17765,17 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "MeiOWIceStorm"
+        ],
+        [
+          "MeiOWInduceHibernation"
+        ],
+        [
+          "MeiOWFlurry"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 14 seconds"
@@ -14110,7 +17804,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "13 (+4% per level)"
+          "per_level": 0.04,
+          "value": 13.0
         },
         {
           "text": " damage every "
@@ -14138,7 +17833,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "80 (+4% per level)"
+          "per_level": 0.04,
+          "value": 80.0
         },
         {
           "text": " damage and are Stunned for "
@@ -14153,6 +17849,17 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "MeiOWColdFront"
+        ],
+        [
+          "MeiOWSkatingAway"
+        ],
+        [
+          "MeiOWBlackIce"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 14 seconds"
@@ -14174,7 +17881,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "52 (+4% per level)"
+          "per_level": 0.04,
+          "value": 52.0
         },
         {
           "text": " damage, and are Slowed by "
@@ -14196,6 +17904,17 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "MeiOWCrystallize"
+        ],
+        [
+          "MeiOWCryoFreezeCoolingServos"
+        ],
+        [
+          "MeiOWFlashFreeze"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 40 seconds"
@@ -14218,7 +17937,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "1104 (+4% per level)"
+          "per_level": 0.04,
+          "value": 1104.0
         },
         {
           "text": " damage. While active, this Shield grants Unstoppable and restores up to "
@@ -14233,6 +17953,11 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "MeiOWCascade"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 80 seconds"
@@ -14261,7 +17986,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "220 (+4% per level)"
+          "per_level": 0.04,
+          "value": 220.0
         },
         {
           "text": " damage and Stunning them for "
@@ -14276,6 +18002,11 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "MeiOWShatter"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 60 seconds"
@@ -14332,6 +18063,20 @@ export const ABILITIES = {
   ],
   "Mephisto": [
     {
+      "appended": [
+        [
+          "MephistoSkullMissileUnyieldingPower"
+        ],
+        [
+          "MephistoSkullMissileHatefulMending"
+        ],
+        [
+          "MephistoSkullMissileAbhorredSkull"
+        ],
+        [
+          "MephistoSkullMissileLightningReaction"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 8 seconds"
@@ -14360,7 +18105,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "127 (+4% per level)"
+          "per_level": 0.04,
+          "value": 127.0
         },
         {
           "text": " damage to enemies hit and Slowing Heroes hit by "
@@ -14382,6 +18128,23 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "MephistoLightningNovaFuriousSpark"
+        ],
+        [
+          "MephistoLightningNovaStaticBarrier"
+        ],
+        [
+          "MephistoLightningNovaStaticField"
+        ],
+        [
+          "MephistoAnimosity"
+        ],
+        [
+          "MephistoLightningNovaMimic"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 14 seconds"
@@ -14410,7 +18173,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "43 (+4% per level)"
+          "per_level": 0.04,
+          "value": 43.0
         },
         {
           "text": " damage every "
@@ -14439,6 +18203,26 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "MephistoShadeOfMephistoMaliciousIntent"
+        ],
+        [
+          "MephistoShadeOfMephistoGhastlyArmor",
+          "MephistoShadeOfMephistoShadeLord"
+        ],
+        [
+          "MephistoShadeOfMephistoFrostStorm",
+          "MephistoShadeOfMephistoShadeLord"
+        ],
+        [
+          "MephistoShadeOfMephistoTrickery",
+          "MephistoShadeOfMephistoShadeLord"
+        ],
+        [
+          "MephistoShadeOfMephistoShadeLord"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 18 seconds"
@@ -14460,7 +18244,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "78 (+4% per level)"
+          "per_level": 0.04,
+          "value": 78.0
         },
         {
           "text": " damage to nearby enemies and leaving behind a Shade of Mephisto at Mephisto's original location. \n\nAfter "
@@ -14475,6 +18260,11 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "MephistoConsumeSoulsConsumedByHatred"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 120 seconds"
@@ -14503,7 +18293,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "357 (+4% per level)"
+          "per_level": 0.04,
+          "value": 357.0
         },
         {
           "text": " damage and are Slowed by "
@@ -14525,6 +18316,11 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "MephistoDuranceOfHateUnspeakableHorror"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 50 seconds"
@@ -14560,7 +18356,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "250 (+4% per level)"
+          "per_level": 0.04,
+          "value": 250.0
         },
         {
           "text": " damage to them over the same duration.\n\nDurance of Hate spreads outwards from its initial target, Rooting and damaging additional nearby enemy Heroes."
@@ -14568,10 +18365,19 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "MephistoSpite"
+        ],
+        [
+          "MephistoLordOfHatredHysteria"
+        ]
+      ],
       "icon": "storm_ui_icon_mephisto_hatred",
       "id": "MephistoLordOfHatred",
       "key": "D",
       "name": "Lord Of Hatred",
+      "passive": true,
       "text": [
         {
           "text": "Hitting enemy Heroes with Basic Abilities reduces Mephisto's Basic Ability cooldowns.\n\nSkull Missile and Shade of Mephisto grant "
@@ -14595,6 +18401,20 @@ export const ABILITIES = {
   ],
   "Monk": [
     {
+      "appended": [
+        [
+          "MonkBlindingSpeedRadiantDash"
+        ],
+        [
+          "MonkQuicksilverRadiantDash"
+        ],
+        [
+          "MonkCleansingTouchRadiantDash"
+        ],
+        [
+          "MonkWayoftheHundredFistsRadiantDash"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Charge Cooldown: 12 seconds"
@@ -14624,6 +18444,14 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "MonkHeavenlyZealBreathofHeaven"
+        ],
+        [
+          "MonkEchoofHeavenBreathofHeaven"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 10 seconds"
@@ -14645,7 +18473,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "295 (+4% per level)"
+          "per_level": 0.04,
+          "value": 295.0
         },
         {
           "text": " and give them "
@@ -14667,6 +18496,11 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "MonkBlazingFistsDeadlyReach"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 10 seconds"
@@ -14703,6 +18537,11 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "MonkElevenSidedStrikeSevenSidedStrike"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 50 seconds"
@@ -14746,6 +18585,11 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "MonkPeacefulReposeDivinePalm"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 50 seconds"
@@ -14767,7 +18611,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "1200 (+4% per level)"
+          "per_level": 0.04,
+          "value": 1200.0
         },
         {
           "text": " if they take fatal damage in the next "
@@ -14786,6 +18631,7 @@ export const ABILITIES = {
       "id": "MonkBlankTrait",
       "key": "D",
       "name": "Pick Your Trait",
+      "passive": true,
       "text": [
         {
           "color": "bfd4fd",
@@ -14796,6 +18642,17 @@ export const ABILITIES = {
   ],
   "Muradin": [
     {
+      "appended": [
+        [
+          "MuradinStormboltPerfectStorm"
+        ],
+        [
+          "MuradinMasteryStormhammerSledgehammer"
+        ],
+        [
+          "MuradinBronzebeardRage"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 10 seconds"
@@ -14817,7 +18674,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "110 (+4% per level)"
+          "per_level": 0.04,
+          "value": 110.0
         },
         {
           "text": " damage to the first enemy hit and Stunning them for "
@@ -14932,6 +18790,20 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "MuradinMasteryThunderclapReverberation"
+        ],
+        [
+          "MuradinMasteryThunderburn"
+        ],
+        [
+          "MuradinMasteryThunderclapHealingStatic"
+        ],
+        [
+          "MuradinMasteryThunderclapThunderstrike"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 8 seconds"
@@ -14953,7 +18825,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "96 (+4% per level)"
+          "per_level": 0.04,
+          "value": 96.0
         },
         {
           "text": " damage and Slow them by "
@@ -14982,6 +18855,17 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "MuradinDwarfBlock"
+        ],
+        [
+          "MuradinMasteryDwarfTossHeavyImpact"
+        ],
+        [
+          "MuradinMasteryDwarfTossDwarfLaunch"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 10 seconds"
@@ -15003,7 +18887,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "59 (+4% per level)"
+          "per_level": 0.04,
+          "value": 59.0
         },
         {
           "text": " damage to enemies on landing. Upon leaping, gain "
@@ -15032,6 +18917,11 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "MuradinMasteryAvatarUnstoppableForce"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 90 seconds"
@@ -15060,7 +18950,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "1000 (+4% per level)"
+          "per_level": 0.04,
+          "value": 1000.0
         },
         {
           "text": " Health."
@@ -15068,6 +18959,11 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "MuradinMasteryHaymakerGrandSlam"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 40 seconds"
@@ -15089,14 +18985,16 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "319 (+4% per level)"
+          "per_level": 0.04,
+          "value": 319.0
         },
         {
           "text": " damage and knocking the target back, hitting enemies in the way for "
         },
         {
           "color": "bfd4fd",
-          "text": "319 (+4% per level)"
+          "per_level": 0.04,
+          "value": 319.0
         },
         {
           "text": " damage and knocking them aside."
@@ -15104,17 +19002,33 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "MuradinCombatStyleThirdWind"
+        ],
+        [
+          "MuradinCombatStyleSkullcracker"
+        ],
+        [
+          "MuradinGiveEmTheAxeExecutioner60DamageBonus"
+        ],
+        [
+          "MuradinMasteryPassiveStoneform"
+        ]
+      ],
       "icon": "storm_ui_icon_muradin_secondwind",
       "id": "MuradinSecondWind",
       "key": "D",
       "name": "Second Wind",
+      "passive": true,
       "text": [
         {
           "text": "Muradin restores "
         },
         {
           "color": "bfd4fd",
-          "text": "55 (+4% per level)"
+          "per_level": 0.04,
+          "value": 55.3
         },
         {
           "text": " Health per second when he has not taken damage for "
@@ -15135,7 +19049,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "111 (+4% per level)"
+          "per_level": 0.04,
+          "value": 110.6
         },
         {
           "text": " Health per second."
@@ -15145,6 +19060,20 @@ export const ABILITIES = {
   ],
   "Murky": [
     {
+      "appended": [
+        [
+          "MurkySlimeTime"
+        ],
+        [
+          "MurkyBlackLagoon"
+        ],
+        [
+          "MurkyToxicBuildup"
+        ],
+        [
+          "MurkyMakingInky"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 4 seconds"
@@ -15160,7 +19089,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "86 (+4% per level)"
+          "per_level": 0.04,
+          "value": 86.0
         },
         {
           "text": " damage and apply Slime on nearby enemies for "
@@ -15181,7 +19111,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "210 (+4% per level)"
+          "per_level": 0.04,
+          "value": 210.0
         },
         {
           "text": " damage to enemies who are already Slimed. Structures take "
@@ -15196,6 +19127,17 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "MurkyMasteryTufferfish"
+        ],
+        [
+          "MurkyMasteryWrathOfCod"
+        ],
+        [
+          "MurkyFishOil"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 15 seconds"
@@ -15211,7 +19153,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "225 (+5.5% per level)"
+          "per_level": 0.055,
+          "value": 225.0
         },
         {
           "text": " health at the target point. After "
@@ -15225,7 +19168,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "330 (+4% per level)"
+          "per_level": 0.04,
+          "value": 330.0
         },
         {
           "text": " damage. Deals "
@@ -15291,6 +19235,14 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "MurkySlipperyWhenWet"
+        ],
+        [
+          "MurkyMasteryRejuvenatingBubble"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 14 seconds"
@@ -15314,6 +19266,11 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "MurkyMasteryNeverEndingMurlocs"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 90 seconds"
@@ -15336,7 +19293,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "130 (+4% per level)"
+          "per_level": 0.04,
+          "value": 130.0
         },
         {
           "text": " damage and slows its target by "
@@ -15365,6 +19323,11 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "MurkyMasteryAndASharkToo"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 50 seconds"
@@ -15395,6 +19358,26 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "MurkyFishEye"
+        ],
+        [
+          "MurkyShellGame"
+        ],
+        [
+          "MurkyLivingtheDream"
+        ],
+        [
+          "MurkyEggShell"
+        ],
+        [
+          "MurkyFishTank"
+        ],
+        [
+          "MurkyFasterFish"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 15 seconds"
@@ -15434,6 +19417,17 @@ export const ABILITIES = {
   ],
   "Necromancer": [
     {
+      "appended": [
+        [
+          "NecromancerTalentReapersToll"
+        ],
+        [
+          "NecromancerTalentEchoesOfDeath"
+        ],
+        [
+          "NecromancerTalentMortalWound"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 8 seconds"
@@ -15462,7 +19456,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "190 (+4% per level)"
+          "per_level": 0.04,
+          "value": 190.0
         },
         {
           "text": " damage to enemies and spawning a Skeletal Warrior when hitting enemy Heroes.  These do not count towards Xul's Raise Skeleton maximum."
@@ -15470,6 +19465,20 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "NecromancerTalentGrimScythe"
+        ],
+        [
+          "NecromancerTalentWeaken"
+        ],
+        [
+          "NecromancerTalentHarvestVitality"
+        ],
+        [
+          "NecromancerTalentRapidHarvest"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 16 seconds"
@@ -15513,6 +19522,11 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "NecromancerTalentAmplifyDamage"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 10 seconds"
@@ -15541,7 +19555,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "80 (+4% per level)"
+          "per_level": 0.04,
+          "value": 80.0
         },
         {
           "text": " damage and Root the target enemy Hero for "
@@ -15556,6 +19571,11 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "NecromancerTalentAndarielsVisage"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 90 seconds"
@@ -15584,7 +19604,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "630 (+4% per level)"
+          "per_level": 0.04,
+          "value": 630.0
         },
         {
           "text": " damage to all enemies hit over "
@@ -15599,6 +19620,11 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "NecromancerTalentColdHandOfDeath"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 90 seconds"
@@ -15631,7 +19657,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "47 (+4% per level)"
+          "per_level": 0.04,
+          "value": 46.875
         },
         {
           "text": " damage a second and Slow them by "
@@ -15660,6 +19687,20 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "NecromancerTalentJailors"
+        ],
+        [
+          "NecromancerTalentTragOulsEssence"
+        ],
+        [
+          "NecromancerTalentDecrepify"
+        ],
+        [
+          "NecromancerTalentKalansEdict"
+        ]
+      ],
       "icon": "storm_ui_icon_necromancer_raiseskeleton",
       "id": "NecromancerRaiseSkeleton",
       "key": "D",
@@ -15670,14 +19711,16 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "240 (+4% per level)"
+          "per_level": 0.04,
+          "value": 240.0
         },
         {
           "text": " Health that attacks for "
         },
         {
           "color": "bfd4fd",
-          "text": "21 (+4% per level)"
+          "per_level": 0.04,
+          "value": 21.0
         },
         {
           "text": " damage and lasts up to "
@@ -15691,7 +19734,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "40 (+4% per level)"
+          "per_level": 0.04,
+          "value": 40.0
         },
         {
           "text": " damage to nearby enemies.  Up to "
@@ -15706,6 +19750,20 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "NecromancerTalentBoneArmorShade"
+        ],
+        [
+          "NecromancerTalentBoneArmorBacklash"
+        ],
+        [
+          "NecromancerTalentBoneArmorShackler"
+        ],
+        [
+          "NecromancerBoneArmorWallOfBonesTalent"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 30 seconds"
@@ -15737,6 +19795,23 @@ export const ABILITIES = {
   ],
   "NexusHunter": [
     {
+      "appended": [
+        [
+          "NexusHunterFinishingTouch"
+        ],
+        [
+          "NexusHunterBloodRageYourPainMyGain"
+        ],
+        [
+          "NexusHunterTheHunted"
+        ],
+        [
+          "NexusHunterGrapplingHookUtilityBelt"
+        ],
+        [
+          "NexusHunterHuntersVengeanceNoSanctuary"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 20 seconds"
@@ -15752,14 +19827,16 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "35 (+4% per level)"
+          "per_level": 0.04,
+          "value": 35.0
         },
         {
           "text": " damage and Qhira launches at them, kicking them for an additional "
         },
         {
           "color": "bfd4fd",
-          "text": "108 (+4% per level)"
+          "per_level": 0.04,
+          "value": 108.0
         },
         {
           "text": " damage.\n\nCan be used while Revolving Sweep is active."
@@ -15767,6 +19844,17 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "NexusHunterCarnageMaximumEffort"
+        ],
+        [
+          "NexusHunterTheThirst"
+        ],
+        [
+          "NexusHunterChainsaw"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 6 seconds"
@@ -15788,7 +19876,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "30 (+4% per level)"
+          "per_level": 0.04,
+          "value": 30.0
         },
         {
           "text": " damage to enemies caught in its path."
@@ -15796,6 +19885,17 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "NexusHunterFatalWounds"
+        ],
+        [
+          "NexusHunterUpstage"
+        ],
+        [
+          "NexusHunterBloodRageHealmonger"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 7 seconds"
@@ -15817,14 +19917,16 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "32 (+4% per level)"
+          "per_level": 0.04,
+          "value": 32.0
         },
         {
           "text": " damage and heals for "
         },
         {
           "color": "bfd4fd",
-          "text": "90 (+4% per level)"
+          "per_level": 0.04,
+          "value": 90.0
         },
         {
           "text": " Health per enemy Hero affected. Damage and healing is increased by "
@@ -15845,7 +19947,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "28 (+4% per level)"
+          "per_level": 0.04,
+          "value": 28.0
         },
         {
           "text": " damage over "
@@ -15908,6 +20011,26 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "NexusHunterEnsnaringSwing"
+        ],
+        [
+          "NexusHunterSiphoningLink"
+        ],
+        [
+          "NexusHunterPulsingPain"
+        ],
+        [
+          "NexusHunterRevolvingSweepBoomingKick"
+        ],
+        [
+          "NexusHunterRevolvingSweepLingeringAilment"
+        ],
+        [
+          "NexusHunterRevolvingSweepSwingLifeAway"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 16 seconds"
@@ -15929,7 +20052,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "96 (+4% per level)"
+          "per_level": 0.04,
+          "value": 96.0
         },
         {
           "text": " damage and Stunning them for "
@@ -15950,14 +20074,16 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "105 (+4% per level)"
+          "per_level": 0.04,
+          "value": 105.0
         },
         {
           "text": " damage to enemies between you and the target.\n\nRe-activate to send you to the target's location knocking them away, dealing "
         },
         {
           "color": "bfd4fd",
-          "text": "108 (+4% per level)"
+          "per_level": 0.04,
+          "value": 108.0
         },
         {
           "text": " damage and Stunning them for "
@@ -15972,6 +20098,11 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "NexusHunterUnrelentingStrikesSilentKiller"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 60 seconds"
@@ -15993,7 +20124,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "44 (+4% per level)"
+          "per_level": 0.04,
+          "value": 44.0
         },
         {
           "text": " damage to nearby enemies every "
@@ -16014,7 +20146,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "160 (+4% per level)"
+          "per_level": 0.04,
+          "value": 160.0
         },
         {
           "text": " damage to nearby enemy Heroes and Stun them for "
@@ -16029,6 +20162,11 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "NexusHunterFinalStrikeUnleashedPotential"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 40 seconds"
@@ -16057,7 +20195,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "410 (+4% per level)"
+          "per_level": 0.04,
+          "value": 410.0
         },
         {
           "text": " damage to enemies in a line. This damage is increased by "
@@ -16081,6 +20220,17 @@ export const ABILITIES = {
   ],
   "Nova": [
     {
+      "appended": [
+        [
+          "NovaMasteryPerfectShotSnipe"
+        ],
+        [
+          "NovaMasteryPsionicEfficiency"
+        ],
+        [
+          "NovaMasteryExplosiveShot"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 6 seconds"
@@ -16102,7 +20252,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "230 (+4% per level)"
+          "per_level": 0.04,
+          "value": 230.0
         },
         {
           "text": " damage to the first enemy hit.\n\n"
@@ -16138,6 +20289,20 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "NovaMasteryLongshot"
+        ],
+        [
+          "NovaCovertOps"
+        ],
+        [
+          "NovaMasteryDoubleTap"
+        ],
+        [
+          "NovaMasteryCripplingShot"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 12 seconds"
@@ -16159,7 +20324,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "100 (+4% per level)"
+          "per_level": 0.04,
+          "value": 100.0
         },
         {
           "text": " damage to an enemy and Slow them by "
@@ -16181,6 +20347,17 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "NovaRapidProjection"
+        ],
+        [
+          "NovaHoloStability"
+        ],
+        [
+          "NovaMasteryLethalDecoy"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 15 seconds"
@@ -16224,6 +20401,11 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "NovaMasteryFastReload"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 100 seconds"
@@ -16252,7 +20434,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "372 (+4% per level)"
+          "per_level": 0.04,
+          "value": 372.0
         },
         {
           "text": " damage each."
@@ -16260,6 +20443,11 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "NovaMasteryPrecisionBarrage"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 50 seconds"
@@ -16288,7 +20476,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "435 (+4% per level)"
+          "per_level": 0.04,
+          "value": 435.0
         },
         {
           "text": " damage to enemies within an area. Unlimited range."
@@ -16296,10 +20485,28 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "NovaAdvancedCloaking"
+        ],
+        [
+          "NovaCombatStyleOneintheChamber"
+        ],
+        [
+          "NovaCombatStyleAntiArmorShells"
+        ],
+        [
+          "NovaIonicForceField"
+        ],
+        [
+          "NovaApolloSuit"
+        ]
+      ],
       "icon": "storm_ui_icon_nova_personalcloaking",
       "id": "NovaPermanentCloak",
       "key": "D",
       "name": "Permanent Cloak",
+      "passive": true,
       "text": [
         {
           "text": "Gain Stealth when out of combat for "
@@ -16335,6 +20542,11 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "NovaHoloStability"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 60 seconds"
@@ -16359,10 +20571,25 @@ export const ABILITIES = {
   ],
   "Orphea": [
     {
+      "appended": [
+        [
+          "OrpheaAncestralStrength"
+        ],
+        [
+          "OrpheaChaoticAssault"
+        ],
+        [
+          "OrpheaDeadMagic"
+        ],
+        [
+          "OrpheaEldritchConduit"
+        ]
+      ],
       "icon": "storm_ui_icon_orphea_trait",
       "id": "OrpheaOverflowingChaos",
       "key": "D",
       "name": "Overflowing Chaos",
+      "passive": true,
       "text": [
         {
           "text": "Hitting an enemy Hero with a Basic Ability grants "
@@ -16398,6 +20625,23 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "OrpheaEnPointe"
+        ],
+        [
+          "OrpheaAllegrissimo"
+        ],
+        [
+          "OrpheaDetermination"
+        ],
+        [
+          "OrpheaBondOfAnguish"
+        ],
+        [
+          "OrpheaFinalToccata"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 5 seconds"
@@ -16426,7 +20670,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "165 (+4% per level)"
+          "per_level": 0.04,
+          "value": 165.0
         },
         {
           "text": " damage to enemies in a line. \n\nHitting a Hero with Shadow Waltz sets its cooldown to "
@@ -16448,6 +20693,20 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "OrpheaBackbiter"
+        ],
+        [
+          "OrpheaRavenousHunger"
+        ],
+        [
+          "OrpheaInsatiable"
+        ],
+        [
+          "OrpheaAbyssalSymbiosis"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 10 seconds"
@@ -16476,7 +20735,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "305 (+4% per level)"
+          "per_level": 0.04,
+          "value": 305.0
         },
         {
           "text": " damage to nearby enemies in front of Orphea."
@@ -16484,6 +20744,17 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "OrpheaGrowingNightmare"
+        ],
+        [
+          "OrpheaMindDevourer"
+        ],
+        [
+          "OrpheaLurkingTerror"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 14 seconds"
@@ -16505,7 +20776,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "85 (+4% per level)"
+          "per_level": 0.04,
+          "value": 85.0
         },
         {
           "text": " damage to enemies hit. Dread erupts "
@@ -16519,7 +20791,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "175 (+4% per level)"
+          "per_level": 0.04,
+          "value": 175.0
         },
         {
           "text": " damage. Enemies hit by Dread's wave or eruption are Slowed by "
@@ -16541,6 +20814,11 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "OrpheaMonsterWithin"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 50 seconds"
@@ -16569,7 +20847,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "210 (+4% per level)"
+          "per_level": 0.04,
+          "value": 210.0
         },
         {
           "text": " damage in an area. Eternal Feast repeats every "
@@ -16584,6 +20863,11 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "OrpheaEngulfingOblivion"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 70 seconds"
@@ -16612,7 +20896,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "250 (+4% per level)"
+          "per_level": 0.04,
+          "value": 250.0
         },
         {
           "text": " damage and Stunning them for "
@@ -16629,6 +20914,17 @@ export const ABILITIES = {
   ],
   "Probius": [
     {
+      "appended": [
+        [
+          "ProbiusEchoPulseDisruptionPulse"
+        ],
+        [
+          "ProbiusParticleAcceleratorDisruptionPulse"
+        ],
+        [
+          "ProbiusShootEmUptoRiftsDisruptionPulse"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 3 seconds"
@@ -16650,7 +20946,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "142 (+5% per level)"
+          "per_level": 0.05,
+          "value": 142.0
         },
         {
           "text": " damage to all enemies it passes through.\n\nHitting the center of a Warp Rift will cause it to explode, dealing additional damage."
@@ -16658,6 +20955,26 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "ProbiusWarpResonanceWarpRiftQuest"
+        ],
+        [
+          "ProbiusRiftShockWarpRift"
+        ],
+        [
+          "ProbiusQuantumEntanglementWarpRift"
+        ],
+        [
+          "ProbiusGravityWellWarpRift"
+        ],
+        [
+          "ProbiusInterferenceWarpRift"
+        ],
+        [
+          "ProbiusProbiusLoopWarpRift"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Charge Cooldown: 6 seconds"
@@ -16700,7 +21017,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "261 (+5% per level)"
+          "per_level": 0.05,
+          "value": 261.0
         },
         {
           "text": " damage to nearby enemies."
@@ -16708,6 +21026,17 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "ProbiusGatherMineralsPhotonCannonQuest"
+        ],
+        [
+          "ProbiusPhotonBarrierPhotonCannon"
+        ],
+        [
+          "ProbiusTowerDefensePhotonCannon"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 15 seconds"
@@ -16723,7 +21052,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "105 (+4% per level)"
+          "per_level": 0.04,
+          "value": 105.0
         },
         {
           "text": " damage. Lasts for "
@@ -16752,6 +21082,20 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "ProbiusShieldCapacitor"
+        ],
+        [
+          "ProbiusAggressiveMatrixWarpInPylon"
+        ],
+        [
+          "ProbiusPowerOverflowingWarpInPylon"
+        ],
+        [
+          "ProbiusShieldBatteryWarpInPylon"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 14 seconds"
@@ -16782,6 +21126,11 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "ProbiusConstructAdditionalPylonsPylonOvercharge"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 80 seconds"
@@ -16810,7 +21159,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "96 (+4% per level)"
+          "per_level": 0.04,
+          "value": 96.0
         },
         {
           "text": " damage per second. Pylons are Invulnerable for the duration."
@@ -16818,6 +21168,11 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "ProbiusGateKeeperNullGate"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 25 seconds"
@@ -16850,7 +21205,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "76 (+4% per level)"
+          "per_level": 0.04,
+          "value": 76.0
         },
         {
           "text": " damage per second and are Slowed by "
@@ -16865,6 +21221,11 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "ProbiusTurboChargedWorkerRush"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 30 seconds"
@@ -16911,6 +21272,20 @@ export const ABILITIES = {
   ],
   "Ragnaros": [
     {
+      "appended": [
+        [
+          "RagnarosEmpowerSulfurasSulfurasHungers"
+        ],
+        [
+          "RagnarosEmpowerSulfurasHandOfRagnaros"
+        ],
+        [
+          "RagnarosEmpowerSulfurasCauterizeWounds"
+        ],
+        [
+          "RagnarosEmpowerSulfurasGiantScorcher"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 4 seconds"
@@ -16932,7 +21307,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "191 (+4% per level)"
+          "per_level": 0.04,
+          "value": 191.0
         },
         {
           "text": " Ability damage in an area, and heals for "
@@ -16954,6 +21330,20 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "RagnarosLivingMeteorShiftingMeteor"
+        ],
+        [
+          "RagnarosLivingMeteorFireWard"
+        ],
+        [
+          "RagnarosLivingMeteorMoltenPower"
+        ],
+        [
+          "RagnarosLivingMeteorMeteorBomb"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 12 seconds"
@@ -16979,14 +21369,16 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "68 (+4% per level)"
+          "per_level": 0.04,
+          "value": 68.0
         },
         {
           "text": " damage, then rolls in the target direction dealing "
         },
         {
           "color": "bfd4fd",
-          "text": "272 (+4% per level)"
+          "per_level": 0.04,
+          "value": 272.0
         },
         {
           "text": " damage per second for "
@@ -17008,6 +21400,20 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "RagnarosBlastWaveEngulfingFlame"
+        ],
+        [
+          "RagnarosBlastWaveSlowBurn"
+        ],
+        [
+          "RagnarosBlastWaveTemperedFlame"
+        ],
+        [
+          "RagnarosBlastWaveBlastEcho"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 9 seconds"
@@ -17043,7 +21449,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "120 (+4% per level)"
+          "per_level": 0.04,
+          "value": 120.0
         },
         {
           "text": " damage to nearby enemies.\n\n"
@@ -17058,6 +21465,11 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "RagnarosMoltenCoreHeroicDifficulty"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 180 seconds"
@@ -17073,7 +21485,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "5000 (+4% per level)"
+          "per_level": 0.04,
+          "value": 5000.0
         },
         {
           "text": " Health that burns away over "
@@ -17095,6 +21508,11 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "RagnarosSulfurasSmashFlamesOfSulfuron"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 60 seconds"
@@ -17123,14 +21541,16 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "250 (+4% per level)"
+          "per_level": 0.04,
+          "value": 250.0
         },
         {
           "text": " damage. Enemies in the center take "
         },
         {
           "color": "bfd4fd",
-          "text": "594 (+4% per level)"
+          "per_level": 0.04,
+          "value": 594.0
         },
         {
           "text": " damage instead and are Stunned for "
@@ -17172,6 +21592,11 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "RagnarosLavaWaveLavaSurge"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 120 seconds"
@@ -17193,7 +21618,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "240 (+4% per level)"
+          "per_level": 0.04,
+          "value": 240.0
         },
         {
           "text": " damage per second to non-Structure enemies in its path and instantly killing enemy Minions. Damage increased by "
@@ -17210,6 +21636,17 @@ export const ABILITIES = {
   ],
   "Raynor": [
     {
+      "appended": [
+        [
+          "RaynorPenetratingRoundHeavySlugs"
+        ],
+        [
+          "RaynorPenetratingRoundLine'EmUp"
+        ],
+        [
+          "RaynorPenetratingRoundPaintThemRed"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 9 seconds"
@@ -17231,7 +21668,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "205 (+4% per level)"
+          "per_level": 0.04,
+          "value": 205.0
         },
         {
           "text": " damage, knock back, and Slow enemies in a line by "
@@ -17253,6 +21691,23 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "RaynorGiveEmSomePepperExterminator"
+        ],
+        [
+          "RaynorInspireFuelTheRush"
+        ],
+        [
+          "RaynorInspireGiddyUp"
+        ],
+        [
+          "RaynorMasteryGiveMeMoreAdrenalineRush"
+        ],
+        [
+          "RaynorInspireRallyingCry"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 12 seconds"
@@ -17296,6 +21751,20 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "RaynorMasteryFightorFlightAdrenalineRush"
+        ],
+        [
+          "RaynorInspireFuelTheRush"
+        ],
+        [
+          "RaynorMasteryGiveMeMoreAdrenalineRush"
+        ],
+        [
+          "RaynorAdrenalineRushRaidersRoll"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 45 seconds"
@@ -17346,6 +21815,11 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "RaynorHyperionCavalrysArrived"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 100 seconds"
@@ -17381,7 +21855,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "66 (+4% per level)"
+          "per_level": 0.04,
+          "value": 66.0
         },
         {
           "text": " damage every second. Every "
@@ -17395,7 +21870,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "794 (+4% per level)"
+          "per_level": 0.04,
+          "value": 794.0
         },
         {
           "text": " damage."
@@ -17403,6 +21879,11 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "RaynorDuskWing"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 45 seconds"
@@ -17418,14 +21899,16 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "84 (+4% per level)"
+          "per_level": 0.04,
+          "value": 84.0
         },
         {
           "text": " damage per second and regenerates "
         },
         {
           "color": "bfd4fd",
-          "text": "75 (+4% per level)"
+          "per_level": 0.04,
+          "value": 75.0
         },
         {
           "text": " Health per second if it hasn't taken damage in the last "
@@ -17447,10 +21930,37 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "RaynorAceInTheHole"
+        ],
+        [
+          "RaynorGiveEmSomePepperExterminator"
+        ],
+        [
+          "RaynorVeteranMarksman"
+        ],
+        [
+          "RaynorBasicAttackSustainingRounds"
+        ],
+        [
+          "RaynorBehemothArmor"
+        ],
+        [
+          "RaynorGiveEmSomePepperUnstableCompound"
+        ],
+        [
+          "RaynorBountyHunter"
+        ],
+        [
+          "RaynorGive'EmSomePepperSergeantPepper"
+        ]
+      ],
       "icon": "storm_ui_icon_raynor_acquireweakspot",
       "id": "RaynorGiveEmSomePepper",
       "key": "D",
       "name": "Give 'Em Some Pepper",
+      "passive": true,
       "text": [
         {
           "text": "Every "
@@ -17474,6 +21984,14 @@ export const ABILITIES = {
   ],
   "Rehgar": [
     {
+      "appended": [
+        [
+          "RehgarMasteryTidalWaves"
+        ],
+        [
+          "RehgarEarthlivingEnchant"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 8 seconds"
@@ -17495,7 +22013,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "260 (+4% per level)"
+          "per_level": 0.04,
+          "value": 260.0
         },
         {
           "text": " Health. The wave then bounces "
@@ -17516,7 +22035,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "260 (+4% per level)"
+          "per_level": 0.04,
+          "value": 260.0
         },
         {
           "text": " Health to them. "
@@ -17524,6 +22044,20 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "RehgarLightningShieldElectricCharge"
+        ],
+        [
+          "RehgarLightningShieldStormcaller"
+        ],
+        [
+          "RehgarLightningShieldEarthShield"
+        ],
+        [
+          "RehgarLightningShieldRisingStorm"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 8 seconds"
@@ -17545,7 +22079,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "64 (+4% per level)"
+          "per_level": 0.04,
+          "value": 64.0
         },
         {
           "text": " damage a second to nearby enemies. Each enemy hit restores "
@@ -17567,6 +22102,20 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "RehgarEarthbindTotemColossalTotem"
+        ],
+        [
+          "RehgarEarthbindTotemGroundedTotem"
+        ],
+        [
+          "RehgarWellspring"
+        ],
+        [
+          "RehgarEarthbindTotemEarthgraspTotem"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 15 seconds"
@@ -17595,7 +22144,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "260 (+4% per level)"
+          "per_level": 0.04,
+          "value": 260.0
         },
         {
           "text": " Health and lasts for "
@@ -17610,6 +22160,11 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "RehgarAncestralHealingFarseersBlessing"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 100 seconds"
@@ -17638,7 +22193,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "1180 (+4% per level)"
+          "per_level": 0.04,
+          "value": 1180.0
         },
         {
           "text": " Health."
@@ -17646,6 +22202,11 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "RehgarGladiatorsWarShout"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 90 seconds"
@@ -17696,6 +22257,17 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "RehgarFeralHeart"
+        ],
+        [
+          "RehgarBloodAndThunder"
+        ],
+        [
+          "RehgarHungerOfTheWolf"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 4 seconds"
@@ -17726,6 +22298,11 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "RehgarPurification"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 60 seconds"
@@ -17765,6 +22342,20 @@ export const ABILITIES = {
   ],
   "Rexxar": [
     {
+      "appended": [
+        [
+          "RexxarSpiritSwoopCripplingTalons"
+        ],
+        [
+          "RexxarTakingFlightSpiritSwoop"
+        ],
+        [
+          "RexxarSpiritSwoopBirdOfPrey"
+        ],
+        [
+          "RexxarAspectOfTheHawkSpiritSwoop"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 7 seconds"
@@ -17786,7 +22377,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "141 (+4% per level)"
+          "per_level": 0.04,
+          "value": 141.0
         },
         {
           "text": " damage to enemies in a line, slowing them by "
@@ -17808,6 +22400,14 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "RexxarAspectoftheBeastCharge"
+        ],
+        [
+          "RexxarDireBeast"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 10 seconds"
@@ -17829,7 +22429,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "150 (+4% per level)"
+          "per_level": 0.04,
+          "value": 150.0
         },
         {
           "text": " damage and stunning enemies for "
@@ -17865,7 +22466,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "714 (+4% per level)"
+          "per_level": 0.04,
+          "value": 714.0
         },
         {
           "text": " Health over "
@@ -17880,6 +22482,11 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "RexxarUnleashTheBoarsKillCommand"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 60 seconds"
@@ -17901,7 +22508,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "110 (+4% per level)"
+          "per_level": 0.04,
+          "value": 110.0
         },
         {
           "text": " damage, revealing, and slowing enemies by "
@@ -17923,6 +22531,11 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "RexxarSpiritBond"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 50 seconds"
@@ -17995,6 +22608,17 @@ export const ABILITIES = {
   ],
   "Samuro": [
     {
+      "appended": [
+        [
+          "SamuroWayOfIllusion"
+        ],
+        [
+          "SamuroMirage"
+        ],
+        [
+          "SamuroMirroredSteel"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 14 seconds"
@@ -18017,7 +22641,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "11 (+4% per level)"
+          "per_level": 0.04,
+          "value": 11.0
         },
         {
           "text": " damage with their Basic Attacks. Whenever an Image takes damage, it deals that amount of damage to itself, effectively doubling the damage it takes.\n\nMirror Images last for "
@@ -18046,6 +22671,23 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "SamuroMirrorImageWayOfTheBlade"
+        ],
+        [
+          "SamuroBurningBlade"
+        ],
+        [
+          "SamuroPhantomPain"
+        ],
+        [
+          "SamuroCrushingBlow"
+        ],
+        [
+          "SamuroMercilessStrikes"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: "
@@ -18094,6 +22736,26 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "SamuroWayOfTheWind"
+        ],
+        [
+          "SamuroWindwalkOneWithTheWind"
+        ],
+        [
+          "SamuroWindwalkKawarimi"
+        ],
+        [
+          "SamuroShukuchi"
+        ],
+        [
+          "SamuroHarshWinds"
+        ],
+        [
+          "SamuroWindStrider"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 15 seconds"
@@ -18145,6 +22807,11 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "SamuroDanceOfDeath"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 30 seconds"
@@ -18174,7 +22841,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "180 (+4% per level)"
+          "per_level": 0.04,
+          "value": 180.0
         },
         {
           "text": " damage per second to nearby enemies."
@@ -18182,6 +22850,11 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "SamuroThreeBladeStyle"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 8 seconds"
@@ -18219,6 +22892,17 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "SamuroAdvancingStrikesDeflection"
+        ],
+        [
+          "SamuroPressTheAttack"
+        ],
+        [
+          "SamuroBlademastersPursuit"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 14 seconds"
@@ -18258,6 +22942,17 @@ export const ABILITIES = {
   ],
   "SgtHammer": [
     {
+      "appended": [
+        [
+          "SgtHammerSpiderMinesPulseDetonationCore"
+        ],
+        [
+          "SgtHammerSpiderMinesTacticalMineDeployment"
+        ],
+        [
+          "SgtHammerSpiderMinesShrapnelMines"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 14 seconds"
@@ -18293,7 +22988,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "96 (+4% per level)"
+          "per_level": 0.04,
+          "value": 96.0
         },
         {
           "text": " damage to nearby enemies and Slowing them by "
@@ -18329,6 +23025,14 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "SgtHammerBarricade"
+        ],
+        [
+          "SgtHammerConcussiveBlastEntrenched"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 12 seconds"
@@ -18350,7 +23054,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "141 (+4% per level)"
+          "per_level": 0.04,
+          "value": 141.0
         },
         {
           "text": " damage to enemies in front of Sgt. Hammer and knock them back.\n\n"
@@ -18372,6 +23077,14 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "SgtHammerNeosteelPlatingSiegeTactics"
+        ],
+        [
+          "SgtHammerNeosteelPlatingMechanicalKnowhow"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 16 seconds"
@@ -18422,6 +23135,11 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "SgtHammerMasteryOrbitalBFGBluntForceGun"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 70 seconds"
@@ -18443,7 +23161,12 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "500 (+3% per level) "
+          "per_level": 0.03,
+          "value": 500.0
+        },
+        {
+          "color": "bfd4fd",
+          "text": " "
         },
         {
           "text": "damage to enemies in its path.  Deals "
@@ -18458,6 +23181,11 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "SgtHammerMasteryAdvancedLavaStrikeNapalmStrike"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 6 seconds"
@@ -18479,14 +23207,16 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "164 (+4% per level)"
+          "per_level": 0.04,
+          "value": 164.0
         },
         {
           "text": " damage on impact, and leaves a napalm area that deals "
         },
         {
           "color": "bfd4fd",
-          "text": "50 (+4% per level)"
+          "per_level": 0.04,
+          "value": 50.0
         },
         {
           "text": " damage per second. Lasts for "
@@ -18501,6 +23231,29 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "SgtHammerAmbush"
+        ],
+        [
+          "SgtHammerSiegeModeAdvancedArtillery"
+        ],
+        [
+          "SgtHammerSiegeModeMaelstromRounds"
+        ],
+        [
+          "SgtHammerSiegeModeRegenerativeBioSteel"
+        ],
+        [
+          "SgtHammerMasteryHoverSiegeMode"
+        ],
+        [
+          "SgtHammerGraduatingRange"
+        ],
+        [
+          "SgtHammerSiegeModeUltraCapacitors"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 2 seconds"
@@ -18538,6 +23291,11 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "SgtHammerHyperCoolingEngines"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 30 seconds"
@@ -18570,6 +23328,17 @@ export const ABILITIES = {
   ],
   "Stitches": [
     {
+      "appended": [
+        [
+          "StitchesSerratedEdge"
+        ],
+        [
+          "StitchesMeatHook"
+        ],
+        [
+          "StitchesHookMasterHooker"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 16 seconds"
@@ -18591,7 +23360,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "91 (+4% per level)"
+          "per_level": 0.04,
+          "value": 91.0
         },
         {
           "text": " damage.\n\nAfter reaching level "
@@ -18613,6 +23383,17 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "StitchesPlaytime"
+        ],
+        [
+          "StitchesUnderPressure"
+        ],
+        [
+          "StitchesPulverizeSlam"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 8 seconds"
@@ -18634,7 +23415,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "104 (+4% per level)"
+          "per_level": 0.04,
+          "value": 104.0
         },
         {
           "text": " damage to enemies within the target area. Enemies in the inner impact take "
@@ -18663,6 +23445,17 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "StitchesSavortheFlavorDevour"
+        ],
+        [
+          "StitchesSecondHelping"
+        ],
+        [
+          "StitchesDigestiveJuices"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 20 seconds"
@@ -18684,14 +23477,16 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "319 (+4% per level)"
+          "per_level": 0.04,
+          "value": 319.0
         },
         {
           "text": " damage to non-Heroic units, or "
         },
         {
           "color": "bfd4fd",
-          "text": "114 (+4% per level)"
+          "per_level": 0.04,
+          "value": 114.0
         },
         {
           "text": " damage to Heroes. Restores "
@@ -18706,6 +23501,11 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "StitchesGiftFromTheEmbalmer"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 75 seconds"
@@ -18727,7 +23527,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "37 (+4% per level)"
+          "per_level": 0.04,
+          "value": 37.0
         },
         {
           "text": " damage per second to enemies within, Slowing them by "
@@ -18763,6 +23564,11 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "StitchesHungryHungryStitchesGorge"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 65 seconds"
@@ -18791,7 +23597,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "274 (+4% per level)"
+          "per_level": 0.04,
+          "value": 274.0
         },
         {
           "text": " damage. The trapped Hero cannot move or act and doesn't take damage from other sources."
@@ -18799,6 +23606,11 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "StitchesHookMasterHooker"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 16 seconds"
@@ -18841,6 +23653,20 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "StitchesVileCleaver"
+        ],
+        [
+          "StitchesPutrefaction"
+        ],
+        [
+          "StitchesChopChop"
+        ],
+        [
+          "StitchesGasBag"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 60 seconds"
@@ -18877,7 +23703,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "36 (+4% per level)"
+          "per_level": 0.04,
+          "value": 36.0
         },
         {
           "text": " damage over "
@@ -18901,6 +23728,23 @@ export const ABILITIES = {
   ],
   "Stukov": [
     {
+      "appended": [
+        [
+          "StukovOneGoodSpread"
+        ],
+        [
+          "StukovBioticArmor"
+        ],
+        [
+          "StukovSuperstrain"
+        ],
+        [
+          "StukovUniversalCarrier"
+        ],
+        [
+          "StukovTopOff"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 10 seconds"
@@ -18922,7 +23766,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "222 (+4% per level)"
+          "per_level": 0.04,
+          "value": 222.0
         },
         {
           "text": " Health over "
@@ -18951,6 +23796,17 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "StukovFetidTouch"
+        ],
+        [
+          "StukovWeightedPustuleReactiveBallistospores"
+        ],
+        [
+          "StukovLongPitch"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 10 seconds"
@@ -18972,7 +23828,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "20 (+4% per level)"
+          "per_level": 0.04,
+          "value": 20.0
         },
         {
           "text": " damage and Slowing by "
@@ -19000,7 +23857,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "88 (+4% per level)"
+          "per_level": 0.04,
+          "value": 88.0
         },
         {
           "text": " damage upon expiring or being removed."
@@ -19008,6 +23866,20 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "StukovLowBlow"
+        ],
+        [
+          "StukovGrowingInfestation"
+        ],
+        [
+          "StukovItHungers"
+        ],
+        [
+          "StukovVirulentReaction"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 10 seconds"
@@ -19029,7 +23901,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "136 (+4% per level)"
+          "per_level": 0.04,
+          "value": 136.0
         },
         {
           "text": " damage per second to non-Structure enemies and Silences them. Deals "
@@ -19044,6 +23917,11 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "StukovControlledChaos"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 60 seconds"
@@ -19079,7 +23957,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "62 (+4% per level)"
+          "per_level": 0.04,
+          "value": 62.0
         },
         {
           "text": " damage to enemies hit and knocking them away. Each swipe is larger than the previous."
@@ -19087,6 +23966,23 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "StukovPoppinPustules"
+        ],
+        [
+          "StukovVigorousReuptake"
+        ],
+        [
+          "StukovTargetedExcision"
+        ],
+        [
+          "StukovPoxPopuli"
+        ],
+        [
+          "StukovBioExplosionSwitch"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 16 seconds"
@@ -19102,14 +23998,16 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "435 (+4% per level)"
+          "per_level": 0.04,
+          "value": 435.0
         },
         {
           "text": " Health, and each Weighted Pustule does "
         },
         {
           "color": "bfd4fd",
-          "text": "100 (+4% per level)"
+          "per_level": 0.04,
+          "value": 100.0
         },
         {
           "text": " damage and Slows its target by "
@@ -19131,6 +24029,11 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "StukovPushComesToShove"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 20 seconds"
@@ -19152,7 +24055,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "190 (+4% per level)"
+          "per_level": 0.04,
+          "value": 190.0
         },
         {
           "text": " damage and Stunning them for "
@@ -19176,6 +24080,20 @@ export const ABILITIES = {
   ],
   "Sylvanas": [
     {
+      "appended": [
+        [
+          "SylvanasTalentMightOfTheBansheeQueen"
+        ],
+        [
+          "SylvanasTalentWitheringFireBarbedShot"
+        ],
+        [
+          "SylvanasTalentWitheringFireEvasiveFire"
+        ],
+        [
+          "SylvanasTalentWitheringBarrage"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 8 seconds"
@@ -19211,7 +24129,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "39 (+4% per level)"
+          "per_level": 0.04,
+          "value": 39.0
         },
         {
           "text": " damage, prioritizing Heroes. Cooldown is reset on getting a Takedown."
@@ -19219,6 +24138,20 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "SylvanasUnrelentingTorment"
+        ],
+        [
+          "SylvanasTalentUnstablePoison"
+        ],
+        [
+          "SylvanasTalentLostSoul"
+        ],
+        [
+          "SylvanasTalentColdEmbrace"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 11 seconds"
@@ -19240,14 +24173,16 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "30 (+4% per level)"
+          "per_level": 0.04,
+          "value": 30.0
         },
         {
           "text": " damage and an additional "
         },
         {
           "color": "bfd4fd",
-          "text": "150 (+4% per level)"
+          "per_level": 0.04,
+          "value": 150.0
         },
         {
           "text": " damage over "
@@ -19262,6 +24197,14 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "SylvanasTalentFesteringWounds"
+        ],
+        [
+          "SylvanasTalentWindrunnerHauntingWave"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 11 seconds"
@@ -19283,7 +24226,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "114 (+4% per level)"
+          "per_level": 0.04,
+          "value": 114.0
         },
         {
           "text": " damage to all targets. Reactivate to teleport to the banshees' location."
@@ -19291,6 +24235,11 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "SylvanasWailingArrowDeafeningBlast"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 90 seconds"
@@ -19312,7 +24261,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "228 (+4% per level)"
+          "per_level": 0.04,
+          "value": 228.0
         },
         {
           "text": " damage and Silence enemies in an area for "
@@ -19356,6 +24306,23 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "SylvanasTalentOverwhelmingAffliction"
+        ],
+        [
+          "SylvanasTalentMercenaryQueen"
+        ],
+        [
+          "SylvanasHauntingArrows"
+        ],
+        [
+          "SylvanasTalentRemorseless"
+        ],
+        [
+          "SylvanasTalentLifeDrain"
+        ]
+      ],
       "icon": "storm_ui_icon_sylvanas_blackarrows",
       "id": "SylvanasBlackArrows",
       "key": "D",
@@ -19467,6 +24434,11 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "SylvanasDarkLadysCall"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 40 seconds"
@@ -19519,6 +24491,23 @@ export const ABILITIES = {
   ],
   "Tassadar": [
     {
+      "appended": [
+        [
+          "TassadarStaticCharge"
+        ],
+        [
+          "TassadarInduction"
+        ],
+        [
+          "TassadarBeamAlignment"
+        ],
+        [
+          "TassadarPsionicEcho"
+        ],
+        [
+          "TassadarThermalLance"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 7 seconds"
@@ -19540,7 +24529,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "280 (+4% per level)"
+          "per_level": 0.04,
+          "value": 280.0
         },
         {
           "text": " damage and Slowing enemies in a line by "
@@ -19562,6 +24552,20 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "TassadarPsionicStormPsiInfusion"
+        ],
+        [
+          "TassadarPsionicEcho"
+        ],
+        [
+          "TassadarFeedback"
+        ],
+        [
+          "TassadarPsychicShock"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 8 seconds"
@@ -19590,7 +24594,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "38 (+4% per level)"
+          "per_level": 0.04,
+          "value": 38.0
         },
         {
           "text": " damage every "
@@ -19619,6 +24624,14 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "TassadarElectricFence"
+        ],
+        [
+          "TassadarMasteryForceBarrier"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 18 seconds"
@@ -19655,6 +24668,11 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "TassadarMasteryTwilightArchon"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 90 seconds"
@@ -19670,6 +24688,7 @@ export const ABILITIES = {
       "id": "TassadarArchon",
       "key": "R",
       "name": "Archon",
+      "passive": true,
       "text": [
         {
           "text": "Tassadar transforms into an Archon, gaining a Shield equal to "
@@ -19697,14 +24716,16 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "140 (+4% per level)"
+          "per_level": 0.04,
+          "value": 140.0
         },
         {
           "text": " damage to the target and splashes "
         },
         {
           "color": "bfd4fd",
-          "text": "70 (+4% per level)"
+          "per_level": 0.04,
+          "value": 70.0
         },
         {
           "text": " damage to nearby enemies. Heroes hit have their Spell Armor reduced by "
@@ -19726,6 +24747,11 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "TassadarKugelblitz"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 60 seconds"
@@ -19754,7 +24780,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "310 (+4% per level)"
+          "per_level": 0.04,
+          "value": 310.0
         },
         {
           "text": " damage and Stuns the target for "
@@ -19769,6 +24796,17 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "TassadarKhaydarinAmulet"
+        ],
+        [
+          "TassadarPlasmaShield"
+        ],
+        [
+          "TassadarArcDischarge"
+        ]
+      ],
       "icon": "storm_ui_icon_tassadar_rework_trait",
       "id": "TassadarResonanceBeam",
       "key": "D",
@@ -19817,6 +24855,20 @@ export const ABILITIES = {
   ],
   "Thrall": [
     {
+      "appended": [
+        [
+          "ThrallEchooftheElements"
+        ],
+        [
+          "ThrallCrashLightning"
+        ],
+        [
+          "ThrallMasteryRollingThunder"
+        ],
+        [
+          "ThrallThunderstorm"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 7 seconds"
@@ -19838,7 +24890,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "170 (+4% per level)"
+          "per_level": 0.04,
+          "value": 170.0
         },
         {
           "text": " damage. The lightning then bounces "
@@ -19852,7 +24905,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "85 (+4% per level)"
+          "per_level": 0.04,
+          "value": 85.0
         },
         {
           "text": " damage to each enemy hit."
@@ -19860,6 +24914,17 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "ThrallFeralResilience"
+        ],
+        [
+          "ThrallFrostwolfPack"
+        ],
+        [
+          "ThrallAlphaWolf"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 10 seconds"
@@ -19881,7 +24946,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "153 (+4% per level)"
+          "per_level": 0.04,
+          "value": 153.0
         },
         {
           "text": " damage to enemies in its path and Roots Heroes hit for "
@@ -19903,6 +24969,17 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "ThrallMaelstromWeapon"
+        ],
+        [
+          "ThrallMasteryGraceOfAir"
+        ],
+        [
+          "ThrallMasteryTempestFury"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 12 seconds"
@@ -19953,6 +25030,11 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "ThrallMasteryWorldbreaker"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 70 seconds"
@@ -19981,7 +25063,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "290 (+4% per level)"
+          "per_level": 0.04,
+          "value": 290.0
         },
         {
           "text": " damage and shoving enemies to the side, Stunning them for "
@@ -19996,6 +25079,11 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "ThrallMasteryEarthenShields"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 100 seconds"
@@ -20045,7 +25133,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "50 (+4% per level)"
+          "per_level": 0.04,
+          "value": 50.0
         },
         {
           "text": " damage to enemy Heroes. Does "
@@ -20060,6 +25149,14 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "ThrallMasteryManaTide"
+        ],
+        [
+          "ThrallMasteryFrostwolfsGrace"
+        ]
+      ],
       "icon": "storm_ui_icon_thrall_frostwolfresilience",
       "id": "ThrallFrostwolfResilience",
       "key": "D",
@@ -20084,7 +25181,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "240 (+4% per level)"
+          "per_level": 0.04,
+          "value": 240.0
         },
         {
           "text": " Health."
@@ -20094,6 +25192,26 @@ export const ABILITIES = {
   ],
   "Tinker": [
     {
+      "appended": [
+        [
+          "GazloweRockItSockIt"
+        ],
+        [
+          "TinkerMasteryGoblinFusion"
+        ],
+        [
+          "GazloweRockItTurretPositiveReinforcement"
+        ],
+        [
+          "GazloweRockItTurretSuperiorSchematics"
+        ],
+        [
+          "GazloweRockItTurretOverchargedCapacitors"
+        ],
+        [
+          "TinkerItsRainingScrap"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 0.5 seconds"
@@ -20115,7 +25233,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "43 (+4% per level)"
+          "per_level": 0.04,
+          "value": 43.0
         },
         {
           "text": " damage. Loses Health over "
@@ -20130,6 +25249,23 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "GazloweHyperfocusCoils"
+        ],
+        [
+          "TinkerMasteryGoblinFusion"
+        ],
+        [
+          "GazloweOverload"
+        ],
+        [
+          "GazloweMasterBlaster"
+        ],
+        [
+          "GazloweDethLazorFirinMahLazorz"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 8 seconds"
@@ -20152,7 +25288,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "175 (+4% per level)"
+          "per_level": 0.04,
+          "value": 175.0
         },
         {
           "text": " damage to enemies in a line. Heal for "
@@ -20174,6 +25311,23 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "GazloweXplodiumChargeRocketBoots"
+        ],
+        [
+          "GazloweHyperfocusCoils"
+        ],
+        [
+          "GazloweMasterBlaster"
+        ],
+        [
+          "GazloweXplodiumChargeArkReaktor"
+        ],
+        [
+          "GazloweXplodiumChargeBombToss"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 12 seconds"
@@ -20189,7 +25343,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "142 (+4% per level)"
+          "per_level": 0.04,
+          "value": 142.0
         },
         {
           "text": " damage to enemies within the target area after "
@@ -20211,6 +25366,11 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "TinkerMasteryMechaLord"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 40 seconds"
@@ -20240,7 +25400,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "100 (+4% per level)"
+          "per_level": 0.04,
+          "value": 100.0
         },
         {
           "text": " bonus damage over "
@@ -20262,6 +25423,11 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "TinkerMasteryMiniatureBlackHole"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 60 seconds"
@@ -20284,7 +25450,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "220 (+4% per level)"
+          "per_level": 0.04,
+          "value": 220.0
         },
         {
           "text": " damage and Stunning them for "
@@ -20313,6 +25480,17 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "GazloweOneManWreckingCrew"
+        ],
+        [
+          "GazloweBigGameHunter"
+        ],
+        [
+          "GazloweOverklock"
+        ]
+      ],
       "icon": "storm_ui_icon_gazlowe_salvager",
       "id": "GazloweReduceReuseRecycleTrait",
       "key": "D",
@@ -20347,6 +25525,17 @@ export const ABILITIES = {
   ],
   "Tracer": [
     {
+      "appended": [
+        [
+          "TracerJumper"
+        ],
+        [
+          "TracerUntouchable"
+        ],
+        [
+          "TracerChronoTriggers"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Charge Cooldown: 9 seconds"
@@ -20370,6 +25559,20 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "TracerOneTwoPunch"
+        ],
+        [
+          "TracerBulletSprayMelee"
+        ],
+        [
+          "TracerHeavyHanded"
+        ],
+        [
+          "TracerGetStuffedMelee"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 8 seconds"
@@ -20385,7 +25588,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "220 (+4% per level)"
+          "per_level": 0.04,
+          "value": 220.0
         },
         {
           "text": " damage to a nearby enemy, prioritizing Heroes. Gain "
@@ -20407,6 +25611,17 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "TracerPartingGift"
+        ],
+        [
+          "TracerTelefrag"
+        ],
+        [
+          "TracerTotalRecallRecall"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 20 seconds"
@@ -20437,6 +25652,26 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "TracerTracerRounds"
+        ],
+        [
+          "TracerLeechingRounds"
+        ],
+        [
+          "TracerSleightofHand"
+        ],
+        [
+          "TracerFocusFire"
+        ],
+        [
+          "TracerLockedandLoaded"
+        ],
+        [
+          "TracerRicochetHeroWeapon"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 1 second"
@@ -20474,6 +25709,23 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "TracerPulseGenerator"
+        ],
+        [
+          "TracerStickyBomb"
+        ],
+        [
+          "TracerQuantumSpike"
+        ],
+        [
+          "TracerPulseRounds"
+        ],
+        [
+          "TracerCompositionBPulseBomb"
+        ]
+      ],
       "icon": "storm_ui_icon_tracer_pulsebomb",
       "id": "TracerPulseBomb",
       "key": "R",
@@ -20491,14 +25743,16 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "298 (+6% per level)"
+          "per_level": 0.06,
+          "value": 298.0
         },
         {
           "text": " damage to them and "
         },
         {
           "color": "bfd4fd",
-          "text": "149 (+6% per level)"
+          "per_level": 0.06,
+          "value": 149.0
         },
         {
           "text": " damage to other nearby enemies.\n\nThis ability is slowly charged over time by dealing damage to enemies with Basic Attacks and Melee."
@@ -20508,6 +25762,17 @@ export const ABILITIES = {
   ],
   "Tychus": [
     {
+      "appended": [
+        [
+          "TychusMasterySprayNPray"
+        ],
+        [
+          "TychusMasteryOverkillArmorPiercingRounds"
+        ],
+        [
+          "TychusCanDoThisAllDayOverkillTalent"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 12 seconds"
@@ -20529,14 +25794,16 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "552 (+4% per level)"
+          "per_level": 0.04,
+          "value": 552.0
         },
         {
           "text": " damage to the target and "
         },
         {
           "color": "bfd4fd",
-          "text": "276 (+4% per level)"
+          "per_level": 0.04,
+          "value": 276.0
         },
         {
           "text": " damage to nearby targets over "
@@ -20551,6 +25818,17 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "TychusMasteryQuarterback"
+        ],
+        [
+          "TychusMeltingPoint"
+        ],
+        [
+          "TychusMasteryFragGrenadeTitanGrenade"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 10 seconds"
@@ -20572,7 +25850,12 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "256 (+4% per level) "
+          "per_level": 0.04,
+          "value": 256.0
+        },
+        {
+          "color": "bfd4fd",
+          "text": " "
         },
         {
           "text": "damage, knocking enemies away."
@@ -20580,6 +25863,14 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "TychusMasteryRunandGunDash"
+        ],
+        [
+          "TychusRunAndGunBobAndWeave"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 10 Seconds"
@@ -20602,6 +25893,11 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "TychusMasteryOdinBigRedButton"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 100 seconds"
@@ -20645,6 +25941,11 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "TychusMasteryDrakkenLaserFocusingDiodes"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 100 seconds"
@@ -20666,7 +25967,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "142 (+4% per level)"
+          "per_level": 0.04,
+          "value": 142.0
         },
         {
           "text": " damage every second. Reactivate to assign a new target. Loses Health over "
@@ -20681,6 +25983,29 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "TychusPressTheAdvantage"
+        ],
+        [
+          "TychusInTheRhythm"
+        ],
+        [
+          "TychusTheBiggerTheyAre"
+        ],
+        [
+          "TychusMasterAssassin"
+        ],
+        [
+          "TychusCombatTactician"
+        ],
+        [
+          "TychusThatsTheStuff"
+        ],
+        [
+          "TychusSizzlinAttacks"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 12 seconds"
@@ -20713,6 +26038,26 @@ export const ABILITIES = {
   ],
   "Tyrael": [
     {
+      "appended": [
+        [
+          "TyraelStalwartAngel"
+        ],
+        [
+          "TyraelBurningHalo"
+        ],
+        [
+          "TyraelMasteryElDruinsMightSwordOfJustice"
+        ],
+        [
+          "TyraelMasteryHolyGround"
+        ],
+        [
+          "TyraelElDruinsMightBoundByLaw"
+        ],
+        [
+          "TyraelHoradricReforging"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 12 seconds"
@@ -20734,7 +26079,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "110 (+4% per level)"
+          "per_level": 0.04,
+          "value": 110.0
         },
         {
           "text": " damage to nearby enemies and Slowing them by "
@@ -20763,6 +26109,20 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "TyraelSalvation"
+        ],
+        [
+          "TyraelJusticeForAll"
+        ],
+        [
+          "TyraelMasteryRighteousnessReciprocate"
+        ],
+        [
+          "TyraelMasteryLawAndOrder"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 9 seconds"
@@ -20784,7 +26144,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "0"
+          "per_level": 0.04,
+          "value": 0.0
         },
         {
           "text": " damage and nearby allied Heroes and Minions for "
@@ -20806,6 +26167,23 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "TyraelDivineVigor"
+        ],
+        [
+          "TyraelMasteryPurgeEvil"
+        ],
+        [
+          "TyraelMasterySwiftRetribution"
+        ],
+        [
+          "TyraelMasteryLawAndOrder"
+        ],
+        [
+          "TyraelSmiteTheWicked"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 6 seconds"
@@ -20827,7 +26205,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "150 (+4% per level)"
+          "per_level": 0.04,
+          "value": 150.0
         },
         {
           "text": " damage. For the next "
@@ -20856,6 +26235,11 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "TyraelMasteryJudgmentAngelofJustice"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 70 seconds"
@@ -20884,7 +26268,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "150 (+4% per level)"
+          "per_level": 0.04,
+          "value": 150.0
         },
         {
           "text": " damage and Stunning them for "
@@ -20898,7 +26283,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "75 (+4% per level)"
+          "per_level": 0.04,
+          "value": 75.0
         },
         {
           "text": " damage."
@@ -20906,6 +26292,11 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "TyraelMasterySanctificationHolyArena"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 85 seconds"
@@ -20942,6 +26333,11 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "TyraelAspectofJustice"
+        ]
+      ],
       "icon": "storm_ui_icon_tyrael_archangelswrath",
       "id": "TyraelArchangelsWrath",
       "key": "D",
@@ -20966,7 +26362,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "450 (+4% per level)"
+          "per_level": 0.04,
+          "value": 450.0
         },
         {
           "text": " damage and reducing Tyrael's death timer by "
@@ -20997,6 +26394,23 @@ export const ABILITIES = {
   ],
   "Tyrande": [
     {
+      "appended": [
+        [
+          "TyrandeLightOfEluneEverlastingLight"
+        ],
+        [
+          "TyrandeMoonlitArrows"
+        ],
+        [
+          "TyrandeKaldoreiResistance"
+        ],
+        [
+          "TyrandeMasteryLightofEluneQuickeningBlessing"
+        ],
+        [
+          "TyrandeCelestialAttunement"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Charge Cooldown: 16 seconds"
@@ -21018,7 +26432,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "270 (+4% per level)"
+          "per_level": 0.04,
+          "value": 270.0
         },
         {
           "text": ". Light of Elune's cooldown is reduced by "
@@ -21040,6 +26455,20 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "TyrandeRanger"
+        ],
+        [
+          "TyrandeHarshMoonlight"
+        ],
+        [
+          "TyrandeEmpower"
+        ],
+        [
+          "TyrandeCommanderofSentinels"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 15 seconds"
@@ -21061,7 +26490,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "120 (+4% per level)"
+          "per_level": 0.04,
+          "value": 120.0
         },
         {
           "text": " damage to the first Hero hit, and revealing them for "
@@ -21104,7 +26534,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "150 (+4% per level)"
+          "per_level": 0.04,
+          "value": 150.0
         },
         {
           "text": " damage and Stun enemies in the target area for "
@@ -21229,6 +26660,11 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "TyrandeEyesOfTheHuntress"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 90 seconds"
@@ -21257,7 +26693,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "380 (+4% per level)"
+          "per_level": 0.04,
+          "value": 380.0
         },
         {
           "text": " Health over "
@@ -21279,6 +26716,11 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "TyrandeMasteryStarfallCelestialWrath"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 80 seconds"
@@ -21300,7 +26742,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "92 (+4% per level)"
+          "per_level": 0.04,
+          "value": 92.0
         },
         {
           "text": " damage per second and Slow enemies by "
@@ -21322,6 +26765,26 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "TyrandeTrueshotAura"
+        ],
+        [
+          "TyrandeMarkofMending"
+        ],
+        [
+          "TyrandeHuntressFury"
+        ],
+        [
+          "TyrandeRangersMark"
+        ],
+        [
+          "TyrandeDarnassianArchery"
+        ],
+        [
+          "TyrandeIcebladeArrows"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 20 seconds"
@@ -21368,6 +26831,20 @@ export const ABILITIES = {
   ],
   "Uther": [
     {
+      "appended": [
+        [
+          "UtherHolyLightSilverTouch"
+        ],
+        [
+          "UtherEternalDevotionArmorOfFaith"
+        ],
+        [
+          "UtherMasteryBlessedChampion"
+        ],
+        [
+          "UtherBeaconOfLight"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 12 seconds"
@@ -21389,14 +26866,16 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "362 (+4% per level)"
+          "per_level": 0.04,
+          "value": 362.0
         },
         {
           "text": " Health. When used on a target other than Uther, also heal Uther for "
         },
         {
           "color": "bfd4fd",
-          "text": "181 (+4% per level)"
+          "per_level": 0.04,
+          "value": 181.0
         },
         {
           "text": " Health."
@@ -21404,6 +26883,14 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "UtherMasteryWaveofLightHolyRadiance"
+        ],
+        [
+          "UtherHolyRadianceTyrsDeliverance"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 10 seconds"
@@ -21425,14 +26912,16 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "194 (+4% per level)"
+          "per_level": 0.04,
+          "value": 194.0
         },
         {
           "text": " Health, dealing "
         },
         {
           "color": "bfd4fd",
-          "text": "177 (+4% per level)"
+          "per_level": 0.04,
+          "value": 177.0
         },
         {
           "text": " damage to enemies."
@@ -21440,6 +26929,17 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "UtherCombatStyleHammerOfTheLightbringer"
+        ],
+        [
+          "UtherHammerOfJusticePursuitOfJustice"
+        ],
+        [
+          "UtherHammerOfJusticeWellMet"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 10 seconds"
@@ -21461,7 +26961,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "109 (+4% per level)"
+          "per_level": 0.04,
+          "value": 109.0
         },
         {
           "text": " damage and Stun the target for "
@@ -21476,6 +26977,11 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "UtherMasteryBulwarkOfLightDivineShield"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 90 seconds"
@@ -21512,6 +27018,11 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "UtherMasteryDivineHurricaneDivineStorm"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 80 seconds"
@@ -21533,7 +27044,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "170"
+          "per_level": 0.04,
+          "value": 170.0
         },
         {
           "text": " damage and Stun nearby enemies for "
@@ -21552,6 +27064,7 @@ export const ABILITIES = {
       "id": "UtherDevotionEternalVanguardShop",
       "key": "D",
       "name": "Devotion",
+      "passive": true,
       "text": [
         {
           "text": "Uther's Basic Abilities grant "
@@ -21593,7 +27106,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "230 (+4% per level)"
+          "per_level": 0.04,
+          "value": 230.0
         },
         {
           "text": "."
@@ -21603,6 +27117,17 @@ export const ABILITIES = {
   ],
   "Valeera": [
     {
+      "appended": [
+        [
+          "ValeeraSinisterStrikeRelentlessStrikes"
+        ],
+        [
+          "ValeeraSinisterStrikeMutilate"
+        ],
+        [
+          "ValeeraSinisterStrikeSealFate"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 5 seconds"
@@ -21624,7 +27149,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "110 (+4% per level)"
+          "per_level": 0.04,
+          "value": 110.0
         },
         {
           "text": " damage. If Sinister Strike hits a Hero, Valeera stops dashing immediately and the cooldown is reduced to "
@@ -21653,6 +27179,11 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "ValeeraBladeFlurryFatalFinesse"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 4 seconds"
@@ -21674,7 +27205,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "130 (+4% per level)"
+          "per_level": 0.04,
+          "value": 130.0
         },
         {
           "text": " damage in an area around Valeera. \n\n"
@@ -21696,6 +27228,11 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "ValeeraEviscerateSliceAndDice"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 1 second\nConsumes all Combo Points"
@@ -21731,7 +27268,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "85 (+4% per level)"
+          "per_level": 0.04,
+          "value": 85.0
         },
         {
           "text": "\n"
@@ -21745,7 +27283,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "170 (+4% per level)"
+          "per_level": 0.04,
+          "value": 170.0
         },
         {
           "text": "\n"
@@ -21759,7 +27298,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "255 (+4% per level)"
+          "per_level": 0.04,
+          "value": 255.0
         },
         {
           "text": "\n\n"
@@ -21774,6 +27314,11 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "ValeeraSmokeBombAdrenalineRush"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 60 seconds"
@@ -21811,6 +27356,11 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "ValeeraCloakOfShadowsEnvelopingShadows"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 15 seconds"
@@ -21848,6 +27398,17 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "ValeeraVanishSubtlety"
+        ],
+        [
+          "ValeeraVanishInitiative"
+        ],
+        [
+          "ValeeraVanishElusiveness"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 8 seconds"
@@ -21901,6 +27462,14 @@ export const ABILITIES = {
   ],
   "Varian": [
     {
+      "appended": [
+        [
+          "VarianLionsFangLionsMawQuest"
+        ],
+        [
+          "VarianLionsFangLionheart"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 8 seconds"
@@ -21922,7 +27491,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "150 (+4% per level)"
+          "per_level": 0.04,
+          "value": 150.0
         },
         {
           "text": " damage and Slowing enemies by "
@@ -21943,14 +27513,16 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "35 (+4% per level)"
+          "per_level": 0.04,
+          "value": 35.0
         },
         {
           "text": ", increased to "
         },
         {
           "color": "bfd4fd",
-          "text": "140 (+4% per level)"
+          "per_level": 0.04,
+          "value": 140.0
         },
         {
           "text": " against Heroes."
@@ -21958,6 +27530,14 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "VarianParryOverpower"
+        ],
+        [
+          "VarianParryShieldWall"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Charge Cooldown: 10 seconds"
@@ -22001,6 +27581,14 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "VarianChargeWarbringer"
+        ],
+        [
+          "VarianChargeJuggernaut"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 12 seconds"
@@ -22022,7 +27610,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "50 (+4% per level)"
+          "per_level": 0.04,
+          "value": 50.0
         },
         {
           "text": " damage and Slowing them by "
@@ -22044,6 +27633,11 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "VarianTauntVigilance"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 16 seconds"
@@ -22087,6 +27681,11 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "VarianColossusSmashMasterAtArms"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 20 seconds"
@@ -22108,7 +27707,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "185 (+4% per level)"
+          "per_level": 0.04,
+          "value": 185.0
         },
         {
           "text": " damage and lowering their Armor by "
@@ -22165,6 +27765,14 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "VarianHighKingsQuestQuest"
+        ],
+        [
+          "VarianMortalStrike"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 18 seconds"
@@ -22187,7 +27795,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "125 (+4% per level)"
+          "per_level": 0.04,
+          "value": 125.0
         },
         {
           "text": " bonus Spell Damage. Basic Attacks reduce this cooldown by "
@@ -22202,10 +27811,16 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "VarianTwinBladesOfFuryFrenzy"
+        ]
+      ],
       "icon": "storm_ui_icon_varian_twinbladesoffury",
       "id": "VarianTwinBladesOfFury",
       "key": "R",
       "name": "Twin Blades of Fury",
+      "passive": true,
       "text": [
         {
           "text": "Basic Attacks reduce Heroic Strike's cooldown by an additional "
@@ -22264,6 +27879,14 @@ export const ABILITIES = {
   ],
   "Whitemane": [
     {
+      "appended": [
+        [
+          "WhitemaneZealIndulgence"
+        ],
+        [
+          "WhitemaneZealScarletWrath"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 40 seconds"
@@ -22329,6 +27952,23 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "WhitemaneDesperatePleaUnwaveringFaith"
+        ],
+        [
+          "WhitemaneDesperatePleaMartyrdom"
+        ],
+        [
+          "WhitemaneDesperatePleaZealousSpirit"
+        ],
+        [
+          "WhitemaneDesperatePleaRadiance"
+        ],
+        [
+          "WhitemaneGuidingLight"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 0.5 seconds"
@@ -22350,7 +27990,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "140 (+4% per level)"
+          "per_level": 0.04,
+          "value": 140.0
         },
         {
           "text": " and gain "
@@ -22404,6 +28045,17 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "WhitemaneZealPityTheFrail"
+        ],
+        [
+          "WhitemaneInquisitionSubjugation"
+        ],
+        [
+          "WhitemaneInquisitionSharedPunishment"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 12 seconds"
@@ -22426,7 +28078,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "50 (+4% per level)"
+          "per_level": 0.04,
+          "value": 50.0
         },
         {
           "text": " damage every "
@@ -22455,6 +28108,23 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "WhitemaneSearingLashRighteousFlame"
+        ],
+        [
+          "WhitemaneInquisitorsPrayer"
+        ],
+        [
+          "WhitemaneSearingLashLashingOut"
+        ],
+        [
+          "WhitemaneSaintlyGreatstaff"
+        ],
+        [
+          "WhitemaneSearingLashHarshDiscipline"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 6 seconds"
@@ -22477,7 +28147,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "82 (+4% per level)"
+          "per_level": 0.04,
+          "value": 82.0
         },
         {
           "text": " damage.\n\nIf the first strike hits an enemy Hero, a second strike will occur after a short delay."
@@ -22543,6 +28214,11 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "WhitemaneScarletAegisScarletCrusade"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 60 seconds"
@@ -22558,7 +28234,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "300 (+4% per level)"
+          "per_level": 0.04,
+          "value": 300.0
         },
         {
           "text": " and granting them "
@@ -22580,6 +28257,11 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "WhitemaneDivineReckoningJudgmentDay"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 75 seconds"
@@ -22609,7 +28291,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "50 (+4% per level)"
+          "per_level": 0.04,
+          "value": 50.0
         },
         {
           "text": " damage every "
@@ -22645,7 +28328,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "329 (+4% per level)"
+          "per_level": 0.04,
+          "value": 329.0
         },
         {
           "text": " over "
@@ -22667,6 +28351,14 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "WhitemaneZealIndulgence"
+        ],
+        [
+          "WhitemaneZealScarletWrath"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 40 seconds"
@@ -22706,6 +28398,20 @@ export const ABILITIES = {
   ],
   "WitchDoctor": [
     {
+      "appended": [
+        [
+          "WitchDoctorWidowmakers"
+        ],
+        [
+          "WitchDoctorHexedCrawlers"
+        ],
+        [
+          "WitchDoctorSpiritofArachyr"
+        ],
+        [
+          "WitchDoctorSpiderColony"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 8 seconds"
@@ -22727,7 +28433,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "50 (+4% per level)"
+          "per_level": 0.04,
+          "value": 50.0
         },
         {
           "text": " damage. If it hits at least one enemy, create "
@@ -22741,7 +28448,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "38 (+4% per level)"
+          "per_level": 0.04,
+          "value": 38.0
         },
         {
           "text": " damage. Spiders last for "
@@ -22756,6 +28464,14 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "WitchDoctorRingOfPoison"
+        ],
+        [
+          "WitchDoctorDeadRush"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 14 seconds"
@@ -22784,7 +28500,12 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "28 (+4% per level) "
+          "per_level": 0.04,
+          "value": 28.0
+        },
+        {
+          "color": "bfd4fd",
+          "text": " "
         },
         {
           "text": "damage and last for "
@@ -22799,6 +28520,17 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "WitchDoctorPandemic"
+        ],
+        [
+          "WitchDoctorToadsofHugeness"
+        ],
+        [
+          "WitchDoctorGuardianToads"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Charge Cooldown: 8 seconds"
@@ -22827,7 +28559,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "126 (+4% per level)"
+          "per_level": 0.04,
+          "value": 126.0
         },
         {
           "text": " damage over "
@@ -22849,6 +28582,11 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "WitchDoctorHumongoid"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 70 seconds"
@@ -22877,21 +28615,24 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "100 (+4% per level)"
+          "per_level": 0.04,
+          "value": 100.0
         },
         {
           "text": " damage when summoned, attacks for "
         },
         {
           "color": "bfd4fd",
-          "text": "140 (+4% per level)"
+          "per_level": 0.04,
+          "value": 140.0
         },
         {
           "text": " damage, and can be ordered to stomp nearby enemies. The Gargantuan's Stomp deals "
         },
         {
           "color": "bfd4fd",
-          "text": "240 (+4% per level)"
+          "per_level": 0.04,
+          "value": 240.0
         },
         {
           "text": " damage and Slows by "
@@ -22913,6 +28654,11 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "WitchDoctorAnnihilatingSpirits"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 90 seconds"
@@ -22934,7 +28680,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "230 (+4% per level)"
+          "per_level": 0.04,
+          "value": 230.0
         },
         {
           "text": " damage per second. Cannot move while channeling. Lasts for "
@@ -22949,17 +28696,33 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "WitchDoctorThingOfTheDeep"
+        ],
+        [
+          "WitchDoctorBigVoodoo"
+        ],
+        [
+          "WitchDoctorBloodRitual"
+        ],
+        [
+          "WitchDoctorVileInfection"
+        ]
+      ],
       "icon": "storm_ui_icon_nazeebo_voodooritual",
       "id": "WitchDoctorVoodooRitualTrait",
       "key": "D",
       "name": "Voodoo Ritual",
+      "passive": true,
       "text": [
         {
           "text": "Nazeebo's Basic Attacks and Abilities poison Non-Heroic enemies, causing them to take "
         },
         {
           "color": "bfd4fd",
-          "text": "66 (+4% per level)"
+          "per_level": 0.04,
+          "value": 66.0
         },
         {
           "text": " additional damage over "
@@ -22997,6 +28760,23 @@ export const ABILITIES = {
   ],
   "Wizard": [
     {
+      "appended": [
+        [
+          "WizardForceArmor"
+        ],
+        [
+          "WizardMagicMissilesChargedBlast"
+        ],
+        [
+          "WizardMagicMissilesSeeker"
+        ],
+        [
+          "WizardMagicMissilesMirrorball"
+        ],
+        [
+          "WizardFireflies"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 3 seconds"
@@ -23018,7 +28798,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "147 (+3.5% per level)"
+          "per_level": 0.035,
+          "value": 147.0
         },
         {
           "text": " damage to the first enemy hit. These missiles do "
@@ -23033,6 +28814,17 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "WizardArcaneOrbTriumvirate"
+        ],
+        [
+          "WizardArcaneOrbZeisVengeance"
+        ],
+        [
+          "WizardArcaneOrbArcaneOrbit"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 8 seconds"
@@ -23054,14 +28846,16 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "135 (+3% per level)"
+          "per_level": 0.03,
+          "value": 135.0
         },
         {
           "text": " damage to the first enemy hit. Damage is increased the further it travels, up to "
         },
         {
           "color": "bfd4fd",
-          "text": "270 (+3% per level)"
+          "per_level": 0.03,
+          "value": 270.0
         },
         {
           "text": " more damage."
@@ -23069,6 +28863,20 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "WizardAetherWalker"
+        ],
+        [
+          "WizardTeleportCalamity"
+        ],
+        [
+          "WizardTeleportIllusionist"
+        ],
+        [
+          "WizardTeleportDiamondSkin"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 5 seconds"
@@ -23091,6 +28899,11 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "WizardDisintegrateTemporalFlux"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 20 seconds"
@@ -23112,7 +28925,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "480 (+5% per level)"
+          "per_level": 0.05,
+          "value": 480.0
         },
         {
           "text": " damage over "
@@ -23127,6 +28941,11 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "WizardWaveOfForceRepulsion"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 30 seconds"
@@ -23148,7 +28967,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "160 (+5% per level)"
+          "per_level": 0.05,
+          "value": 160.0
         },
         {
           "text": " damage."
@@ -23156,10 +28976,28 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "WizardPowerHungry"
+        ],
+        [
+          "WizardDominance"
+        ],
+        [
+          "WizardCannoneer"
+        ],
+        [
+          "WizardGlassCannon"
+        ],
+        [
+          "WizardTalRashasElements"
+        ]
+      ],
       "icon": "storm_ui_icon_wizard_criticalmass",
       "id": "WizardTraitCriticalMass",
       "key": "D",
       "name": "Critical Mass",
+      "passive": true,
       "text": [
         {
           "text": "Getting a Takedown will refresh the cooldown on all of Li-Ming's Abilities."
@@ -23169,6 +29007,17 @@ export const ABILITIES = {
   ],
   "Xalatath": [
     {
+      "appended": [
+        [
+          "XalatathVoidAcolyte"
+        ],
+        [
+          "XalatathCrushingCascade"
+        ],
+        [
+          "XalatathFracturedReality"
+        ]
+      ],
       "cost": [
         {
           "color": "bfd4fd",
@@ -23199,7 +29048,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "72 (+4% per level)"
+          "per_level": 0.04,
+          "value": 72.0
         },
         {
           "text": " damage on impact.\n\n"
@@ -23301,6 +29151,23 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "XalatathToxicMark"
+        ],
+        [
+          "XalatathFrozenMark"
+        ],
+        [
+          "XalatathVoidAdept"
+        ],
+        [
+          "XalatathMarkedResilience"
+        ],
+        [
+          "XalatathDuelingOrbs"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 7 seconds"
@@ -23322,14 +29189,16 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "65 (+4% per level)"
+          "per_level": 0.04,
+          "value": 65.0
         },
         {
           "text": " damage to enemies hit, and an additional "
         },
         {
           "color": "bfd4fd",
-          "text": "130 (+4% per level)"
+          "per_level": 0.04,
+          "value": 130.0
         },
         {
           "text": " damage to enemies in the center.\n\nIf an enemy Hero or Structure is hit by the center, they are marked for "
@@ -23344,6 +29213,23 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "XalatathAnchoredCore"
+        ],
+        [
+          "XalatathDarkBarrier"
+        ],
+        [
+          "XalatathDarkHeartsProtection"
+        ],
+        [
+          "XalatathPullOfTheDarkHeart"
+        ],
+        [
+          "XalatathUnstableCore"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 15 seconds"
@@ -23365,7 +29251,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "50 (+4% per level)"
+          "per_level": 0.04,
+          "value": 50.0
         },
         {
           "text": " damage per second to nearby enemies and lasts "
@@ -23379,14 +29266,16 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "260 (+4% per level)"
+          "per_level": 0.04,
+          "value": 260.0
         },
         {
           "text": " damage to nearby enemies and "
         },
         {
           "color": "bfd4fd",
-          "text": "65 (+4% per level)"
+          "per_level": 0.04,
+          "value": 65.0
         },
         {
           "text": " more damage to the Marked target."
@@ -23394,6 +29283,26 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "XalatathCloakOfShadows"
+        ],
+        [
+          "XalatathVoidAcolyte"
+        ],
+        [
+          "XalatathVoidSummoner"
+        ],
+        [
+          "XalatathSilenceOfTheLamb"
+        ],
+        [
+          "XalatathPummelingStep"
+        ],
+        [
+          "XalatathParadoxLoop"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 15 seconds"
@@ -23430,6 +29339,11 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "XalatathOrbitalEruption"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 75 seconds"
@@ -23458,7 +29372,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "81 (+4% per level)"
+          "per_level": 0.04,
+          "value": 81.25
         },
         {
           "text": " damage and are Blinded for "
@@ -23472,21 +29387,24 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "320 (+4% per level)"
+          "per_level": 0.04,
+          "value": 320.0
         },
         {
           "text": " damage.\n\nCharging up this Ability increases its contact damage up to "
         },
         {
           "color": "bfd4fd",
-          "text": "146 (+4% per level)"
+          "per_level": 0.04,
+          "value": 146.25
         },
         {
           "text": " and its explosion damage up to "
         },
         {
           "color": "bfd4fd",
-          "text": "672 (+4% per level)"
+          "per_level": 0.04,
+          "value": 672.0
         },
         {
           "text": ".\n\n"
@@ -23498,6 +29416,11 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "XalatathRiftInvasion"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 75 seconds"
@@ -23547,13 +29470,30 @@ export const ABILITIES = {
         },
         {
           "color": "a7a7a7",
-          "text": "The Portal expires after 20 seconds.\nVoid Minions automatically choose a nearby lane to push.\nVoid Minion Basic Attacks deal 50 (+4% per level) damage per hit.\nVoid Minions lose Health over 12 seconds."
+          "text": "The Portal expires after 20 seconds.\nVoid Minions automatically choose a nearby lane to push.\nVoid Minion Basic Attacks deal "
+        },
+        {
+          "color": "a7a7a7",
+          "per_level": 0.04,
+          "value": 50.0
+        },
+        {
+          "color": "a7a7a7",
+          "text": " damage per hit.\nVoid Minions lose Health over 12 seconds."
         }
       ]
     }
   ],
   "Yrel": [
     {
+      "appended": [
+        [
+          "YrelVindicationLightOfKarabor"
+        ],
+        [
+          "YrelVindicationAldorPeacekeeper"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 6 seconds"
@@ -23575,28 +29515,32 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "48 (+4% per level)"
+          "per_level": 0.04,
+          "value": 48.00000000000001
         },
         {
           "text": " damage to nearby enemies and healing her for "
         },
         {
           "color": "bfd4fd",
-          "text": "111 (+4% per level)"
+          "per_level": 0.04,
+          "value": 111.00000000000001
         },
         {
           "text": ".Charging up this Ability increases its damage up to "
         },
         {
           "color": "bfd4fd",
-          "text": "160 (+4% per level)"
+          "per_level": 0.04,
+          "value": 160.0
         },
         {
           "text": ", and healing up to "
         },
         {
           "color": "bfd4fd",
-          "text": "370 (+4% per level)"
+          "per_level": 0.04,
+          "value": 370.0
         },
         {
           "text": "."
@@ -23604,6 +29548,14 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "YrelRighteousHammerRighteousMomentum"
+        ],
+        [
+          "YrelRighteousHammerTemplarsVerdict"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 6 seconds"
@@ -23625,14 +29577,16 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "42 (+4% per level)"
+          "per_level": 0.04,
+          "value": 42.00000000000001
         },
         {
           "text": " damage to enemies in front of her and knocking them away.Charging up this Ability increases its knockback distance, and damage up to "
         },
         {
           "color": "bfd4fd",
-          "text": "140 (+4% per level)"
+          "per_level": 0.04,
+          "value": 140.0
         },
         {
           "text": ". Enemies hit at maximum charge are Stunned for "
@@ -23647,6 +29601,17 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "YrelAvengingWrathAegisOfLight"
+        ],
+        [
+          "YrelAvengingWrathHolyAvenger"
+        ],
+        [
+          "YrelAvengingWrathRepentance"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 6 seconds"
@@ -23668,7 +29633,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "260 (+4% per level)"
+          "per_level": 0.04,
+          "value": 260.0
         },
         {
           "text": " damage to enemies in an area and Slowing them by "
@@ -23690,6 +29656,11 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "YrelArdentDefenderWordOfGlory"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 120 seconds"
@@ -23726,6 +29697,11 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "YrelSacredGroundHallowedGround"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 25 seconds"
@@ -23749,6 +29725,14 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "YrelDivinePurposeGiftOfTheNaaru"
+        ],
+        [
+          "YrelDivinePurposeDivineFavor"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 12 seconds"
@@ -23795,6 +29779,20 @@ export const ABILITIES = {
   ],
   "Zagara": [
     {
+      "appended": [
+        [
+          "ZagaraMasteryVolatileAcid"
+        ],
+        [
+          "ZagaraMasteryBanelingMassacre"
+        ],
+        [
+          "ZagaraViscousAcid"
+        ],
+        [
+          "ZagaraBroodmother"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Charge Cooldown: 4 seconds"
@@ -23823,7 +29821,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "80 (+4% per level)"
+          "per_level": 0.04,
+          "value": 80.0
         },
         {
           "text": " damage to enemies they hit.\n\nStores up to "
@@ -23838,6 +29837,20 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "ZagaraMasteryHydraliskTransfusion"
+        ],
+        [
+          "ZagaraMasteryCorrosiveSaliva"
+        ],
+        [
+          "ZagaraMasteryMutalisk"
+        ],
+        [
+          "ZagaraPackInstinct"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 16 seconds"
@@ -23859,7 +29872,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "71 (+5% per level)"
+          "per_level": 0.05,
+          "value": 71.0
         },
         {
           "text": " damage per second. The Hydralisk loses Health over "
@@ -23873,7 +29887,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "500 (+4.5% per level)"
+          "per_level": 0.045,
+          "value": 500.0
         },
         {
           "text": " Health."
@@ -23881,6 +29896,14 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "ZagaraMasteryCorpseFeeders"
+        ],
+        [
+          "ZagaraMasteryBileDrop"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 12 seconds"
@@ -23902,7 +29925,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "140 (+4% per level)"
+          "per_level": 0.04,
+          "value": 140.0
         },
         {
           "text": " damage. \n\nThe pod spawns "
@@ -23916,7 +29940,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "30 (+4% per level)"
+          "per_level": 0.04,
+          "value": 30.0
         },
         {
           "text": " damage per second and lose Health over "
@@ -23931,6 +29956,11 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "ZagaraMasteryTyrantMaw"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 80 seconds"
@@ -23959,7 +29989,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "94 (+4% per level)"
+          "per_level": 0.04,
+          "value": 94.0
         },
         {
           "text": " damage per second.\n\n"
@@ -23971,6 +30002,11 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "ZagaraMasteryEndlessCreep"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Charge Cooldown: 120 seconds"
@@ -24042,6 +30078,14 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "ZagaraMasteryProtectiveCoating"
+        ],
+        [
+          "ZagaraJaggedBarbsTalent"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Charge Cooldown: 18 seconds"
@@ -24088,6 +30132,20 @@ export const ABILITIES = {
   ],
   "Zarya": [
     {
+      "appended": [
+        [
+          "ZaryaParticleGrenadeDemolitionsExpertQuest"
+        ],
+        [
+          "ZaryaParticleGrenadePinpointAccuracy"
+        ],
+        [
+          "ZaryaDeepBurn"
+        ],
+        [
+          "ZaryaParticleGrenadeGrenadier"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Charge Cooldown: 8 seconds"
@@ -24103,7 +30161,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "80 (+4% per level)"
+          "per_level": 0.04,
+          "value": 80.0
         },
         {
           "text": " damage to enemies within the area. Deals "
@@ -24125,6 +30184,23 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "ZaryaDefensiveShielding"
+        ],
+        [
+          "ZaryaPersonalBarrierExplosiveBarrier"
+        ],
+        [
+          "ZaryaPersonalBarrierUnstoppableCompetitor"
+        ],
+        [
+          "ZaryaPersonalBarrierIAmTheStrongest"
+        ],
+        [
+          "ZaryaPersonalBarrierSpellBarrier"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 10 seconds"
@@ -24140,7 +30216,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "560 (+4% per level)"
+          "per_level": 0.04,
+          "value": 560.0
         },
         {
           "text": " damage for "
@@ -24155,6 +30232,26 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "ZaryaShieldAllyTogetherWeAreStrong"
+        ],
+        [
+          "ZaryaShieldAllyGiveMeTwentyQuest"
+        ],
+        [
+          "ZaryaDefensiveShielding"
+        ],
+        [
+          "ZaryaShieldAllySpeedBarrier"
+        ],
+        [
+          "ZaryaShieldAllyCleansingShield"
+        ],
+        [
+          "ZaryaShieldAllyGainTrain"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 12 seconds"
@@ -24170,7 +30267,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "420 (+4% per level)"
+          "per_level": 0.04,
+          "value": 420.0
         },
         {
           "text": " damage for "
@@ -24185,6 +30283,11 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "ZaryaGravitonSurgeGravityKills"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 60 seconds"
@@ -24214,7 +30317,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "30 (+4% per level)"
+          "per_level": 0.04,
+          "value": 30.0
         },
         {
           "text": " damage a second."
@@ -24222,6 +30326,11 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "ZaryaExpulsionZoneClearOut"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 45 seconds"
@@ -24237,7 +30346,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "124 (+4% per level)"
+          "per_level": 0.04,
+          "value": 124.0
         },
         {
           "text": " damage and creates an expulsion zone for "
@@ -24266,17 +30376,33 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "ZaryaEnergyMaximumChargeQuest"
+        ],
+        [
+          "ZaryaWeaponFeelTheHeat"
+        ],
+        [
+          "ZaryaEnergyEnduranceTraining"
+        ],
+        [
+          "ZaryaEnergyBornInBattle"
+        ]
+      ],
       "icon": "storm_ui_icon_zarya_energy",
       "id": "ZaryaEnergy",
       "key": "D",
       "name": "Energy",
+      "passive": true,
       "text": [
         {
           "text": "Each time Zarya's Personal Barrier or Shield Ally absorbs "
         },
         {
           "color": "bfd4fd",
-          "text": "9 (+4% per level)"
+          "per_level": 0.04,
+          "value": 9.36
         },
         {
           "text": " damage, her Energy is increased by "
@@ -24314,6 +30440,17 @@ export const ABILITIES = {
   ],
   "Zeratul": [
     {
+      "appended": [
+        [
+          "ZeratulMasteryGreaterCleaveCleave"
+        ],
+        [
+          "ZeratulRendingCleave"
+        ],
+        [
+          "ZeratulVoidSlash"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 6 seconds"
@@ -24335,7 +30472,12 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "200 (+4% per level) "
+          "per_level": 0.04,
+          "value": 200.0
+        },
+        {
+          "color": "bfd4fd",
+          "text": " "
         },
         {
           "text": "damage to nearby enemies."
@@ -24343,6 +30485,17 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "ZeratulSeekerInTheDark"
+        ],
+        [
+          "ZeratulSentencedtoDeath"
+        ],
+        [
+          "ZeratulUnwaveringPressure"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 12 seconds"
@@ -24364,7 +30517,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "240 (+4% per level)"
+          "per_level": 0.04,
+          "value": 240.0
         },
         {
           "text": " damage after "
@@ -24393,6 +30547,14 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "ZeratulShadowHunter"
+        ],
+        [
+          "ZeratulWormhole"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 10 seconds"
@@ -24415,10 +30577,22 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "ZeratulShroudofAdun"
+        ],
+        [
+          "ZeratulMasterWarpBlade"
+        ],
+        [
+          "ZeratulMoveUnseen"
+        ]
+      ],
       "icon": "storm_ui_icon_zeratul_cloak",
       "id": "ZeratulPermanentCloak",
       "key": "D",
       "name": "Permanent Cloak",
+      "passive": true,
       "text": [
         {
           "text": "Gain Stealth when out of combat for "
@@ -24440,6 +30614,11 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "ZeratulTwilightFalls"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 20 seconds"
@@ -24519,6 +30698,14 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "ZeratulWarpSkirmisherTalent"
+        ],
+        [
+          "ZeratulShadowStrideTalent"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 15 seconds"
@@ -24550,6 +30737,17 @@ export const ABILITIES = {
   ],
   "Zuljin": [
     {
+      "appended": [
+        [
+          "ZuljinBoneslicer"
+        ],
+        [
+          "ZuljinViciousAssault"
+        ],
+        [
+          "ZuljinNoMercyTalent"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 8 seconds"
@@ -24571,7 +30769,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "125 (+4% per level)"
+          "per_level": 0.04,
+          "value": 125.0
         },
         {
           "text": " damage to the first "
@@ -24607,6 +30806,17 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "ZuljinArcaniteAxes"
+        ],
+        [
+          "ZuljinLacerate"
+        ],
+        [
+          "ZuljinWrongPlaceWrongTime"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 10 seconds"
@@ -24635,7 +30845,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "112 (+4% per level)"
+          "per_level": 0.04,
+          "value": 112.0
         },
         {
           "text": " damage and Slowing affected enemies by "
@@ -24657,6 +30868,17 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "ZuljinTrollsBlood"
+        ],
+        [
+          "ZuljinVoodooShuffle"
+        ],
+        [
+          "ZuljinForestMedicine"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 15 seconds"
@@ -24693,6 +30915,11 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "ZuljinAmaniResilience"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 100 seconds"
@@ -24729,6 +30956,11 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "ZuljinBuzzsaw"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 30 seconds"
@@ -24750,7 +30982,8 @@ export const ABILITIES = {
         },
         {
           "color": "bfd4fd",
-          "text": "330 (+4% per level)"
+          "per_level": 0.04,
+          "value": 330.0
         },
         {
           "text": " damage plus bonus damage the lower his Health is."
@@ -24758,6 +30991,14 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "ZuljinRecklessness"
+        ],
+        [
+          "ZuljinFerocity"
+        ]
+      ],
       "icon": "storm_ui_icon_zuljin_berzerker",
       "id": "ZuljinBerserker",
       "key": "D",
@@ -24883,6 +31124,11 @@ export const ABILITIES = {
       ]
     },
     {
+      "appended": [
+        [
+          "Zul'jinAmaniRageAmaniHide"
+        ]
+      ],
       "cooldown": [
         {
           "text": "Cooldown: 30 seconds"
@@ -24908,6 +31154,1432 @@ export const ABILITIES = {
         },
         {
           "text": " seconds."
+        }
+      ]
+    }
+  ]
+};
+export const QUESTS = {
+  "Alarak": [
+    {
+      "icon": "storm_ui_icon_alarak_sadism",
+      "name": "Sadism",
+      "text": [
+        {
+          "text": "Each point of Sadism increases Alarak's Ability damage and self-healing against enemy Heroes by "
+        },
+        {
+          "color": "bfd4fd",
+          "text": "1%"
+        },
+        {
+          "text": "\n\n"
+        },
+        {
+          "icon": "quest"
+        },
+        {
+          "color": "e4b800",
+          "text": "Repeatable Quest:"
+        },
+        {
+          "text": " Takedowns increase Sadism by "
+        },
+        {
+          "color": "bfd4fd",
+          "text": "3%"
+        },
+        {
+          "text": ", up to "
+        },
+        {
+          "color": "bfd4fd",
+          "text": "30%"
+        },
+        {
+          "text": ". Sadism gained from Takedowns is lost on death."
+        }
+      ]
+    }
+  ],
+  "Arthas": [
+    {
+      "icon": "storm_ui_icon_arthas_frostmournehungers_off",
+      "name": "Frostmourne Hungers",
+      "text": [
+        {
+          "text": "Activate to make Arthas' next Basic Attack strike immediately and deal "
+        },
+        {
+          "color": "bfd4fd",
+          "per_level": 0.04,
+          "value": 71.0
+        },
+        {
+          "text": " increased damage. Dealing damage restores "
+        },
+        {
+          "color": "bfd4fd",
+          "text": "40"
+        },
+        {
+          "text": " Mana.\n\n"
+        },
+        {
+          "icon": "quest"
+        },
+        {
+          "color": "e4b800",
+          "text": "Quest:"
+        },
+        {
+          "text": " Killing a Minion or hitting a Hero with Frostmourne Hungers permanently increases Arthas' Basic Attack damage by "
+        },
+        {
+          "color": "bfd4fd",
+          "text": "3"
+        },
+        {
+          "text": "."
+        }
+      ]
+    }
+  ],
+  "Azmodan": [
+    {
+      "icon": "storm_ui_icon_azmodan_globeofannihilation",
+      "name": "Annihilation",
+      "text": [
+        {
+          "text": "Shoot a globe of destruction, dealing "
+        },
+        {
+          "color": "bfd4fd",
+          "per_level": 0.04,
+          "value": 176.0
+        },
+        {
+          "text": " damage on impact.\n\n"
+        },
+        {
+          "icon": "quest"
+        },
+        {
+          "color": "e4b800",
+          "text": "Quest:"
+        },
+        {
+          "text": " Hitting a Hero or killing a Minion within "
+        },
+        {
+          "color": "bfd4fd",
+          "text": "3"
+        },
+        {
+          "text": " seconds of being hit by Globe Of Annihilation grants "
+        },
+        {
+          "color": "bfd4fd",
+          "text": "2"
+        },
+        {
+          "text": " stacks of Annihilation. Each stack increases its damage by "
+        },
+        {
+          "color": "bfd4fd",
+          "text": "1"
+        },
+        {
+          "text": ". \n\n"
+        },
+        {
+          "icon": "quest"
+        },
+        {
+          "color": "e4b800",
+          "text": "Mythic Reward:"
+        },
+        {
+          "text": " After gaining "
+        },
+        {
+          "color": "bfd4fd",
+          "text": "450"
+        },
+        {
+          "text": " Annihilation, the area of Globe of Annihilation is increased by "
+        },
+        {
+          "color": "bfd4fd",
+          "text": "15%"
+        },
+        {
+          "text": " and it deals "
+        },
+        {
+          "color": "bfd4fd",
+          "text": "150"
+        },
+        {
+          "text": " additional damage."
+        }
+      ]
+    }
+  ],
+  "Butcher": [
+    {
+      "icon": "storm_ui_icon_butcher_freshmeat",
+      "name": "Fresh Meat",
+      "text": [
+        {
+          "text": "Upon dying, nearby enemy Minions drop "
+        },
+        {
+          "color": "bfd4fd",
+          "text": "1"
+        },
+        {
+          "text": " Fresh Meat and enemy Heroes drop "
+        },
+        {
+          "color": "bfd4fd",
+          "text": "20"
+        },
+        {
+          "text": " Fresh Meat. Fresh Meat can be picked up to gain "
+        },
+        {
+          "color": "bfd4fd",
+          "text": "0.5"
+        },
+        {
+          "text": " Attack Damage per Meat. The Butcher loses "
+        },
+        {
+          "color": "bfd4fd",
+          "text": "15"
+        },
+        {
+          "text": " Fresh Meat upon dying.\n\n"
+        },
+        {
+          "icon": "quest"
+        },
+        {
+          "color": "e4b800",
+          "text": "Quest:"
+        },
+        {
+          "text": " Collect "
+        },
+        {
+          "color": "bfd4fd",
+          "text": "200"
+        },
+        {
+          "text": " Fresh Meat.\n\n"
+        },
+        {
+          "icon": "quest"
+        },
+        {
+          "color": "e4b800",
+          "text": "Reward:"
+        },
+        {
+          "text": " Gain an additional "
+        },
+        {
+          "color": "bfd4fd",
+          "text": "125"
+        },
+        {
+          "text": " Attack Damage and "
+        },
+        {
+          "color": "bfd4fd",
+          "text": "25%"
+        },
+        {
+          "text": " increased Attack Speed. Heroes continue to drop "
+        },
+        {
+          "color": "bfd4fd",
+          "text": "10"
+        },
+        {
+          "text": " Fresh Meat, Minions no longer drop Fresh Meat, and Fresh Meat is no longer lost on death."
+        }
+      ]
+    }
+  ],
+  "Deathwing": [
+    {
+      "icon": "storm_ui_icon_deathwing_cataclysm",
+      "name": "Hour of Twilight",
+      "text": [
+        {
+          "icon": "quest"
+        },
+        {
+          "color": "e4b800",
+          "text": "Quest:"
+        },
+        {
+          "text": " Hit Heroes with Molten Flame to grant "
+        },
+        {
+          "color": "bfd4fd",
+          "text": "1"
+        },
+        {
+          "text": " stack.\n"
+        },
+        {
+          "icon": "quest"
+        },
+        {
+          "color": "e4b800",
+          "text": "Quest:"
+        },
+        {
+          "text": " Score Takedowns to grant "
+        },
+        {
+          "color": "bfd4fd",
+          "text": "50"
+        },
+        {
+          "text": " stacks.\n\n"
+        },
+        {
+          "icon": "quest"
+        },
+        {
+          "color": "e4b800",
+          "text": "Mythic Reward:"
+        },
+        {
+          "text": " After reaching "
+        },
+        {
+          "color": "bfd4fd",
+          "text": "2000"
+        },
+        {
+          "text": " stacks, Deathwing brings on the Hour of Twilight. Cataclysm's periodic damage to Structures is increased by "
+        },
+        {
+          "color": "bfd4fd",
+          "text": "2500%"
+        },
+        {
+          "text": "."
+        }
+      ]
+    }
+  ],
+  "Diablo": [
+    {
+      "icon": "storm_ui_icon_diablo_blacksoulstone_var1",
+      "name": "Black Soulstone",
+      "text": [
+        {
+          "icon": "quest"
+        },
+        {
+          "color": "e4b800",
+          "text": "Repeatable Quest:"
+        },
+        {
+          "text": " Gain "
+        },
+        {
+          "color": "bfd4fd",
+          "text": "10"
+        },
+        {
+          "text": " Souls per Hero killed and "
+        },
+        {
+          "color": "bfd4fd",
+          "text": "1"
+        },
+        {
+          "text": " Soul per Minion, up to "
+        },
+        {
+          "color": "bfd4fd",
+          "text": "100"
+        },
+        {
+          "text": ". For each Soul, gain "
+        },
+        {
+          "color": "bfd4fd",
+          "text": "0.3%"
+        },
+        {
+          "text": " maximum Health. If Diablo has "
+        },
+        {
+          "color": "bfd4fd",
+          "text": "100"
+        },
+        {
+          "text": " Souls upon dying, he will resurrect in "
+        },
+        {
+          "color": "bfd4fd",
+          "text": "5"
+        },
+        {
+          "text": " seconds but lose "
+        },
+        {
+          "color": "bfd4fd",
+          "text": "100"
+        },
+        {
+          "text": " Souls.\n\nAfter reaching level "
+        },
+        {
+          "color": "bfd4fd",
+          "text": "10"
+        },
+        {
+          "text": ", Diablo only consumes "
+        },
+        {
+          "color": "bfd4fd",
+          "text": "75"
+        },
+        {
+          "text": " Souls when resurrecting."
+        }
+      ]
+    }
+  ],
+  "Jaina": [
+    {
+      "icon": "storm_ui_icon_jaina_frostbite",
+      "name": "Frostbite",
+      "text": [
+        {
+          "text": "Jaina's Abilities Chill targets, Slowing them by "
+        },
+        {
+          "color": "bfd4fd",
+          "text": "25%"
+        },
+        {
+          "text": " and amplifying damage taken from her Abilities by "
+        },
+        {
+          "color": "bfd4fd",
+          "text": "50%"
+        },
+        {
+          "text": ". Lasts "
+        },
+        {
+          "color": "bfd4fd",
+          "text": "4"
+        },
+        {
+          "text": " seconds.\n\n"
+        },
+        {
+          "icon": "quest"
+        },
+        {
+          "color": "e4b800",
+          "text": "Quest:"
+        },
+        {
+          "text": " Deal Ability damage to Chilled Heroes.\n\n"
+        },
+        {
+          "icon": "quest"
+        },
+        {
+          "color": "e4b800",
+          "text": "Reward:"
+        },
+        {
+          "text": " Upon dealing "
+        },
+        {
+          "color": "bfd4fd",
+          "text": "12000"
+        },
+        {
+          "text": " damage, unlock the Improved Ice Block Ability, allowing Jaina to become temporarily Invulnerable.\n\n"
+        },
+        {
+          "icon": "quest"
+        },
+        {
+          "color": "e4b800",
+          "text": "Mythic Reward:"
+        },
+        {
+          "text": " Upon dealing "
+        },
+        {
+          "color": "bfd4fd",
+          "text": "30000"
+        },
+        {
+          "text": " damage, Ice Block upgrades to Ice Cold, allowing Jaina to move and cast while active."
+        }
+      ]
+    }
+  ],
+  "KelThuzad": [
+    {
+      "icon": "storm_ui_icon_kel'thuzad_powerofthecolddark",
+      "name": "Master of the Cold Dark",
+      "text": [
+        {
+          "icon": "quest"
+        },
+        {
+          "color": "e4b800",
+          "text": "Quest:"
+        },
+        {
+          "text": " Gain "
+        },
+        {
+          "color": "bfd4fd",
+          "text": "1"
+        },
+        {
+          "text": " Blight every time a Hero is Rooted by Frost Nova or hit by Chains of Kel'Thuzad.\n\n"
+        },
+        {
+          "icon": "quest"
+        },
+        {
+          "color": "e4b800",
+          "text": "Reward:"
+        },
+        {
+          "text": " After gaining "
+        },
+        {
+          "color": "bfd4fd",
+          "text": "15"
+        },
+        {
+          "text": " Blight, gain the Glacial Spike Ability.\n\n"
+        },
+        {
+          "icon": "quest"
+        },
+        {
+          "color": "e4b800",
+          "text": "Reward:"
+        },
+        {
+          "text": " After gaining "
+        },
+        {
+          "color": "bfd4fd",
+          "text": "30"
+        },
+        {
+          "text": " Blight, gain "
+        },
+        {
+          "color": "bfd4fd",
+          "text": "75%"
+        },
+        {
+          "text": " Spell Power."
+        }
+      ]
+    }
+  ],
+  "Kerrigan": [
+    {
+      "icon": "storm_ui_icon_kerrigan_ravage",
+      "name": "Ravage",
+      "text": [
+        {
+          "icon": "quest"
+        },
+        {
+          "color": "e4b800",
+          "text": "Quest:"
+        },
+        {
+          "text": " Kill enemies within a short range of Kerrigan. Minions grant "
+        },
+        {
+          "color": "bfd4fd",
+          "text": "?"
+        },
+        {
+          "text": " stack and Heroes grant "
+        },
+        {
+          "color": "bfd4fd",
+          "text": "?"
+        },
+        {
+          "text": " stacks. \n\n"
+        },
+        {
+          "icon": "quest"
+        },
+        {
+          "color": "e4b800",
+          "text": "Reward:"
+        },
+        {
+          "text": " After reaching "
+        },
+        {
+          "color": "bfd4fd",
+          "text": "100"
+        },
+        {
+          "text": " stacks, Ravage deals "
+        },
+        {
+          "color": "bfd4fd",
+          "text": "125"
+        },
+        {
+          "text": " additional damage.  Hero kills now provide double stacks."
+        },
+        {
+          "icon": "quest"
+        },
+        {
+          "color": "e4b800",
+          "text": "Mythic Reward:"
+        },
+        {
+          "text": " After reaching a "
+        },
+        {
+          "color": "bfd4fd",
+          "text": "250"
+        },
+        {
+          "text": " stacks, Ravage deals a further "
+        },
+        {
+          "color": "bfd4fd",
+          "text": "200"
+        },
+        {
+          "text": " additional damage."
+        }
+      ]
+    }
+  ],
+  "LostVikings": [
+    {
+      "icon": "storm_ui_icon_lostvikings_vikinghoard",
+      "name": "Viking Hoard",
+      "text": [
+        {
+          "text": "Gathering a Regeneration Globe with a Viking permanently increases all their Health Regeneration by "
+        },
+        {
+          "color": "bfd4fd",
+          "text": "0.5"
+        },
+        {
+          "text": " per second."
+        }
+      ]
+    }
+  ],
+  "Maiev": [
+    {
+      "icon": "storm_ui_icon_maiev_trait",
+      "name": "Vigorous Vaulter",
+      "text": [
+        {
+          "text": "Vault of the Wardens gains an additional charge at Level "
+        },
+        {
+          "color": "bfd4fd",
+          "text": "20"
+        }
+      ]
+    }
+  ],
+  "Medivh": [
+    {
+      "icon": "storm_ui_icon_medivh_arcanemissile",
+      "name": "Arcane Rift",
+      "text": [
+        {
+          "icon": "quest"
+        },
+        {
+          "color": "e4b800",
+          "text": "Quest:"
+        },
+        {
+          "text": " Hit "
+        },
+        {
+          "color": "bfd4fd",
+          "text": "40"
+        },
+        {
+          "text": " enemy Heroes with Arcane Rift without dying.\n\n"
+        },
+        {
+          "icon": "quest"
+        },
+        {
+          "color": "e4b800",
+          "text": "Reward:"
+        },
+        {
+          "text": " Permanently increase the damage dealt by "
+        },
+        {
+          "color": "bfd4fd",
+          "text": "75"
+        },
+        {
+          "text": " and cooldown reduction for hitting a Hero by "
+        },
+        {
+          "color": "bfd4fd",
+          "text": "1"
+        },
+        {
+          "text": " second."
+        }
+      ]
+    }
+  ],
+  "Muradin": [
+    {
+      "icon": "storm_ui_icon_muradin_stormbolt",
+      "name": "It's Hammer Time!",
+      "text": [
+        {
+          "icon": "quest"
+        },
+        {
+          "color": "e4b800",
+          "text": "Quest:"
+        },
+        {
+          "text": " Basic Attack enemies affected by Stuns, Slows, or Roots. Slowed or Rooted enemies grant "
+        },
+        {
+          "color": "bfd4fd",
+          "text": "1"
+        },
+        {
+          "text": " stack. Stunned enemies provide "
+        },
+        {
+          "color": "bfd4fd",
+          "text": "2"
+        },
+        {
+          "text": " stacks.\n\n"
+        },
+        {
+          "icon": "quest"
+        },
+        {
+          "color": "e4b800",
+          "text": "Reward:"
+        },
+        {
+          "text": " Upon hitting "
+        },
+        {
+          "color": "bfd4fd",
+          "text": "45"
+        },
+        {
+          "text": " targets, Storm Bolt pierces to hit an additional target, and Muradin's Basic Attacks reduce the cooldown of Storm Bolt by "
+        },
+        {
+          "color": "bfd4fd",
+          "text": "0.5"
+        },
+        {
+          "text": " seconds.\n\n"
+        },
+        {
+          "icon": "quest"
+        },
+        {
+          "color": "e4b800",
+          "text": "Mythic Reward:"
+        },
+        {
+          "text": " Upon hitting "
+        },
+        {
+          "color": "bfd4fd",
+          "text": "160"
+        },
+        {
+          "text": " targets, Storm Bolt's range is increased by "
+        },
+        {
+          "color": "bfd4fd",
+          "text": "50%"
+        },
+        {
+          "text": ", width increased by "
+        },
+        {
+          "color": "bfd4fd",
+          "text": "100%"
+        },
+        {
+          "text": ", and now pierces all targets."
+        }
+      ]
+    }
+  ],
+  "Murky": [
+    {
+      "icon": "storm_ui_icon_murky_pufferfish",
+      "name": "Puffed Up",
+      "text": [
+        {
+          "icon": "quest"
+        },
+        {
+          "color": "e4b800",
+          "text": "Quest:"
+        },
+        {
+          "text": " Kill Slimed Enemies or hit them with Pufferfish. Heroes and Structures award "
+        },
+        {
+          "color": "bfd4fd",
+          "text": "4"
+        },
+        {
+          "text": " bonus stacks.\n\n"
+        },
+        {
+          "icon": "quest"
+        },
+        {
+          "color": "e4b800",
+          "text": "Reward:"
+        },
+        {
+          "text": " After gaining "
+        },
+        {
+          "color": "bfd4fd",
+          "text": "200"
+        },
+        {
+          "text": " stacks, Murky's Basic Abilities no longer deal reduced damage to Structures.\n\n"
+        },
+        {
+          "icon": "quest"
+        },
+        {
+          "color": "e4b800",
+          "text": "Mythic Reward:"
+        },
+        {
+          "text": " After gaining "
+        },
+        {
+          "color": "bfd4fd",
+          "text": "400"
+        },
+        {
+          "text": " stacks, Murky's maximum Health is increased by "
+        },
+        {
+          "color": "bfd4fd",
+          "text": "50%"
+        },
+        {
+          "text": "."
+        }
+      ]
+    }
+  ],
+  "NexusHunter": [
+    {
+      "icon": "storm_ui_icon_nexushunter_w",
+      "name": "Blood Rage",
+      "text": [
+        {
+          "icon": "quest"
+        },
+        {
+          "color": "e4b800",
+          "text": "Quest:"
+        },
+        {
+          "text": " Damage enemy Heroes with Blood Rage's bleed damage to permanently increase its damage by "
+        },
+        {
+          "color": "bfd4fd",
+          "text": "0.2%"
+        },
+        {
+          "text": ". \n\n"
+        },
+        {
+          "icon": "quest"
+        },
+        {
+          "color": "e4b800",
+          "text": "Reward:"
+        },
+        {
+          "text": " After damaging Heroes with Blood Rage's bleed damage "
+        },
+        {
+          "color": "bfd4fd",
+          "text": "150"
+        },
+        {
+          "text": " times, Blood Rage's duration is increased by "
+        },
+        {
+          "color": "bfd4fd",
+          "text": "2"
+        },
+        {
+          "text": " seconds."
+        }
+      ]
+    }
+  ],
+  "Nova": [
+    {
+      "icon": "storm_ui_icon_nova_snipe",
+      "name": "Precision Sniper",
+      "text": [
+        {
+          "text": "Hitting an enemy Hero with Snipe permanently increases the damage of Snipe by "
+        },
+        {
+          "color": "bfd4fd",
+          "text": "6%"
+        },
+        {
+          "text": ", Stacking up to "
+        },
+        {
+          "color": "bfd4fd",
+          "text": "30%"
+        },
+        {
+          "text": ". When you are at max stacks, the damage is increased by an additional "
+        },
+        {
+          "color": "bfd4fd",
+          "text": "25%"
+        },
+        {
+          "text": ". All stacks are lost if Snipe fails to hit an enemy."
+        }
+      ]
+    }
+  ],
+  "Stitches": [
+    {
+      "icon": "storm_ui_icon_stitches_hook",
+      "name": "Extended Hook",
+      "text": [
+        {
+          "text": "Hook gains an additional "
+        },
+        {
+          "color": "bfd4fd",
+          "text": "40%"
+        },
+        {
+          "text": " range at Level "
+        },
+        {
+          "color": "bfd4fd",
+          "text": "13"
+        }
+      ]
+    }
+  ],
+  "Sylvanas": [
+    {
+      "icon": "storm_ui_icon_sylvanas_blackarrows",
+      "name": "Black Arrows",
+      "text": [
+        {
+          "icon": "quest"
+        },
+        {
+          "color": "e4b800",
+          "text": "Quest:"
+        },
+        {
+          "text": " Damage Heroes and Structures with "
+        },
+        {
+          "color": "bfd4fd",
+          "text": "0"
+        },
+        {
+          "text": " stacks of Black Arrows.\n\n"
+        },
+        {
+          "icon": "quest"
+        },
+        {
+          "color": "e4b800",
+          "text": "Reward:"
+        },
+        {
+          "text": " Upon damaging enemies "
+        },
+        {
+          "color": "bfd4fd",
+          "text": "250"
+        },
+        {
+          "text": " times, increase the damage bonus provided by Black Arrows to "
+        },
+        {
+          "color": "bfd4fd",
+          "text": "50%"
+        },
+        {
+          "text": ".\n\n"
+        },
+        {
+          "icon": "quest"
+        },
+        {
+          "color": "e4b800",
+          "text": "Mythic Reward:"
+        },
+        {
+          "text": " Upon damaging enemies "
+        },
+        {
+          "color": "bfd4fd",
+          "text": "400"
+        },
+        {
+          "text": " times, Black Arrows now heals Sylvanas for "
+        },
+        {
+          "color": "bfd4fd",
+          "text": "25%"
+        },
+        {
+          "text": " of damage dealt at "
+        },
+        {
+          "color": "bfd4fd",
+          "text": "3"
+        },
+        {
+          "text": " stacks, doubled against Heroes."
+        }
+      ]
+    }
+  ],
+  "Tyrande": [
+    {
+      "icon": "storm_ui_icon_tyrande_lunarflare",
+      "name": "Lunar Blaze",
+      "text": [
+        {
+          "icon": "quest"
+        },
+        {
+          "color": "e4b800",
+          "text": "Quest:"
+        },
+        {
+          "text": " Hitting a Hero with Lunar Flare increases its damage by "
+        },
+        {
+          "color": "bfd4fd",
+          "text": "3%"
+        },
+        {
+          "text": ", up to "
+        },
+        {
+          "color": "bfd4fd",
+          "text": "120%"
+        },
+        {
+          "text": ".\n\n"
+        },
+        {
+          "icon": "quest"
+        },
+        {
+          "color": "e4b800",
+          "text": "Reward:"
+        },
+        {
+          "text": " After hitting "
+        },
+        {
+          "color": "bfd4fd",
+          "text": "10"
+        },
+        {
+          "text": " Heroes, increase Lunar Flare's range by "
+        },
+        {
+          "color": "bfd4fd",
+          "text": "30%"
+        },
+        {
+          "text": ".\n\n"
+        },
+        {
+          "icon": "quest"
+        },
+        {
+          "color": "e4b800",
+          "text": "Reward:"
+        },
+        {
+          "text": " After hitting "
+        },
+        {
+          "color": "bfd4fd",
+          "text": "20"
+        },
+        {
+          "text": " Heroes, Sentinel now pierces the first Hero hit.\n\n"
+        },
+        {
+          "icon": "quest"
+        },
+        {
+          "color": "e4b800",
+          "text": "Mythic Reward:"
+        },
+        {
+          "text": " After hitting "
+        },
+        {
+          "color": "bfd4fd",
+          "text": "40"
+        },
+        {
+          "text": " Heroes, Every "
+        },
+        {
+          "color": "bfd4fd",
+          "text": "8th"
+        },
+        {
+          "text": " Basic Attacks fires a Lunar Flare, prioritizing Heroes."
+        }
+      ]
+    }
+  ],
+  "Whitemane": [
+    {
+      "icon": "storm_ui_icon_whitemane_lash",
+      "name": "Searing Lash",
+      "text": [
+        {
+          "icon": "quest"
+        },
+        {
+          "color": "e4b800",
+          "text": "Repeatable Quest:"
+        },
+        {
+          "text": " Hit Heroes with Searing Lash.\n"
+        },
+        {
+          "icon": "quest"
+        },
+        {
+          "color": "e4b800",
+          "text": "Repeatable Quest:"
+        },
+        {
+          "text": " Hit "
+        },
+        {
+          "color": "bfd4fd",
+          "text": "3"
+        },
+        {
+          "text": " Heroes with Basic Attacks.\n\n"
+        },
+        {
+          "icon": "quest"
+        },
+        {
+          "color": "e4b800",
+          "text": "Reward:"
+        },
+        {
+          "text": " Permanently increase Whitemane's maximum Health by "
+        },
+        {
+          "color": "bfd4fd",
+          "text": "3"
+        },
+        {
+          "text": " and Mana by "
+        },
+        {
+          "color": "bfd4fd",
+          "text": "2"
+        },
+        {
+          "text": ". Heroes hit with the second strike of Searing Lash count as "
+        },
+        {
+          "color": "bfd4fd",
+          "text": "2"
+        },
+        {
+          "text": " hits."
+        }
+      ]
+    }
+  ],
+  "WitchDoctor": [
+    {
+      "icon": "storm_ui_icon_nazeebo_voodooritual",
+      "name": "Voodoo Ritual",
+      "text": [
+        {
+          "text": "Nazeebo's Basic Attacks and Abilities poison Non-Heroic enemies, causing them to take "
+        },
+        {
+          "color": "bfd4fd",
+          "per_level": 0.04,
+          "value": 66.0
+        },
+        {
+          "text": " additional damage over "
+        },
+        {
+          "color": "bfd4fd",
+          "text": "6"
+        },
+        {
+          "text": " seconds. \n\n"
+        },
+        {
+          "color": "e4b800",
+          "text": "Quest:"
+        },
+        {
+          "text": " If a Minion dies while poisoned by Voodoo Ritual, Nazeebo permanently gains "
+        },
+        {
+          "color": "bfd4fd",
+          "text": "6"
+        },
+        {
+          "text": " Health and "
+        },
+        {
+          "color": "bfd4fd",
+          "text": "1"
+        },
+        {
+          "text": " Mana."
+        }
+      ]
+    }
+  ],
+  "Xalatath": [
+    {
+      "icon": "storm_ui_icon_xalatath_trait",
+      "name": "Void Whispers",
+      "text": [
+        {
+          "icon": "quest"
+        },
+        {
+          "color": "e4b800",
+          "text": "Quest:"
+        },
+        {
+          "text": " Hit enemy Heroes with Void Volley to grant "
+        },
+        {
+          "color": "bfd4fd",
+          "text": "1"
+        },
+        {
+          "text": " stack per hit and increases Void Volley's damage by "
+        },
+        {
+          "color": "bfd4fd",
+          "text": "0.75%"
+        },
+        {
+          "text": ". Lose all stacks upon dying.\n\n"
+        },
+        {
+          "icon": "quest"
+        },
+        {
+          "color": "e4b800",
+          "text": "Reward (20 Stacks):"
+        },
+        {
+          "text": "\n   "
+        },
+        {
+          "color": "00ff90",
+          "text": "+2"
+        },
+        {
+          "text": " Void Volley Range\n   Stack loss on death lowered to "
+        },
+        {
+          "color": "bfd4fd",
+          "text": "6"
+        },
+        {
+          "text": ".\n\n"
+        },
+        {
+          "icon": "quest"
+        },
+        {
+          "color": "e4b800",
+          "text": "Reward (60 Stacks):"
+        },
+        {
+          "text": "\n   "
+        },
+        {
+          "color": "00ff90",
+          "text": "-1"
+        },
+        {
+          "text": " Basic Attack required to charge Void Volley.\n\n"
+        },
+        {
+          "icon": "quest"
+        },
+        {
+          "color": "e4b800",
+          "text": "Mythic Reward (100 Stacks):"
+        },
+        {
+          "text": "\n   "
+        },
+        {
+          "color": "00ff90",
+          "text": "+35%"
+        },
+        {
+          "text": " Basic Attack and Void Volley Damage.\n   Void Volley projectiles Pierce all targets.\n\n"
+        },
+        {
+          "color": "a7a7a7",
+          "text": "Stack loss will never cause the Hero to fall below a quest reward threshold."
+        }
+      ]
+    }
+  ],
+  "Zuljin": [
+    {
+      "icon": "storm_ui_icon_talent_seasonedmarksman",
+      "name": "You Want Axe?",
+      "text": [
+        {
+          "icon": "quest"
+        },
+        {
+          "color": "e4b800",
+          "text": "Quest:"
+        },
+        {
+          "text": " Every "
+        },
+        {
+          "color": "bfd4fd",
+          "text": "5"
+        },
+        {
+          "text": " Basic Attacks against Heroes permanently increases Basic Attack damage by "
+        },
+        {
+          "color": "bfd4fd",
+          "text": "1"
+        },
+        {
+          "text": ".\n\n"
+        },
+        {
+          "icon": "quest"
+        },
+        {
+          "color": "e4b800",
+          "text": "Reward:"
+        },
+        {
+          "text": " After attacking Heroes "
+        },
+        {
+          "color": "bfd4fd",
+          "text": "75"
+        },
+        {
+          "text": " times, Basic Attack range is increased by "
+        },
+        {
+          "color": "bfd4fd",
+          "text": "1.1"
+        },
+        {
+          "text": ".\n\n"
+        },
+        {
+          "icon": "quest"
+        },
+        {
+          "color": "e4b800",
+          "text": "Reward:"
+        },
+        {
+          "text": " After attacking Heroes "
+        },
+        {
+          "color": "bfd4fd",
+          "text": "150"
+        },
+        {
+          "text": " times, Twin Cleave now revolves twice.\n\nLose "
+        },
+        {
+          "color": "bfd4fd",
+          "text": "3"
+        },
+        {
+          "text": " stacks on death."
         }
       ]
     }

@@ -81,7 +81,7 @@ export const TALENTS = {
   "AbathurHeroicAbilityEvolveMonstrosity": {
     "ability": "AbathurEvolveMonstrosityHotbar",
     "hotkey": {
-      "label": "R",
+      "label": "Heroic (R)",
       "mark": "quest"
     },
     "name": "Evolve Monstrosity",
@@ -127,7 +127,7 @@ export const TALENTS = {
   "AbathurHeroicAbilityUltimateEvolution": {
     "ability": "AbathurUltimateEvolution",
     "hotkey": {
-      "label": "R"
+      "label": "Heroic (R)"
     },
     "name": "Ultimate Evolution",
     "short": [
@@ -599,7 +599,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "64 (+4% per level)"
+        "per_level": 0.04,
+        "value": 64.0
       },
       {
         "text": " Health per enemy Hero hit."
@@ -661,7 +662,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "137 (+4% per level)"
+        "per_level": 0.04,
+        "value": 137.0
       },
       {
         "text": " damage to nearby enemies every "
@@ -854,7 +856,7 @@ export const TALENTS = {
   "AlarakDeadlyChargeFirstHeroic": {
     "ability": "AlarakDeadlyCharge",
     "hotkey": {
-      "label": "R"
+      "label": "Heroic (R)"
     },
     "name": "Deadly Charge",
     "short": [
@@ -868,7 +870,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "200 (+4% per level)"
+        "per_level": 0.04,
+        "value": 200.0
       },
       {
         "text": " damage to all enemies in his path. Distance is increased based on the amount of time channeled, up to "
@@ -1049,7 +1052,7 @@ export const TALENTS = {
   "AlarakHeroicAbilityCounterStrike": {
     "ability": "AlarakCounterStrikeTargeted",
     "hotkey": {
-      "label": "R"
+      "label": "Heroic (R)"
     },
     "name": "Counter-Strike",
     "short": [
@@ -1070,7 +1073,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "275 (+4% per level)"
+        "per_level": 0.04,
+        "value": 275.0
       },
       {
         "text": " damage."
@@ -1480,7 +1484,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "61 (+4% per level)"
+        "per_level": 0.04,
+        "value": 61.0
       },
       {
         "text": " damage and increase Sadism by "
@@ -1665,7 +1670,7 @@ export const TALENTS = {
   "AlexstraszaCleansingFlame": {
     "ability": "AlexstraszaCleansingFlame",
     "hotkey": {
-      "label": "R"
+      "label": "Heroic (R)"
     },
     "name": "Cleansing Flame",
     "short": [
@@ -1700,14 +1705,16 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "135 (+4% per level)"
+        "per_level": 0.04,
+        "value": 135.0
       },
       {
         "text": " damage to enemies and heal allied Heroes for "
       },
       {
         "color": "bfd4fd",
-        "text": "300 (+4% per level)"
+        "per_level": 0.04,
+        "value": 300.0
       },
       {
         "text": " Health.\n\n"
@@ -1990,7 +1997,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "200 (+4% per level)"
+        "per_level": 0.04,
+        "value": 200.0
       },
       {
         "text": " damage to nearby enemies.\n\nHealing a Stunned, Rooted, or Silenced ally reduces Life Unbound's cooldown by "
@@ -2011,7 +2019,7 @@ export const TALENTS = {
   "AlexstraszaLifebinder": {
     "ability": "AlexstraszaLifebinder",
     "hotkey": {
-      "label": "R"
+      "label": "Heroic (R)"
     },
     "name": "Life-Binder",
     "short": [
@@ -2025,7 +2033,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "480 (+4% per level)"
+        "per_level": 0.04,
+        "value": 480.0
       },
       {
         "text": " Health over "
@@ -2406,7 +2415,7 @@ export const TALENTS = {
   "AmazonBallLightning": {
     "ability": "AmazonBallLightning",
     "hotkey": {
-      "label": "R"
+      "label": "Heroic (R)"
     },
     "name": "Ball Lightning",
     "short": [
@@ -2427,7 +2436,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "180 (+4% per level)"
+        "per_level": 0.04,
+        "value": 180.0
       },
       {
         "text": " damage to enemies hit."
@@ -2619,7 +2629,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "200 (+4% per level)"
+        "per_level": 0.04,
+        "value": 200.0
       },
       {
         "text": " damage to nearby enemies. This wave Silences and Roots them for "
@@ -2741,14 +2752,16 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "6 (+4% per level)"
+        "per_level": 0.04,
+        "value": 6.0
       },
       {
         "text": " Health per second while Avoidance is active. If fully charged, gain an additional "
       },
       {
         "color": "bfd4fd",
-        "text": "12 (+4% per level)"
+        "per_level": 0.04,
+        "value": 12.0
       },
       {
         "text": " Health per second."
@@ -2909,14 +2922,16 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "650 (+4% per level)"
+        "per_level": 0.04,
+        "value": 650.0
       },
       {
         "text": " damage with Avoidance active, Cassia can activate Avoidance to deal "
       },
       {
         "color": "bfd4fd",
-        "text": "220 (+4% per level)"
+        "per_level": 0.04,
+        "value": 220.0
       },
       {
         "text": " damage to enemies around her."
@@ -2995,7 +3010,7 @@ export const TALENTS = {
   "AmazonValkyrie": {
     "ability": "AmazonValkyrie",
     "hotkey": {
-      "label": "R"
+      "label": "Heroic (R)"
     },
     "name": "Valkyrie",
     "short": [
@@ -3016,7 +3031,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "225 (+4% per level)"
+        "per_level": 0.04,
+        "value": 225.0
       },
       {
         "text": " damage and Stunning them for "
@@ -3447,7 +3463,7 @@ export const TALENTS = {
   "AnaHeroicAbilityEyeOfHorus": {
     "ability": "AnaEyeOfHorusActivate",
     "hotkey": {
-      "label": "R"
+      "label": "Heroic (R)"
     },
     "name": "Eye of Horus",
     "short": [
@@ -3468,14 +3484,16 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "225 (+4% per level)"
+        "per_level": 0.04,
+        "value": 225.0
       },
       {
         "text": " and enemies are damaged for "
       },
       {
         "color": "bfd4fd",
-        "text": "135 (+4% per level)"
+        "per_level": 0.04,
+        "value": 135.0
       },
       {
         "text": ". Deals "
@@ -3492,7 +3510,7 @@ export const TALENTS = {
   "AnaHeroicAbilityNanaBoost": {
     "ability": "AnaNanoBoost",
     "hotkey": {
-      "label": "R"
+      "label": "Heroic (R)"
     },
     "name": "Nano Boost",
     "short": [
@@ -3836,7 +3854,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "133 (+4% per level)"
+        "per_level": 0.04,
+        "value": 133.2
       }
     ]
   },
@@ -3888,14 +3907,16 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "105 (+4% per level)"
+        "per_level": 0.04,
+        "value": 105.0
       },
       {
         "text": " and damaging enemies for "
       },
       {
         "color": "bfd4fd",
-        "text": "150 (+4% per level)"
+        "per_level": 0.04,
+        "value": 150.0
       },
       {
         "text": "."
@@ -3950,7 +3971,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "128 (+4% per level)"
+        "per_level": 0.04,
+        "value": 128.0
       },
       {
         "text": " damage for "
@@ -3964,7 +3986,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "185 (+4% per level)"
+        "per_level": 0.04,
+        "value": 185.0
       },
       {
         "text": " damage for "
@@ -4026,7 +4049,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "135 (+4% per level)"
+        "per_level": 0.04,
+        "value": 135.0
       },
       {
         "text": "."
@@ -4049,7 +4073,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "375 (+4% per level)"
+        "per_level": 0.04,
+        "value": 375.0
       },
       {
         "text": ", but kneel for "
@@ -4141,7 +4166,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "180 (+4% per level)"
+        "per_level": 0.04,
+        "value": 180.0
       },
       {
         "text": " over "
@@ -4158,7 +4184,7 @@ export const TALENTS = {
   "AnduinHolyWordSalvation": {
     "ability": "AnduinHolyWordSalvation",
     "hotkey": {
-      "label": "R"
+      "label": "Heroic (R)"
     },
     "name": "Holy Word: Salvation",
     "short": [
@@ -4279,7 +4305,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "280 (+4% per level)"
+        "per_level": 0.04,
+        "value": 280.0
       },
       {
         "text": " over "
@@ -4320,7 +4347,7 @@ export const TALENTS = {
   "AnduinLightBomb": {
     "ability": "AnduinLightBomb",
     "hotkey": {
-      "label": "R"
+      "label": "Heroic (R)"
     },
     "name": "Lightbomb",
     "short": [
@@ -4341,7 +4368,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "150 (+4% per level)"
+        "per_level": 0.04,
+        "value": 150.0
       },
       {
         "text": " damage to enemies and Stunning them for "
@@ -4355,7 +4383,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "165 (+4% per level)"
+        "per_level": 0.04,
+        "value": 165.0
       },
       {
         "text": " damage per enemy Hero hit. Lasts for "
@@ -4385,7 +4414,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "50 (+4% per level)"
+        "per_level": 0.04,
+        "value": 50.0
       },
       {
         "text": ". The well only fades after healing "
@@ -4546,7 +4576,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "87 (+4% per level)"
+        "per_level": 0.04,
+        "value": 87.0
       },
       {
         "text": " damage over "
@@ -4614,14 +4645,16 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "21 (+4% per level)"
+        "per_level": 0.04,
+        "value": 21.0
       },
       {
         "text": " damage per second to nearby enemies. Beetles deal "
       },
       {
         "color": "bfd4fd",
-        "text": "6 (+4% per level)"
+        "per_level": 0.04,
+        "value": 6.0
       },
       {
         "text": " damage per second to nearby enemies."
@@ -4652,7 +4685,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "60 (+4% per level)"
+        "per_level": 0.04,
+        "value": 60.0
       },
       {
         "text": " damage over "
@@ -4768,7 +4802,7 @@ export const TALENTS = {
   "AnubarakHeroicAbilityCocoon": {
     "ability": "AnubarakCocoon",
     "hotkey": {
-      "label": "R"
+      "label": "Heroic (R)"
     },
     "name": "Cocoon",
     "short": [
@@ -4792,7 +4826,7 @@ export const TALENTS = {
   "AnubarakLocustSwarm": {
     "ability": "AnubarakLocustSwarm",
     "hotkey": {
-      "label": "R"
+      "label": "Heroic (R)"
     },
     "name": "Locust Swarm",
     "short": [
@@ -4806,14 +4840,16 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "68 (+4% per level)"
+        "per_level": 0.04,
+        "value": 68.0
       },
       {
         "text": " damage per second to nearby enemies. Each enemy damaged restores "
       },
       {
         "color": "bfd4fd",
-        "text": "24 (+4% per level)"
+        "per_level": 0.04,
+        "value": 24.0
       },
       {
         "text": " Health. Lasts "
@@ -4851,14 +4887,16 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "165 (+4% per level)"
+        "per_level": 0.04,
+        "value": 165.0
       },
       {
         "text": " damage and returns to heal Anub'arak for "
       },
       {
         "color": "bfd4fd",
-        "text": "80 (+4% per level)"
+        "per_level": 0.04,
+        "value": 80.0
       },
       {
         "text": " health."
@@ -4889,7 +4927,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "21 (+4% per level)"
+        "per_level": 0.04,
+        "value": 21.0
       },
       {
         "text": " damage per second. Spikes persist for "
@@ -5044,7 +5083,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "90 (+4% per level)"
+        "per_level": 0.04,
+        "value": 90.0
       },
       {
         "text": " damage to nearby enemies. Deals double damage against Heroes."
@@ -5127,7 +5167,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "400 (+4% per level)"
+        "per_level": 0.04,
+        "value": 400.0
       },
       {
         "text": " point Shield for "
@@ -5294,7 +5335,7 @@ export const TALENTS = {
   "ArtanisHeroicAbilitySpearofAdunPurifierBeam": {
     "ability": "ArtanisSpearofAdunPurifierBeam",
     "hotkey": {
-      "label": "R"
+      "label": "Heroic (R)"
     },
     "name": "Purifier Beam",
     "short": [
@@ -5308,7 +5349,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "184 (+4% per level)"
+        "per_level": 0.04,
+        "value": 184.0
       },
       {
         "text": " damage per second for "
@@ -5325,7 +5367,7 @@ export const TALENTS = {
   "ArtanisHeroicAbilitySpearofAdunSuppressionPulse": {
     "ability": "ArtanisSpearofAdunSuppressionPulse",
     "hotkey": {
-      "label": "R"
+      "label": "Heroic (R)"
     },
     "name": "Suppression Pulse",
     "short": [
@@ -5339,7 +5381,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "114 (+4% per level)"
+        "per_level": 0.04,
+        "value": 114.0
       },
       {
         "text": " damage and Blinding enemies for "
@@ -5484,7 +5527,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "70 (+4% per level)"
+        "per_level": 0.04,
+        "value": 70.0
       },
       {
         "text": " damage per second to nearby enemies."
@@ -6085,7 +6129,7 @@ export const TALENTS = {
   "ArthasHeroicAbilityArmyoftheDead": {
     "ability": "ArthasArmyOfTheDead",
     "hotkey": {
-      "label": "R"
+      "label": "Heroic (R)"
     },
     "name": "Army of the Dead",
     "short": [
@@ -6106,14 +6150,16 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "20 (+4% per level)"
+        "per_level": 0.04,
+        "value": 20.0
       },
       {
         "text": " damage. Reactivate to sacrifice a ghoul, healing Arthas for "
       },
       {
         "color": "bfd4fd",
-        "text": "240 (+4% per level)"
+        "per_level": 0.04,
+        "value": 240.0
       },
       {
         "text": " Health. Stores up to "
@@ -6144,7 +6190,7 @@ export const TALENTS = {
   "ArthasHeroicAbilitySummonSindragosa": {
     "ability": "ArthasSummonSindragosa",
     "hotkey": {
-      "label": "R"
+      "label": "Heroic (R)"
     },
     "name": "Summon Sindragosa",
     "short": [
@@ -6158,7 +6204,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "230 (+4% per level)"
+        "per_level": 0.04,
+        "value": 230.0
       },
       {
         "text": " damage and Slows enemies by "
@@ -6447,7 +6494,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "115 (+4% per level)"
+        "per_level": 0.04,
+        "value": 115.0
       },
       {
         "text": " Spell Damage in an area and Slows enemy Heroes hit by "
@@ -6643,7 +6691,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "66 (+4% per level)"
+        "per_level": 0.04,
+        "value": 66.0
       },
       {
         "text": " damage."
@@ -6701,7 +6750,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "24 (+4% per level)"
+        "per_level": 0.04,
+        "value": 24.0
       },
       {
         "text": " Health per second while Slowed, Rooted, or Stunned."
@@ -7033,7 +7083,7 @@ export const TALENTS = {
   "AurielHeroicCrystalAegis": {
     "ability": "AurielCrystalAegis",
     "hotkey": {
-      "label": "R"
+      "label": "Heroic (R)"
     },
     "name": "Crystal Aegis",
     "short": [
@@ -7054,7 +7104,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "255 (+4% per level)"
+        "per_level": 0.04,
+        "value": 255.0
       },
       {
         "text": " damage to all nearby enemies."
@@ -7064,7 +7115,7 @@ export const TALENTS = {
   "AurielHeroicResurrect": {
     "ability": "AurielResurrect",
     "hotkey": {
-      "label": "R"
+      "label": "Heroic (R)"
     },
     "name": "Resurrect",
     "short": [
@@ -7663,7 +7714,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "56 (+4% per level)"
+        "per_level": 0.04,
+        "value": 56.0
       },
       {
         "text": " damage per second."
@@ -7994,7 +8046,7 @@ export const TALENTS = {
   "AzmodanHeroicAbilityDemonicInvasion": {
     "ability": "AzmodanDemonicInvasion",
     "hotkey": {
-      "label": "R"
+      "label": "Heroic (R)"
     },
     "name": "Demonic Invasion",
     "short": [
@@ -8008,21 +8060,24 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "85 (+4% per level)"
+        "per_level": 0.04,
+        "value": 85.0
       },
       {
         "text": " damage per impact. Grunts deal "
       },
       {
         "color": "bfd4fd",
-        "text": "30 (+4% per level)"
+        "per_level": 0.04,
+        "value": 30.0
       },
       {
         "text": " damage, have "
       },
       {
         "color": "bfd4fd",
-        "text": "750 (+4% per level)"
+        "per_level": 0.04,
+        "value": 750.0
       },
       {
         "text": " Health and last up to "
@@ -8036,7 +8091,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "40 (+4% per level)"
+        "per_level": 0.04,
+        "value": 40.0
       },
       {
         "text": " damage to nearby enemies, doubled against enemy Heroes.\n\nUsable while Channeling All Shall Burn."
@@ -8139,7 +8195,7 @@ export const TALENTS = {
   "AzmodanTideOfSin": {
     "ability": "AzmodanTideOfSin",
     "hotkey": {
-      "label": "R"
+      "label": "Heroic (R)"
     },
     "name": "Tide of Sin",
     "short": [
@@ -8200,7 +8256,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "275 (+4% per level)"
+        "per_level": 0.04,
+        "value": 275.0
       },
       {
         "text": " damage and Slowing enemies caught in the path by "
@@ -8458,7 +8515,7 @@ export const TALENTS = {
   "BarbarianHeroicAbilityLeap": {
     "ability": "BarbarianLeap",
     "hotkey": {
-      "label": "R"
+      "label": "Heroic (R)"
     },
     "name": "Leap",
     "short": [
@@ -8472,7 +8529,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "135 (+4% per level)"
+        "per_level": 0.04,
+        "value": 135.0
       },
       {
         "text": " damage to nearby enemies, and stunning them for "
@@ -8489,7 +8547,7 @@ export const TALENTS = {
   "BarbarianHeroicAbilityWrathoftheBerserker": {
     "ability": "BarbarianWrathoftheBerserker",
     "hotkey": {
-      "label": "R"
+      "label": "Heroic (R)"
     },
     "name": "Wrath of the Berserker",
     "short": [
@@ -8779,7 +8837,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "50 (+4% per level)"
+        "per_level": 0.04,
+        "value": 50.4
       },
       {
         "text": " damage per second to Heroes below "
@@ -9073,7 +9132,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "165 (+4% per level)"
+        "per_level": 0.04,
+        "value": 165.0
       },
       {
         "text": ". Increase this healing by "
@@ -9245,7 +9305,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "25 (+4% per level)"
+        "per_level": 0.04,
+        "value": 25.0
       },
       {
         "text": " health per second.\n\nRemaining stationary for at least "
@@ -9360,7 +9421,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "335 (+4% per level)"
+        "per_level": 0.04,
+        "value": 335.0
       },
       {
         "text": " Shield for "
@@ -9620,7 +9682,7 @@ export const TALENTS = {
   "ButcherHeroicAbilityButcherFurnaceBlast": {
     "ability": "ButcherFurnaceBlast",
     "hotkey": {
-      "label": "R"
+      "label": "Heroic (R)"
     },
     "name": "Furnace Blast",
     "short": [
@@ -9641,7 +9703,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "500 (+4% per level)"
+        "per_level": 0.04,
+        "value": 500.0
       },
       {
         "text": " damage to enemies.\n\nCan be cast while using Ruthless Onslaught."
@@ -9651,7 +9714,7 @@ export const TALENTS = {
   "ButcherHeroicAbilityLambToTheSlaughter": {
     "ability": "ButcherLambToTheSlaughter",
     "hotkey": {
-      "label": "R"
+      "label": "Heroic (R)"
     },
     "name": "Lamb to the Slaughter",
     "short": [
@@ -9672,7 +9735,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "171 (+4% per level)"
+        "per_level": 0.04,
+        "value": 171.0
       },
       {
         "text": " damage and causes the enemy to be chained to the post and Silenced for "
@@ -10242,7 +10306,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "18 (+4% per level)"
+        "per_level": 0.04,
+        "value": 18.0
       },
       {
         "text": " Health per second."
@@ -10620,7 +10685,7 @@ export const TALENTS = {
   "ChenHeroicAbilityStormEarthFire": {
     "ability": "ChenStormEarthFire",
     "hotkey": {
-      "label": "R"
+      "label": "Heroic (R)"
     },
     "name": "Storm, Earth, Fire",
     "short": [
@@ -10679,7 +10744,7 @@ export const TALENTS = {
   "ChenHeroicAbilityWanderingKeg": {
     "ability": "ChenWanderingKeg",
     "hotkey": {
-      "label": "R"
+      "label": "Heroic (R)"
     },
     "name": "Wandering Keg",
     "short": [
@@ -10707,7 +10772,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "59"
+        "per_level": 0.04,
+        "value": 59.0
       },
       {
         "text": " damage to enemies in the way and knocking them back. Lasts for "
@@ -10738,21 +10804,24 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "190 (+4% per level)"
+        "per_level": 0.04,
+        "value": 190.0
       },
       {
         "text": " damage, and each second grants nearby allied Heroes a Shield that absorbs "
       },
       {
         "color": "bfd4fd",
-        "text": "140 (+4% per level)"
+        "per_level": 0.04,
+        "value": 140.0
       },
       {
         "text": " damage, up to "
       },
       {
         "color": "bfd4fd",
-        "text": "420 (+4% per level)"
+        "per_level": 0.04,
+        "value": 420.0
       },
       {
         "text": "."
@@ -10913,7 +10982,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "60 (+4% per level)"
+        "per_level": 0.04,
+        "value": 60.0
       },
       {
         "text": " damage every second to nearby enemies for "
@@ -11028,7 +11098,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "75 (+4% per level)"
+        "per_level": 0.04,
+        "value": 75.0
       },
       {
         "text": " more Health when a Hero is Ignited."
@@ -11083,7 +11154,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "60 (+4% per level)"
+        "per_level": 0.04,
+        "value": 60.0
       },
       {
         "text": " over "
@@ -11220,14 +11292,16 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "21 (+4% per level)"
+        "per_level": 0.04,
+        "value": 21.0
       },
       {
         "text": " damage to them and "
       },
       {
         "color": "bfd4fd",
-        "text": "45 (+4% per level)"
+        "per_level": 0.04,
+        "value": 45.0
       },
       {
         "text": " damage to nearby enemies. This damage is doubled against enemy Heroes."
@@ -11237,7 +11311,7 @@ export const TALENTS = {
   "ChoHeroicAbilityHammerOfTwilight": {
     "ability": "ChoHammerOfTwilight",
     "hotkey": {
-      "label": "R"
+      "label": "Heroic (R)"
     },
     "name": "Hammer of Twilight",
     "short": [
@@ -11251,7 +11325,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "150 (+4.5% per level)"
+        "per_level": 0.045,
+        "value": 150.0
       },
       {
         "text": " damage, pushing enemies away, and Stunning them for "
@@ -11282,7 +11357,7 @@ export const TALENTS = {
   "ChoHeroicAbilityUpheaval": {
     "ability": "ChoUpheaval",
     "hotkey": {
-      "label": "R"
+      "label": "Heroic (R)"
     },
     "name": "Upheaval",
     "short": [
@@ -11317,7 +11392,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "175 (+4% per level)"
+        "per_level": 0.04,
+        "value": 175.0
       },
       {
         "text": " damage."
@@ -11517,7 +11593,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "150 (+4% per level)"
+        "per_level": 0.04,
+        "value": 150.0
       },
       {
         "text": " Health per second."
@@ -11547,7 +11624,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "92 (+4% per level)"
+        "per_level": 0.04,
+        "value": 92.0
       },
       {
         "text": " damage per second."
@@ -11878,7 +11956,7 @@ export const TALENTS = {
   "ChromieHeroicAbilitySlowingSands": {
     "ability": "ChromieSlowingSands",
     "hotkey": {
-      "label": "R"
+      "label": "Heroic (R)"
     },
     "name": "Slowing Sands",
     "short": [
@@ -11916,7 +11994,7 @@ export const TALENTS = {
   "ChromieHeroicAbilityTemporalLoop": {
     "ability": "ChromieTemporalLoop",
     "hotkey": {
-      "label": "R"
+      "label": "Heroic (R)"
     },
     "name": "Temporal Loop",
     "short": [
@@ -12517,7 +12595,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "65 (+4% per level)"
+        "per_level": 0.04,
+        "value": 65.0
       },
       {
         "text": " damage to enemies hit. Damaging enemies with Basic Abilities reduce the cooldown of this Ability by "
@@ -12667,7 +12746,7 @@ export const TALENTS = {
   "CrusaderHeroicAbilityBlessedShield": {
     "ability": "CrusaderBlessedShield",
     "hotkey": {
-      "label": "R"
+      "label": "Heroic (R)"
     },
     "name": "Blessed Shield",
     "short": [
@@ -12681,7 +12760,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "114 (+4% per level)"
+        "per_level": 0.04,
+        "value": 114.0
       },
       {
         "text": " damage and Stun the first enemy hit for "
@@ -12702,7 +12782,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "57 (+4% per level)"
+        "per_level": 0.04,
+        "value": 57.0
       },
       {
         "text": " damage and Stunning them for "
@@ -12719,7 +12800,7 @@ export const TALENTS = {
   "CrusaderHeroicAbilityFallingSword": {
     "ability": "CrusaderFallingSword",
     "hotkey": {
-      "label": "R"
+      "label": "Heroic (R)"
     },
     "name": "Falling Sword",
     "short": [
@@ -12740,7 +12821,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "225 (+4% per level)"
+        "per_level": 0.04,
+        "value": 225.0
       },
       {
         "text": " damage and are Stunned for "
@@ -12801,7 +12883,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "15 (+4% per level)"
+        "per_level": 0.04,
+        "value": 15.0
       },
       {
         "text": " damage per second to nearby enemies. Each Hero hit by Condemn increases this damage by "
@@ -12976,14 +13059,16 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "50 (+4% per level)"
+        "per_level": 0.04,
+        "value": 50.0
       },
       {
         "text": " damage to enemies, healing allied Heroes for "
       },
       {
         "color": "bfd4fd",
-        "text": "68 (+4% per level)"
+        "per_level": 0.04,
+        "value": 68.0
       },
       {
         "text": ", and reducing its cooldown by "
@@ -13470,7 +13555,7 @@ export const TALENTS = {
   "DVaBunnyHop": {
     "ability": "DVaBunnyHopOn",
     "hotkey": {
-      "label": "R"
+      "label": "Heroic (R)"
     },
     "name": "Bunny Hop",
     "short": [
@@ -13491,7 +13576,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "78 (+4% per level)"
+        "per_level": 0.04,
+        "value": 78.0
       },
       {
         "text": " damage in a large area. Every "
@@ -13605,7 +13691,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "31 (+4% per level)"
+        "per_level": 0.04,
+        "value": 31.0
       },
       {
         "text": " Health."
@@ -13730,7 +13817,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "120 (+4% per level)"
+        "per_level": 0.04,
+        "value": 120.0
       },
       {
         "text": " damage to enemies in a cone and knock them back. "
@@ -13913,7 +14001,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "290 (+4% per level)"
+        "per_level": 0.04,
+        "value": 290.0
       },
       {
         "text": " damage over "
@@ -13989,7 +14078,7 @@ export const TALENTS = {
   "DVaMicroMissiles": {
     "ability": "DVaMicroMissiles",
     "hotkey": {
-      "label": "R"
+      "label": "Heroic (R)"
     },
     "name": "Micro Missiles",
     "short": [
@@ -14017,7 +14106,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "40 (+4% per level)"
+        "per_level": 0.04,
+        "value": 40.0
       },
       {
         "text": " damage in a small area and Slowing by "
@@ -14231,7 +14321,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "25 (+4% per level)"
+        "per_level": 0.04,
+        "value": 25.0
       },
       {
         "text": " damage to nearby Heroes and causing them to run in Fear for "
@@ -14286,7 +14377,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "320 (+4% per level)"
+        "per_level": 0.04,
+        "value": 320.0
       },
       {
         "text": " damage with Molten Flame to enemy Heroes within "
@@ -14300,7 +14392,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "100 (+4% per level)"
+        "per_level": 0.04,
+        "value": 100.0
       },
       {
         "text": " damage over "
@@ -14321,7 +14414,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "80 (+4% per level)"
+        "per_level": 0.04,
+        "value": 80.0
       },
       {
         "text": " damage to all nearby enemies."
@@ -14652,7 +14746,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "77 (+4% per level)"
+        "per_level": 0.04,
+        "value": 77.0
       },
       {
         "text": " damage to enemies hit. \n\nMeteors prioritize landing on Heroes, otherwise they fall randomly in the area."
@@ -14753,7 +14848,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "18 (+4% per level)"
+        "per_level": 0.04,
+        "value": 18.0
       },
       {
         "text": " damage per second to all nearby enemies for the next "
@@ -14961,7 +15057,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "58 (+4% per level)"
+        "per_level": 0.04,
+        "value": 58.0
       },
       {
         "text": " damage to enemies in the area. Has "
@@ -15081,7 +15178,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "90 (+4% per level)"
+        "per_level": 0.04,
+        "value": 90.0
       },
       {
         "text": " for each Hero hit. This effect can only occur once per second."
@@ -15262,7 +15360,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "250 (+4% per level)"
+        "per_level": 0.04,
+        "value": 250.0
       },
       {
         "text": " when picked up. Lesser Healing Potions last for "
@@ -15384,7 +15483,7 @@ export const TALENTS = {
   "DeckardLorenado": {
     "ability": "DeckardLorenado",
     "hotkey": {
-      "label": "R"
+      "label": "Heroic (R)"
     },
     "name": "Lorenado",
     "short": [
@@ -15409,7 +15508,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "20 (+4% per level)"
+        "per_level": 0.04,
+        "value": 20.0
       },
       {
         "text": " damage to Heroes hit."
@@ -15519,7 +15619,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "140 (+4% per level)"
+        "per_level": 0.04,
+        "value": 140.0
       },
       {
         "text": " Shield for "
@@ -15557,7 +15658,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "114 (+4% per level)"
+        "per_level": 0.04,
+        "value": 114.0
       },
       {
         "text": " over "
@@ -15771,7 +15873,7 @@ export const TALENTS = {
   "DeckardStayAWhileAndListen": {
     "ability": "DeckardStayAWhileAndListen",
     "hotkey": {
-      "label": "R"
+      "label": "Heroic (R)"
     },
     "name": "Stay Awhile and Listen",
     "short": [
@@ -15982,7 +16084,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "125 (+4% per level)"
+        "per_level": 0.04,
+        "value": 125.0
       },
       {
         "text": " damage and Slowing them by "
@@ -16442,7 +16545,7 @@ export const TALENTS = {
   "DehakaHeroicAbilityAdaptation": {
     "ability": "DehakaAdaptation",
     "hotkey": {
-      "label": "R"
+      "label": "Heroic (R)"
     },
     "name": "Adaptation",
     "short": [
@@ -16473,7 +16576,7 @@ export const TALENTS = {
   "DehakaHeroicAbilityIsolation": {
     "ability": "DehakaIsolation",
     "hotkey": {
-      "label": "R"
+      "label": "Heroic (R)"
     },
     "name": "Isolation",
     "short": [
@@ -16487,7 +16590,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "200 (+4% per level)"
+        "per_level": 0.04,
+        "value": 200.0
       },
       {
         "text": " damage, revealing, Silencing, and Slowing them "
@@ -16932,7 +17036,9 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "1.3 (+4% per level)"
+        "digits": 1,
+        "per_level": 0.04,
+        "value": 1.25
       },
       {
         "text": " Health per second."
@@ -16942,7 +17048,7 @@ export const TALENTS = {
   "DemonHunterHeroicAbilityRainofVengeance": {
     "ability": "DemonHunterRainOfVengeance",
     "hotkey": {
-      "label": "R"
+      "label": "Heroic (R)"
     },
     "name": "Rain of Vengeance",
     "short": [
@@ -16956,7 +17062,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "250 (+4% per level)"
+        "per_level": 0.04,
+        "value": 250.0
       },
       {
         "text": " damage and Stuns enemies in the target area for "
@@ -16980,7 +17087,7 @@ export const TALENTS = {
   "DemonHunterHeroicAbilityStrafe": {
     "ability": "DemonHunterStrafe",
     "hotkey": {
-      "label": "R"
+      "label": "Heroic (R)"
     },
     "name": "Strafe",
     "short": [
@@ -17001,7 +17108,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "70 (+4% per level)"
+        "per_level": 0.04,
+        "value": 70.0
       },
       {
         "text": " damage per hit, prioritizing Heroes over Minions. Valla is able to move and use Vault while strafing. Lasts for "
@@ -17076,7 +17184,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "100 (+4% per level)"
+        "per_level": 0.04,
+        "value": 100.0
       },
       {
         "text": " damage and refund "
@@ -17114,7 +17223,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "34 (+4% per level)"
+        "per_level": 0.04,
+        "value": 34.0
       },
       {
         "text": " damage every "
@@ -17403,7 +17513,7 @@ export const TALENTS = {
   },
   "DemonHunterPunishment": {
     "hotkey": {
-      "label": "Trait",
+      "label": "W",
       "mark": "upgrade"
     },
     "name": "Punishment",
@@ -17501,7 +17611,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "60 (+4% per level)"
+        "per_level": 0.04,
+        "value": 60.0
       },
       {
         "text": " damage and Slow enemies by "
@@ -17745,7 +17856,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "33 (+4% per level)"
+        "per_level": 0.04,
+        "value": 33.0
       },
       {
         "text": " damage per second to nearby enemies."
@@ -17775,7 +17887,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "137 (+4% per level)"
+        "per_level": 0.04,
+        "value": 137.0
       },
       {
         "text": " damage and stunning enemies for "
@@ -17792,7 +17905,7 @@ export const TALENTS = {
   "DiabloHeroicAbilityApocalypse": {
     "ability": "DiabloApocalypse",
     "hotkey": {
-      "label": "R"
+      "label": "Heroic (R)"
     },
     "name": "Apocalypse",
     "short": [
@@ -17813,7 +17926,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "137 (+4% per level)"
+        "per_level": 0.04,
+        "value": 137.0
       },
       {
         "text": " damage and Stunning them for "
@@ -17830,7 +17944,7 @@ export const TALENTS = {
   "DiabloHeroicAbilityLightningBreath": {
     "ability": "DiabloLightningBreath",
     "hotkey": {
-      "label": "R"
+      "label": "Heroic (R)"
     },
     "name": "Lightning Breath",
     "short": [
@@ -17858,7 +17972,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "50 (+4% per level)"
+        "per_level": 0.04,
+        "value": 50.0
       },
       {
         "text": " damage every "
@@ -17960,7 +18075,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "100 (+4% per level)"
+        "per_level": 0.04,
+        "value": 100.0
       },
       {
         "text": " Spell Damage. Stores up to "
@@ -18684,7 +18800,7 @@ export const TALENTS = {
   "DryadHeroicAbilityLeapingStrike": {
     "ability": "DryadLeapingStrike",
     "hotkey": {
-      "label": "R"
+      "label": "Heroic (R)"
     },
     "name": "Leaping Strike",
     "short": [
@@ -18712,7 +18828,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "271 (+4% per level)"
+        "per_level": 0.04,
+        "value": 271.0
       },
       {
         "text": " damage.\n\nStores up to "
@@ -18729,7 +18846,7 @@ export const TALENTS = {
   "DryadHeroicAbilityThornwoodVine": {
     "ability": "DryadThornwoodVine",
     "hotkey": {
-      "label": "R"
+      "label": "Heroic (R)"
     },
     "name": "Thornwood Vine",
     "short": [
@@ -18743,7 +18860,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "184 (+4% per level)"
+        "per_level": 0.04,
+        "value": 184.0
       },
       {
         "text": " damage to all enemies in a line.\n\nStores up to "
@@ -18976,7 +19094,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "9 (+4% per level)"
+        "per_level": 0.04,
+        "value": 9.0
       },
       {
         "text": " per second. When an enemy Hero has "
@@ -18990,7 +19109,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "19 (+4% per level)"
+        "per_level": 0.04,
+        "value": 19.0
       },
       {
         "text": " per second."
@@ -19035,7 +19155,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "90 (+4% per level)"
+        "per_level": 0.04,
+        "value": 90.0
       },
       {
         "text": " damage, and applies Nature's Toxin."
@@ -19248,7 +19369,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "18 (+4% per level)"
+        "per_level": 0.04,
+        "value": 18.0
       },
       {
         "text": " damage. This deals "
@@ -19296,7 +19418,7 @@ export const TALENTS = {
   "ETCHeroicAbilityMoshPit": {
     "ability": "L90ETCMoshPit",
     "hotkey": {
-      "label": "R"
+      "label": "Heroic (R)"
     },
     "name": "Mosh Pit",
     "short": [
@@ -19327,7 +19449,7 @@ export const TALENTS = {
   "ETCHeroicAbilityStageDive": {
     "ability": "L90ETCStageDive",
     "hotkey": {
-      "label": "R"
+      "label": "Heroic (R)"
     },
     "name": "Stage Dive",
     "short": [
@@ -19348,7 +19470,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "330 (+4% per level)"
+        "per_level": 0.04,
+        "value": 330.0
       },
       {
         "text": " damage to enemies in the area, and slowing them by "
@@ -19614,7 +19737,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "50 (+4% per level)"
+        "per_level": 0.04,
+        "value": 50.0
       },
       {
         "text": " Health every second while it is active."
@@ -19724,7 +19848,7 @@ export const TALENTS = {
   "FaerieDragonHeroicAbilityBlinkHeal": {
     "ability": "BrightwingBlinkHealAllyDash",
     "hotkey": {
-      "label": "R"
+      "label": "Heroic (R)"
     },
     "name": "Blink Heal",
     "short": [
@@ -19738,7 +19862,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "200 (+4% per level)"
+        "per_level": 0.04,
+        "value": 200.0
       },
       {
         "text": ".\n\nStores up to "
@@ -19755,7 +19880,7 @@ export const TALENTS = {
   "FaerieDragonHeroicAbilityEmeraldWind": {
     "ability": "BrightwingEmeraldWind",
     "hotkey": {
-      "label": "R"
+      "label": "Heroic (R)"
     },
     "name": "Emerald Wind",
     "short": [
@@ -19776,7 +19901,12 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "225 "
+        "per_level": 0.04,
+        "value": 225.0
+      },
+      {
+        "color": "bfd4fd",
+        "text": " "
       },
       {
         "text": "damage and pushing enemies away."
@@ -19969,7 +20099,7 @@ export const TALENTS = {
   "FalstadHeroicAbilityHinterlandBlast": {
     "ability": "FalstadHinterlandBlast",
     "hotkey": {
-      "label": "R"
+      "label": "Heroic (R)"
     },
     "name": "Hinterland Blast",
     "short": [
@@ -19990,7 +20120,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "475 (+4.75% per level)"
+        "per_level": 0.0475,
+        "value": 475.0
       },
       {
         "text": " damage to enemies within a long line. The cooldown is reduced by "
@@ -20007,7 +20138,7 @@ export const TALENTS = {
   "FalstadHeroicAbilityMightyGust": {
     "ability": "FalstadMightyGust",
     "hotkey": {
-      "label": "R"
+      "label": "Heroic (R)"
     },
     "name": "Mighty Gust",
     "short": [
@@ -21076,7 +21207,7 @@ export const TALENTS = {
   "FenixHeroicAbilityPlanetCracker": {
     "ability": "FenixPlanetCracker",
     "hotkey": {
-      "label": "R"
+      "label": "Heroic (R)"
     },
     "name": "Planet Cracker",
     "short": [
@@ -21104,7 +21235,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "112 (+4% per level)"
+        "per_level": 0.04,
+        "value": 112.0
       },
       {
         "text": " damage every "
@@ -21121,7 +21253,7 @@ export const TALENTS = {
   "FenixHeroicAbilityPurificationSalvo": {
     "ability": "FenixPurificationSalvo",
     "hotkey": {
-      "label": "R"
+      "label": "Heroic (R)"
     },
     "name": "Purification Salvo",
     "short": [
@@ -21149,7 +21281,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "79 (+4% per level)"
+        "per_level": 0.04,
+        "value": 79.0
       },
       {
         "text": " damage each. Deals "
@@ -21333,7 +21466,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "79 (+4% per level)"
+        "per_level": 0.04,
+        "value": 79.0
       },
       {
         "text": " damage. Deals "
@@ -21430,7 +21564,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "800 (+4% per level)"
+        "per_level": 0.04,
+        "value": 800.0
       },
       {
         "text": " Shields. This effect has a "
@@ -21652,7 +21787,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "590 (+4% per level)"
+        "per_level": 0.04,
+        "value": 590.0
       },
       {
         "text": " damage over "
@@ -21714,7 +21850,7 @@ export const TALENTS = {
   "FirebatHeroicAbilityBunkerDrop": {
     "ability": "FirebatBunkerDrop",
     "hotkey": {
-      "label": "R"
+      "label": "Heroic (R)"
     },
     "name": "Bunker Drop",
     "short": [
@@ -21735,7 +21871,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "1435 (+4% per level)"
+        "per_level": 0.04,
+        "value": 1435.0
       },
       {
         "text": " Health. Blaze and his allies can enter and exit the Bunker at will. While in the Bunker, occupants gain access to Flamethrower, dealing "
@@ -21773,7 +21910,7 @@ export const TALENTS = {
   "FirebatHeroicAbilityCombustion": {
     "ability": "FirebatCombustion",
     "hotkey": {
-      "label": "R"
+      "label": "Heroic (R)"
     },
     "name": "Combustion",
     "short": [
@@ -21801,7 +21938,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "55 (+4% per level)"
+        "per_level": 0.04,
+        "value": 55.0
       },
       {
         "text": " damage to them every "
@@ -21915,7 +22053,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "260 (+4% per level)"
+        "per_level": 0.04,
+        "value": 260.0
       },
       {
         "text": " damage to the first enemy Hero hit."
@@ -22268,7 +22407,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "18 (+4% per level)"
+        "per_level": 0.04,
+        "value": 18.0
       },
       {
         "text": " damage over "
@@ -22321,7 +22461,7 @@ export const TALENTS = {
   },
   "GallBombsAway": {
     "hotkey": {
-      "label": "Trait",
+      "label": "E",
       "mark": "quest"
     },
     "name": "Bomb's Away",
@@ -22502,7 +22642,7 @@ export const TALENTS = {
   "GallHeroicAbilityShadowboltVolley": {
     "ability": "GallShadowboltVolley",
     "hotkey": {
-      "label": "R"
+      "label": "Heroic (R)"
     },
     "name": "Shadow Bolt Volley",
     "short": [
@@ -22537,7 +22677,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "87 (+4% per level)"
+        "per_level": 0.04,
+        "value": 87.0
       },
       {
         "text": " damage to the first target hit. The bolts fire towards your mouse."
@@ -22547,7 +22688,7 @@ export const TALENTS = {
   "GallHeroicAbilityTwistingNether": {
     "ability": "GallTwistingNether",
     "hotkey": {
-      "label": "R"
+      "label": "Heroic (R)"
     },
     "name": "Twisting Nether",
     "short": [
@@ -22582,7 +22723,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "353 (+5% per level)"
+        "per_level": 0.05,
+        "value": 353.0
       },
       {
         "text": " damage."
@@ -22591,7 +22733,7 @@ export const TALENTS = {
   },
   "GallKeepMoving": {
     "hotkey": {
-      "label": "Trait",
+      "label": "Z",
       "mark": "upgrade"
     },
     "name": "Keep Moving!",
@@ -22767,7 +22909,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "180 (+4% per level)"
+        "per_level": 0.04,
+        "value": 180.0
       },
       {
         "text": " damage over "
@@ -23031,7 +23174,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "111 (+4% per level)"
+        "per_level": 0.04,
+        "value": 111.0
       },
       {
         "text": " damage to a target enemy and Slow them by "
@@ -23276,7 +23420,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "350 (+4% per level)"
+        "per_level": 0.04,
+        "value": 350.0
       },
       {
         "text": " Shield for "
@@ -23397,7 +23542,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "165 (+4% per level)"
+        "per_level": 0.04,
+        "value": 165.0
       },
       {
         "text": " damage over "
@@ -23438,7 +23584,7 @@ export const TALENTS = {
   "GarroshHeroicAbilityDecimate": {
     "ability": "GarroshDecimate",
     "hotkey": {
-      "label": "R"
+      "label": "Heroic (R)"
     },
     "name": "Decimate",
     "short": [
@@ -23452,7 +23598,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "50 (+4% per level)"
+        "per_level": 0.04,
+        "value": 50.0
       },
       {
         "text": " damage to nearby enemies and Slow them by "
@@ -23497,7 +23644,7 @@ export const TALENTS = {
   "GarroshHeroicAbilityWarlordsChallenge": {
     "ability": "GarroshWarlordsChallenge",
     "hotkey": {
-      "label": "R"
+      "label": "Heroic (R)"
     },
     "name": "Warlord's Challenge",
     "short": [
@@ -23760,7 +23907,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "125 (+4% per level)"
+        "per_level": 0.04,
+        "value": 125.0
       },
       {
         "text": " damage."
@@ -23956,7 +24104,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "200 (+4% per level)"
+        "per_level": 0.04,
+        "value": 200.0
       },
       {
         "text": " damage for "
@@ -24885,14 +25034,16 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "330 (+4% per level)"
+        "per_level": 0.04,
+        "value": 330.0
       },
       {
         "text": " damage with Deflect, activate to release a Dragon Claw, dealing "
       },
       {
         "color": "bfd4fd",
-        "text": "190 (+4% per level)"
+        "per_level": 0.04,
+        "value": 190.0
       },
       {
         "text": " damage to all nearby enemies."
@@ -25033,7 +25184,7 @@ export const TALENTS = {
   "GenjiHeroicDragonblade": {
     "ability": "GenjiDragonblade",
     "hotkey": {
-      "label": "R"
+      "label": "Heroic (R)"
     },
     "name": "Dragonblade",
     "short": [
@@ -25054,7 +25205,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "240 (+4% per level)"
+        "per_level": 0.04,
+        "value": 240.0
       },
       {
         "text": " damage."
@@ -25064,7 +25216,7 @@ export const TALENTS = {
   "GenjiHeroicXStrike": {
     "ability": "GenjiXStrike",
     "hotkey": {
-      "label": "R"
+      "label": "Heroic (R)"
     },
     "name": "X-Strike",
     "short": [
@@ -25078,7 +25230,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "145 (+4% per level)"
+        "per_level": 0.04,
+        "value": 145.0
       },
       {
         "text": " damage. The slashes detonate after "
@@ -25092,7 +25245,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "290 (+4% per level)"
+        "per_level": 0.04,
+        "value": 290.0
       },
       {
         "text": " damage to enemies in their area."
@@ -25147,7 +25301,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "100 (+4% per level)"
+        "per_level": 0.04,
+        "value": 100.0
       },
       {
         "text": " bonus damage. Deals "
@@ -25261,7 +25416,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "115 (+4% per level)"
+        "per_level": 0.04,
+        "value": 115.0
       },
       {
         "text": " damage to all enemies in the area."
@@ -25340,7 +25496,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "142 (+4% per level)"
+        "per_level": 0.04,
+        "value": 142.0
       },
       {
         "text": " damage after "
@@ -25742,7 +25899,7 @@ export const TALENTS = {
   "GreymaneHeroicAbilityCursedBullet": {
     "ability": "GreymaneCursedBullet",
     "hotkey": {
-      "label": "R"
+      "label": "Heroic (R)"
     },
     "name": "Cursed Bullet",
     "short": [
@@ -25773,7 +25930,7 @@ export const TALENTS = {
   "GreymaneHeroicAbilityGoForTheThroat": {
     "ability": "GreymaneGoForTheThroat",
     "hotkey": {
-      "label": "R"
+      "label": "Heroic (R)"
     },
     "name": "Go for the Throat",
     "short": [
@@ -25794,7 +25951,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "355 (+4% per level)"
+        "per_level": 0.04,
+        "value": 355.0
       },
       {
         "text": " damage. If this kills them, the Ability can be used a second time within "
@@ -26322,7 +26480,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "365 (+4% per level)"
+        "per_level": 0.04,
+        "value": 365.0
       },
       {
         "text": " Health.\n\nStores up to "
@@ -26460,14 +26619,16 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "70 (+4% per level)"
+        "per_level": 0.04,
+        "value": 70.0
       },
       {
         "text": " damage on impact. If the enemy is hit by all three strikes, the third strike deals "
       },
       {
         "color": "bfd4fd",
-        "text": "242 (+4% per level)"
+        "per_level": 0.04,
+        "value": 242.0
       },
       {
         "text": " damage."
@@ -26753,7 +26914,7 @@ export const TALENTS = {
   "GuldanHorrify": {
     "ability": "GuldanHorrify",
     "hotkey": {
-      "label": "R"
+      "label": "Heroic (R)"
     },
     "name": "Horrify",
     "short": [
@@ -26774,7 +26935,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "120 (+4% per level)"
+        "per_level": 0.04,
+        "value": 120.0
       },
       {
         "text": " damage to enemy Heroes in an area and Fear them for "
@@ -26843,7 +27005,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "600 (+4% per level)"
+        "per_level": 0.04,
+        "value": 600.0
       },
       {
         "text": " damage to enemy Heroes causes the next cast of Life Tap to cost no Health and grant Gul'dan "
@@ -26921,7 +27084,7 @@ export const TALENTS = {
   "GuldanRainOfDestruction": {
     "ability": "GuldanRainOfDestruction",
     "hotkey": {
-      "label": "R"
+      "label": "Heroic (R)"
     },
     "name": "Rain of Destruction",
     "short": [
@@ -26949,7 +27112,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "165 (+4% per level)"
+        "per_level": 0.04,
+        "value": 165.0
       },
       {
         "text": " damage in a small area."
@@ -27021,7 +27185,7 @@ export const TALENTS = {
   "HanzoDragonsArrow": {
     "ability": "HanzoDragonsArrow",
     "hotkey": {
-      "label": "R"
+      "label": "Heroic (R)"
     },
     "name": "Dragon's Arrow",
     "short": [
@@ -27035,7 +27199,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "130 (+4% per level)"
+        "per_level": 0.04,
+        "value": 130.0
       },
       {
         "text": " damage to all nearby enemies and Stunning them for "
@@ -27049,7 +27214,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "260 (+4% per level)"
+        "per_level": 0.04,
+        "value": 260.0
       },
       {
         "text": " and the Stun duration to "
@@ -27063,7 +27229,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "390 (+4% per level)"
+        "per_level": 0.04,
+        "value": 390.0
       },
       {
         "text": " and the Stun duration to "
@@ -27080,7 +27247,7 @@ export const TALENTS = {
   "HanzoDragonstrike": {
     "ability": "HanzoDragonstrike",
     "hotkey": {
-      "label": "R"
+      "label": "Heroic (R)"
     },
     "name": "Dragonstrike",
     "short": [
@@ -27101,7 +27268,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "84 (+4% per level)"
+        "per_level": 0.04,
+        "value": 84.0
       },
       {
         "text": " damage every "
@@ -27404,7 +27572,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "132 (+4% per level)"
+        "per_level": 0.04,
+        "value": 132.0
       },
       {
         "text": " damage to each target hit by the impact.\n\nHanzo is Unstoppable during Play of the Game."
@@ -28175,7 +28344,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "23 (+4% per level)"
+        "per_level": 0.04,
+        "value": 23.0
       },
       {
         "text": " damage and are Slowed by "
@@ -28223,7 +28393,7 @@ export const TALENTS = {
   "HoggerHoardapult": {
     "ability": "HoggerHoardapult",
     "hotkey": {
-      "label": "R"
+      "label": "Heroic (R)"
     },
     "name": "Hoardapult",
     "short": [
@@ -28237,7 +28407,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "100 (+4% per level)"
+        "per_level": 0.04,
+        "value": 100.0
       },
       {
         "text": " damage and Slowing enemies by "
@@ -28480,7 +28651,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "7 (+4% per level)"
+        "per_level": 0.04,
+        "value": 7.0
       },
       {
         "text": " Health every second, increased by "
@@ -28662,7 +28834,7 @@ export const TALENTS = {
   "HoggerShockwave": {
     "ability": "HoggerShockwave",
     "hotkey": {
-      "label": "R"
+      "label": "Heroic (R)"
     },
     "name": "Shockwave",
     "short": [
@@ -28683,7 +28855,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "335 (+4% per level)"
+        "per_level": 0.04,
+        "value": 335.0
       },
       {
         "text": " damage and are Stunned for "
@@ -28697,7 +28870,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "230 (+4% per level)"
+        "per_level": 0.04,
+        "value": 230.0
       },
       {
         "text": " damage and are Stunned for "
@@ -28829,7 +29003,7 @@ export const TALENTS = {
   "IllidanHeroicAbilityMetamorphosis": {
     "ability": "IllidanMetamorphosis",
     "hotkey": {
-      "label": "R"
+      "label": "Heroic (R)"
     },
     "name": "Metamorphosis",
     "short": [
@@ -28843,14 +29017,16 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "46 (+4% per level)"
+        "per_level": 0.04,
+        "value": 46.0
       },
       {
         "text": " damage in the area. Temporarily increases maximum Health by "
       },
       {
         "color": "bfd4fd",
-        "text": "220 (+4% per level)"
+        "per_level": 0.04,
+        "value": 220.0
       },
       {
         "text": " for each Hero hit by the initial impact. Lasts for "
@@ -28867,7 +29043,7 @@ export const TALENTS = {
   "IllidanHeroicAbilityTheHunt": {
     "ability": "IllidanTheHunt",
     "hotkey": {
-      "label": "R"
+      "label": "Heroic (R)"
     },
     "name": "The Hunt",
     "short": [
@@ -28881,7 +29057,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "251 (+4% per level)"
+        "per_level": 0.04,
+        "value": 251.0
       },
       {
         "text": " damage on impact and stunning for "
@@ -29019,7 +29196,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "22 (+4% per level)"
+        "per_level": 0.04,
+        "value": 22.0
       },
       {
         "text": " damage a second for "
@@ -29050,7 +29228,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "180 (+4% per level)"
+        "per_level": 0.04,
+        "value": 180.0
       },
       {
         "text": " damage if used consecutively on a target within "
@@ -29385,7 +29564,7 @@ export const TALENTS = {
   "ImperiusAngelicArmaments": {
     "ability": "ImperiusAngelicArmaments",
     "hotkey": {
-      "label": "R"
+      "label": "Heroic (R)"
     },
     "name": "Angelic Armaments",
     "short": [
@@ -29399,7 +29578,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "850 (+4% per level)"
+        "per_level": 0.04,
+        "value": 850.0
       },
       {
         "text": " Shield for "
@@ -29427,7 +29607,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "140 (+4% per level)"
+        "per_level": 0.04,
+        "value": 140.0
       },
       {
         "text": " damage to the first enemy hit."
@@ -29451,7 +29632,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "600 (+4% per level)"
+        "per_level": 0.04,
+        "value": 600.0
       },
       {
         "text": " damage.\n\nIf a Shield granted to an allied Hero lasts "
@@ -29472,7 +29654,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "140 (+4% per level)"
+        "per_level": 0.04,
+        "value": 140.0
       },
       {
         "text": " damage."
@@ -29541,14 +29724,16 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "150 (+4% per level)"
+        "per_level": 0.04,
+        "value": 150.0
       },
       {
         "text": " damage to the target and nearby enemies and grants Imperius a "
       },
       {
         "color": "bfd4fd",
-        "text": "250 (+4% per level)"
+        "per_level": 0.04,
+        "value": 250.0
       },
       {
         "text": " point Shield for "
@@ -29949,7 +30134,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "212 (+4% per level)"
+        "per_level": 0.04,
+        "value": 212.0
       },
       {
         "text": " damage, dealing bonus damage with Valorous Brand marks."
@@ -30099,7 +30285,7 @@ export const TALENTS = {
   "ImperiusWrathOfTheAngiris": {
     "ability": "ImperiusWrathOfTheAngiris",
     "hotkey": {
-      "label": "R"
+      "label": "Heroic (R)"
     },
     "name": "Wrath of the Angiris",
     "short": [
@@ -30127,7 +30313,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "250 (+4% per level)"
+        "per_level": 0.04,
+        "value": 250.0
       },
       {
         "text": " damage to them, increased by "
@@ -30690,7 +30877,7 @@ export const TALENTS = {
   "JainaHeroicRingOfFrost": {
     "ability": "JainaRingOfFrost",
     "hotkey": {
-      "label": "R"
+      "label": "Heroic (R)"
     },
     "name": "Ring of Frost",
     "short": [
@@ -30711,7 +30898,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "310 (+4% per level)"
+        "per_level": 0.04,
+        "value": 310.0
       },
       {
         "text": " damage and Roots enemies for "
@@ -30735,7 +30923,7 @@ export const TALENTS = {
   "JainaHeroicSummonWaterElemental": {
     "ability": "JainaSummonWaterElemental",
     "hotkey": {
-      "label": "R"
+      "label": "Heroic (R)"
     },
     "name": "Summon Water Elemental",
     "short": [
@@ -30749,7 +30937,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "62 (+4% per level)"
+        "per_level": 0.04,
+        "value": 62.0
       },
       {
         "text": " damage, splash for "
@@ -30854,7 +31043,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "310 (+4% per level)"
+        "per_level": 0.04,
+        "value": 310.0
       },
       {
         "text": " damage and Roots enemies after the outer ring expires. Each enemy Hero hit reduces its cooldown by "
@@ -31299,7 +31489,7 @@ export const TALENTS = {
   "JunkratRIPTire": {
     "ability": "JunkratRIPTire",
     "hotkey": {
-      "label": "R"
+      "label": "Heroic (R)"
     },
     "name": "RIP-Tire",
     "short": [
@@ -31313,7 +31503,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "530 (+4% per level)"
+        "per_level": 0.04,
+        "value": 530.0
       },
       {
         "text": " Health that lasts "
@@ -31327,14 +31518,16 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "720 (+4% per level)"
+        "per_level": 0.04,
+        "value": 720.0
       },
       {
         "text": " damage to enemies near the center gradually reduced to "
       },
       {
         "color": "bfd4fd",
-        "text": "445 (+4% per level)"
+        "per_level": 0.04,
+        "value": 445.0
       },
       {
         "text": " to enemies on the edge."
@@ -31375,7 +31568,7 @@ export const TALENTS = {
   "JunkratRocketRide": {
     "ability": "JunkratRocketRide",
     "hotkey": {
-      "label": "R"
+      "label": "Heroic (R)"
     },
     "name": "Rocket Ride",
     "short": [
@@ -31403,7 +31596,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "935 (+4% per level)"
+        "per_level": 0.04,
+        "value": 935.0
       },
       {
         "text": " damage to nearby enemies and activating Total Mayhem. "
@@ -31813,7 +32007,7 @@ export const TALENTS = {
   "KaelthasHeroicAbilityPhoenix": {
     "ability": "KaelthasPhoenix",
     "hotkey": {
-      "label": "R"
+      "label": "Heroic (R)"
     },
     "name": "Phoenix",
     "short": [
@@ -31827,7 +32021,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "84 (+4% per level)"
+        "per_level": 0.04,
+        "value": 84.0
       },
       {
         "text": " damage to enemies along the way. The Phoenix persists for "
@@ -31841,14 +32036,16 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "84 (+4% per level)"
+        "per_level": 0.04,
+        "value": 84.0
       },
       {
         "text": " damage and splashing for "
       },
       {
         "color": "bfd4fd",
-        "text": "42 (+4% per level)"
+        "per_level": 0.04,
+        "value": 42.0
       },
       {
         "text": " damage."
@@ -31858,7 +32055,7 @@ export const TALENTS = {
   "KaelthasHeroicAbilityPyroblast": {
     "ability": "KaelthasPyroblast",
     "hotkey": {
-      "label": "R"
+      "label": "Heroic (R)"
     },
     "name": "Pyroblast",
     "short": [
@@ -31879,14 +32076,16 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "810 (+5% per level)"
+        "per_level": 0.05,
+        "value": 810.0
       },
       {
         "text": " damage to an enemy Hero and "
       },
       {
         "color": "bfd4fd",
-        "text": "405 (+5% per level)"
+        "per_level": 0.05,
+        "value": 405.0
       },
       {
         "text": " damage to enemies nearby."
@@ -32165,7 +32364,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "115 (+4% per level)"
+        "per_level": 0.04,
+        "value": 115.0
       },
       {
         "text": " Spell Damage. If both of these Attacks hit enemy Heroes, gain"
@@ -32303,7 +32503,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "94 (+4% per level)"
+        "per_level": 0.04,
+        "value": 94.0
       },
       {
         "text": " Health when activating Verdant Spheres."
@@ -32402,7 +32603,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "45 (+4% per level)"
+        "per_level": 0.04,
+        "value": 45.0
       },
       {
         "text": " damage and are Slowed by "
@@ -32639,7 +32841,7 @@ export const TALENTS = {
   "KelThuzadFrozenTomb": {
     "ability": "KelThuzadFrozenTomb",
     "hotkey": {
-      "label": "R"
+      "label": "Heroic (R)"
     },
     "name": "Frost Blast",
     "short": [
@@ -32653,14 +32855,16 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "115 (+2.5% per level)"
+        "per_level": 0.025,
+        "value": 115.0
       },
       {
         "text": " damage to its target and "
       },
       {
         "color": "bfd4fd",
-        "text": "275 (+2.5% per level)"
+        "per_level": 0.025,
+        "value": 275.0
       },
       {
         "text": " damage to enemies in the area. All enemies hit by Frost Blast are Rooted for "
@@ -32690,7 +32894,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "55 (+2.5% per level)"
+        "per_level": 0.025,
+        "value": 55.0
       },
       {
         "text": " damage each time they are damaged by Kel'Thuzad."
@@ -32881,7 +33086,7 @@ export const TALENTS = {
   "KelThuzadShadowFissure": {
     "ability": "KelThuzadShadowFissure",
     "hotkey": {
-      "label": "R"
+      "label": "Heroic (R)"
     },
     "name": "Shadow Fissure",
     "short": [
@@ -32902,7 +33107,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "320 (+2.5% per level)"
+        "per_level": 0.025,
+        "value": 320.0
       },
       {
         "text": " damage to enemy Heroes in its area. If an enemy Hero is hit, set its cooldown to "
@@ -32932,7 +33138,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "150 (+2.5% per level)"
+        "per_level": 0.025,
+        "value": 150.0
       },
       {
         "text": " damage to enemies in the path. Takedowns reset the cooldown of Shifting Malice."
@@ -32956,7 +33163,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "128 (+4% per level)"
+        "per_level": 0.04,
+        "value": 128.0
       },
       {
         "text": " Shield, stacking up to "
@@ -32970,7 +33178,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "270 (+2.5% per level)"
+        "per_level": 0.025,
+        "value": 270.0
       },
       {
         "text": " bonus damage to Heroes' Shields."
@@ -33092,7 +33301,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "50 (+4% per level)"
+        "per_level": 0.04,
+        "value": 50.0
       },
       {
         "text": " points of Assimilation Shields per second while active. While Assimilation is active, Kerrigan's Health and Mana regeneration is increased by "
@@ -33176,7 +33386,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "650 (+4% per level)"
+        "per_level": 0.04,
+        "value": 650.0
       },
       {
         "text": " Health for "
@@ -33230,7 +33441,7 @@ export const TALENTS = {
   "KerriganHeroicAbilityMaelstrom": {
     "ability": "KerriganMaelstrom",
     "hotkey": {
-      "label": "R"
+      "label": "Heroic (R)"
     },
     "name": "Maelstrom",
     "short": [
@@ -33244,7 +33455,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "74 (+4% per level)"
+        "per_level": 0.04,
+        "value": 74.0
       },
       {
         "text": " damage per second to nearby enemies. Lasts for "
@@ -33261,7 +33473,7 @@ export const TALENTS = {
   "KerriganHeroicAbilitySummonUltralisk": {
     "ability": "KerriganSummonUltralisk",
     "hotkey": {
-      "label": "R"
+      "label": "Heroic (R)"
     },
     "name": "Summon Ultralisk",
     "short": [
@@ -33282,7 +33494,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "225 (+4% per level)"
+        "per_level": 0.04,
+        "value": 225.0
       },
       {
         "text": " damage to the first enemy Hero hit and Stunning them for "
@@ -33358,7 +33571,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "60 (+4% per level)"
+        "per_level": 0.04,
+        "value": 60.0
       },
       {
         "text": " damage the next "
@@ -33488,7 +33702,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "50 (+4% per level)"
+        "per_level": 0.04,
+        "value": 50.0
       },
       {
         "text": " damage to nearby enemies. Generates "
@@ -33643,7 +33858,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "100 (+4% per level)"
+        "per_level": 0.04,
+        "value": 100.0
       },
       {
         "text": " points of Assimilation Shields."
@@ -33891,7 +34107,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "48 (+4% per level)"
+        "per_level": 0.04,
+        "value": 48.0
       },
       {
         "text": " damage to nearby enemy Heroes. The cooldown is reduced by "
@@ -33929,7 +34146,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "40 (+4% per level)"
+        "per_level": 0.04,
+        "value": 40.0
       },
       {
         "text": " damage per second to nearby enemies. \n\nWhile Drain Hope is active, gain "
@@ -33977,7 +34195,7 @@ export const TALENTS = {
   "LeoricHeroicAbilityEntomb": {
     "ability": "LeoricEntomb",
     "hotkey": {
-      "label": "R"
+      "label": "Heroic (R)"
     },
     "name": "Entomb",
     "short": [
@@ -34001,7 +34219,7 @@ export const TALENTS = {
   "LeoricHeroicAbilityMarchoftheBlackKing": {
     "ability": "LeoricMarchoftheBlackKing",
     "hotkey": {
-      "label": "R"
+      "label": "Heroic (R)"
     },
     "name": "March of the Black King",
     "short": [
@@ -34022,7 +34240,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "250 (+4% per level)"
+        "per_level": 0.04,
+        "value": 250.0
       },
       {
         "text": " damage, and Heroes hit heal Leoric for "
@@ -34060,7 +34279,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "50 (+4% per level)"
+        "per_level": 0.04,
+        "value": 50.0
       },
       {
         "text": " damage every "
@@ -34170,7 +34390,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "32 (+4% per level)"
+        "per_level": 0.04,
+        "value": 32.0
       },
       {
         "text": " Health and "
@@ -34670,7 +34891,7 @@ export const TALENTS = {
   "LiLiHeroicAbilityJugof1000Cups": {
     "ability": "LiLiJugof1000Cups",
     "hotkey": {
-      "label": "R"
+      "label": "Heroic (R)"
     },
     "name": "Jug of 1,000 Cups",
     "short": [
@@ -34712,7 +34933,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "75 (+4% per level)"
+        "per_level": 0.04,
+        "value": 75.0
       },
       {
         "text": " Health."
@@ -34722,7 +34944,7 @@ export const TALENTS = {
   "LiLiHeroicAbilityWaterDragon": {
     "ability": "LiLiWaterDragon",
     "hotkey": {
-      "label": "R"
+      "label": "Heroic (R)"
     },
     "name": "Water Dragon",
     "short": [
@@ -34750,7 +34972,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "300 (+4% per level)"
+        "per_level": 0.04,
+        "value": 300.0
       },
       {
         "text": " damage and slowing their Movement Speed by "
@@ -34818,7 +35041,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "160 (+4% per level)"
+        "per_level": 0.04,
+        "value": 160.0
       },
       {
         "text": " and make them Unstoppable for "
@@ -34981,14 +35205,16 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "13 (+4% per level)"
+        "per_level": 0.04,
+        "value": 13.0
       },
       {
         "text": " damage and "
       },
       {
         "color": "bfd4fd",
-        "text": "10 (+4% per level)"
+        "per_level": 0.04,
+        "value": 10.0
       },
       {
         "text": " healing."
@@ -35087,7 +35313,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "42 (+4% per level)"
+        "per_level": 0.04,
+        "value": 42.0
       },
       {
         "text": " over "
@@ -35189,7 +35416,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "149 (+4% per level)"
+        "per_level": 0.04,
+        "value": 149.0
       },
       {
         "text": ". Basic Attacks and Cloud Serpent attacks reduce the cooldown of Mistweaver by "
@@ -35358,7 +35586,7 @@ export const TALENTS = {
   "LostVikingsHeroicAbilityLongboatRaid": {
     "ability": "LostVikingsLongboatRaid",
     "hotkey": {
-      "label": "R"
+      "label": "Heroic (R)"
     },
     "name": "Longboat Raid!",
     "short": [
@@ -35372,14 +35600,16 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "128 (+4% per level)"
+        "per_level": 0.04,
+        "value": 128.0
       },
       {
         "text": " damage per second and can fire a mortar that deals "
       },
       {
         "color": "bfd4fd",
-        "text": "228 (+4% per level)"
+        "per_level": 0.04,
+        "value": 228.0
       },
       {
         "text": " damage in an area.  The boat has increased Health for each Viking inside. If the boat is destroyed by enemies, all Vikings are Stunned for "
@@ -35407,7 +35637,7 @@ export const TALENTS = {
   "LostVikingsHeroicAbilityPlayAgain": {
     "ability": "LostVikingsPlayAgain",
     "hotkey": {
-      "label": "R"
+      "label": "Heroic (R)"
     },
     "name": "Play Again!",
     "short": [
@@ -35506,7 +35736,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "34 (+4% per level)"
+        "per_level": 0.04,
+        "value": 34.0
       },
       {
         "text": " Health per second."
@@ -35552,7 +35783,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "34 (+4% per level)"
+        "per_level": 0.04,
+        "value": 34.0
       },
       {
         "text": " damage every second to nearby enemies."
@@ -35605,7 +35837,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "225 (+4% per level)"
+        "per_level": 0.04,
+        "value": 225.0
       },
       {
         "text": " damage."
@@ -35697,14 +35930,16 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "140 (+4% per level)"
+        "per_level": 0.04,
+        "value": 140.0
       },
       {
         "text": " to "
       },
       {
         "color": "bfd4fd",
-        "text": "308 (+4% per level)"
+        "per_level": 0.04,
+        "value": 308.0
       },
       {
         "text": " point Shield, increasing in strength for each Viking alive. Lasts "
@@ -35812,7 +36047,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "85 (+4% per level)"
+        "per_level": 0.04,
+        "value": 85.0
       },
       {
         "text": " damage to nearby enemies.  Deals "
@@ -35985,14 +36221,16 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "41 (+4% per level)"
+        "per_level": 0.04,
+        "value": 41.0
       },
       {
         "text": " damage to the target, and "
       },
       {
         "color": "bfd4fd",
-        "text": "105 (+4% per level)"
+        "per_level": 0.04,
+        "value": 105.0
       },
       {
         "text": " damage to all nearby Minions, Mercenaries and Monsters. Each Viking has their own cooldown."
@@ -36188,7 +36426,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "160 (+4% per level)"
+        "per_level": 0.04,
+        "value": 160.0
       },
       {
         "text": " damage and reducing all healing received by "
@@ -36302,7 +36541,7 @@ export const TALENTS = {
   "LucioHighFive": {
     "ability": "LucioHighFive",
     "hotkey": {
-      "label": "R"
+      "label": "Heroic (R)"
     },
     "name": "High Five",
     "short": [
@@ -36316,14 +36555,16 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "230 (+4% per level)"
+        "per_level": 0.04,
+        "value": 230.0
       },
       {
         "text": ", Lúcio is healed for "
       },
       {
         "color": "bfd4fd",
-        "text": "80 (+4% per level)"
+        "per_level": 0.04,
+        "value": 80.0
       },
       {
         "text": ", and both gain Unstoppable for "
@@ -36501,7 +36742,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "50 (+4% per level)"
+        "per_level": 0.04,
+        "value": 50.0
       },
       {
         "text": " damage per second and "
@@ -36525,7 +36767,7 @@ export const TALENTS = {
   "LucioSoundBarrier": {
     "ability": "LucioSoundBarrier",
     "hotkey": {
-      "label": "R"
+      "label": "Heroic (R)"
     },
     "name": "Sound Barrier",
     "short": [
@@ -36546,7 +36788,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "1488 (+4% per level)"
+        "per_level": 0.04,
+        "value": 1488.0
       },
       {
         "text": " point Shield that rapidly decays over "
@@ -36608,7 +36851,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "38 (+4% per level)"
+        "per_level": 0.04,
+        "value": 38.0
       },
       {
         "text": " Shield for "
@@ -36824,7 +37068,7 @@ export const TALENTS = {
   "MaievContainmentDisc": {
     "ability": "MaievContainmentDisc",
     "hotkey": {
-      "label": "R"
+      "label": "Heroic (R)"
     },
     "name": "Containment Disc",
     "short": [
@@ -36876,7 +37120,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "50 (+4% per level)"
+        "per_level": 0.04,
+        "value": 50.0
       },
       {
         "text": " Physical Damage to enemies around Maiev."
@@ -36945,7 +37190,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "77 (+4% per level)"
+        "per_level": 0.04,
+        "value": 77.0
       },
       {
         "text": " damage when it impacts."
@@ -37142,7 +37388,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "75 (+4% per level)"
+        "per_level": 0.04,
+        "value": 75.0
       },
       {
         "text": " damage to an enemy Hero, Slowing them by "
@@ -37562,7 +37809,7 @@ export const TALENTS = {
   "MaievWardensCage": {
     "ability": "MaievWardensCage",
     "hotkey": {
-      "label": "R"
+      "label": "Heroic (R)"
     },
     "name": "Warden's Cage",
     "short": [
@@ -37600,7 +37847,7 @@ export const TALENTS = {
   "MalGanisCarrionSwarm": {
     "ability": "MalGanisCarrionSwarm",
     "hotkey": {
-      "label": "R"
+      "label": "Heroic (R)"
     },
     "name": "Carrion Swarm",
     "short": [
@@ -37628,7 +37875,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "120 (+4% per level)"
+        "per_level": 0.04,
+        "value": 120.0
       },
       {
         "text": " damage per second to enemies.\n\nVampiric Touch heals for "
@@ -37659,7 +37907,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "132 (+4% per level)"
+        "per_level": 0.04,
+        "value": 132.0
       },
       {
         "text": " damage and Sleeping them for "
@@ -37676,7 +37925,7 @@ export const TALENTS = {
   "MalGanisDarkConversion": {
     "ability": "MalGanisDarkConversion",
     "hotkey": {
-      "label": "R"
+      "label": "Heroic (R)"
     },
     "name": "Dark Conversion",
     "short": [
@@ -37948,7 +38197,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "68 (+4% per level)"
+        "per_level": 0.04,
+        "value": 68.0
       },
       {
         "text": " damage. For each enemy Hero hit, gain "
@@ -38048,7 +38298,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "81 (+4% per level)"
+        "per_level": 0.04,
+        "value": 81.0
       },
       {
         "text": " damage."
@@ -38172,7 +38423,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "33 (+4% per level)"
+        "per_level": 0.04,
+        "value": 33.0
       },
       {
         "text": " damage per second to nearby enemies. This effect lasts for "
@@ -38315,7 +38567,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "70 (+4% per level)"
+        "per_level": 0.04,
+        "value": 70.0
       },
       {
         "text": " when damaging a nearby enemy Hero. This can occur once every "
@@ -38494,7 +38747,7 @@ export const TALENTS = {
   "MalfurionHeroicAbilityTranquility": {
     "ability": "MalfurionTranquility",
     "hotkey": {
-      "label": "R"
+      "label": "Heroic (R)"
     },
     "name": "Tranquility",
     "short": [
@@ -38508,7 +38761,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "80 (+4% per level)"
+        "per_level": 0.04,
+        "value": 80.0
       },
       {
         "text": " Health per second for "
@@ -38532,7 +38786,7 @@ export const TALENTS = {
   "MalfurionHeroicAbilityTwilightDream": {
     "ability": "MalfurionTwilightDream",
     "hotkey": {
-      "label": "R"
+      "label": "Heroic (R)"
     },
     "name": "Twilight Dream",
     "short": [
@@ -38553,7 +38807,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "310"
+        "per_level": 0.04,
+        "value": 310.0
       },
       {
         "text": " damage in a large area around Malfurion, Silencing enemies making them unable to use Abilities for "
@@ -39343,7 +39598,7 @@ export const TALENTS = {
   "MalthaelLastRites": {
     "ability": "MalthaelLastRites",
     "hotkey": {
-      "label": "R",
+      "label": "Heroic (R)",
       "mark": "quest"
     },
     "name": "Last Rites",
@@ -39714,7 +39969,7 @@ export const TALENTS = {
   "MalthaelTormentedSouls": {
     "ability": "MalthaelTormentedSouls",
     "hotkey": {
-      "label": "R"
+      "label": "Heroic (R)"
     },
     "name": "Tormented Souls",
     "short": [
@@ -40064,7 +40319,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "96 (+4% per level)"
+        "per_level": 0.04,
+        "value": 96.0
       },
       {
         "text": " damage over "
@@ -40078,7 +40334,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "400 (+4% per level)"
+        "per_level": 0.04,
+        "value": 400.0
       },
       {
         "text": " bonus damage to Heroes' Shields."
@@ -40109,7 +40366,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "258 (+4% per level)"
+        "per_level": 0.04,
+        "value": 258.0
       },
       {
         "text": " over "
@@ -40178,7 +40436,7 @@ export const TALENTS = {
   "MedicHeroicAbilityMedivacDropship": {
     "ability": "MedicMedivacDropship",
     "hotkey": {
-      "label": "R"
+      "label": "Heroic (R)"
     },
     "name": "Medivac Dropships",
     "short": [
@@ -40223,7 +40481,7 @@ export const TALENTS = {
   "MedicHeroicAbilityStimDrone": {
     "ability": "MedicStimDrone",
     "hotkey": {
-      "label": "R"
+      "label": "Heroic (R)"
     },
     "name": "Stim Drone",
     "short": [
@@ -40851,7 +41109,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "80 (+4% per level)"
+        "per_level": 0.04,
+        "value": 80.0
       },
       {
         "text": " damage to nearby enemies, plus "
@@ -40865,7 +41124,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "315 (+4% per level)"
+        "per_level": 0.04,
+        "value": 315.0
       },
       {
         "text": " additional damage."
@@ -40906,7 +41166,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "268 (+4% per level)"
+        "per_level": 0.04,
+        "value": 268.0
       },
       {
         "text": " damage with Force of Will reduces its cooldown to "
@@ -40961,7 +41222,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "268 (+4% per level)"
+        "per_level": 0.04,
+        "value": 268.0
       },
       {
         "text": " damage with a single cast of Force of Will grants "
@@ -40992,7 +41254,7 @@ export const TALENTS = {
   "MedivhLeyLineSeal": {
     "ability": "MedivhLeyLineSeal",
     "hotkey": {
-      "label": "R"
+      "label": "Heroic (R)"
     },
     "name": "Ley Line Seal",
     "short": [
@@ -41085,7 +41347,7 @@ export const TALENTS = {
   "MedivhPolyBomb": {
     "ability": "MedivhPolyBomb",
     "hotkey": {
-      "label": "R"
+      "label": "Heroic (R)"
     },
     "name": "Poly Bomb",
     "short": [
@@ -41416,7 +41678,7 @@ export const TALENTS = {
   "MeiOWAvalanche": {
     "ability": "MeiOWAvalanche",
     "hotkey": {
-      "label": "R"
+      "label": "Heroic (R)"
     },
     "name": "Avalanche",
     "short": [
@@ -41437,7 +41699,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "220 (+4% per level)"
+        "per_level": 0.04,
+        "value": 220.0
       },
       {
         "text": " damage and Stunning them for "
@@ -41773,7 +42036,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "17 (+4% per level)"
+        "per_level": 0.04,
+        "value": 16.5
       },
       {
         "text": " Health. "
@@ -41842,7 +42106,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "42 (+4% per level)"
+        "per_level": 0.04,
+        "value": 42.0
       },
       {
         "text": " damage. Blizzard's final Stun damage is increased by "
@@ -41859,7 +42124,7 @@ export const TALENTS = {
   "MeiOWIceWall": {
     "ability": "MeiOWIceWall",
     "hotkey": {
-      "label": "R"
+      "label": "Heroic (R)"
     },
     "name": "Ice Wall",
     "short": [
@@ -41952,7 +42217,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "24 (+4% per level)"
+        "per_level": 0.04,
+        "value": 24.0
       },
       {
         "text": " damage a second to nearby enemies for "
@@ -41990,7 +42256,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "210 (+4% per level)"
+        "per_level": 0.04,
+        "value": 210.0
       },
       {
         "text": " damage and have their Armor reduced by "
@@ -42159,7 +42426,7 @@ export const TALENTS = {
   "MephistoConsumeSouls": {
     "ability": "MephistoConsumeSouls",
     "hotkey": {
-      "label": "R"
+      "label": "Heroic (R)"
     },
     "name": "Consume Souls",
     "short": [
@@ -42180,7 +42447,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "357 (+4% per level)"
+        "per_level": 0.04,
+        "value": 357.0
       },
       {
         "text": " damage and are Slowed by "
@@ -42235,7 +42503,7 @@ export const TALENTS = {
   "MephistoDuranceOfHate": {
     "ability": "MephistoDuranceOfHate",
     "hotkey": {
-      "label": "R"
+      "label": "Heroic (R)"
     },
     "name": "Durance of Hate",
     "short": [
@@ -42263,7 +42531,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "250 (+4% per level)"
+        "per_level": 0.04,
+        "value": 250.0
       },
       {
         "text": " damage to them over the same duration.\n\nDurance of Hate spreads outwards from its initial target, Rooting and damaging additional nearby enemy Heroes."
@@ -42318,7 +42587,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "65 (+4% per level)"
+        "per_level": 0.04,
+        "value": 65.0
       },
       {
         "text": " bonus damage and grants Mephisto "
@@ -42733,7 +43003,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "120 (+4% per level)"
+        "per_level": 0.04,
+        "value": 120.0
       },
       {
         "text": " damage to nearby enemies."
@@ -42862,7 +43133,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "300 (+4% per level)"
+        "per_level": 0.04,
+        "value": 300.0
       },
       {
         "text": " Health and lasts "
@@ -42999,7 +43271,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "400 (+4% per level)"
+        "per_level": 0.04,
+        "value": 400.0
       },
       {
         "text": " Health and lasts "
@@ -43170,7 +43443,7 @@ export const TALENTS = {
   "MonkHeroicAbilityDivinePalm": {
     "ability": "MonkDivinePalm",
     "hotkey": {
-      "label": "R"
+      "label": "Heroic (R)"
     },
     "name": "Divine Palm",
     "short": [
@@ -43184,7 +43457,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "1200 (+4% per level)"
+        "per_level": 0.04,
+        "value": 1200.0
       },
       {
         "text": " if they take fatal damage in the next "
@@ -43201,7 +43475,7 @@ export const TALENTS = {
   "MonkHeroicAbilitySevenSidedStrike": {
     "ability": "MonkSevenSidedStrike",
     "hotkey": {
-      "label": "R"
+      "label": "Heroic (R)"
     },
     "name": "Seven-Sided Strike",
     "short": [
@@ -43271,7 +43545,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "14 (+4% per level)"
+        "per_level": 0.04,
+        "value": 14.0
       },
       {
         "text": " Mana, grants a stack of Insight, and gives "
@@ -43490,7 +43765,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "150 (+4% per level)"
+        "per_level": 0.04,
+        "value": 150.0
       },
       {
         "text": " Health and lasts "
@@ -43528,7 +43804,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "104 (+4% per level)"
+        "per_level": 0.04,
+        "value": 104.0
       },
       {
         "text": " and gives "
@@ -43597,7 +43874,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "15 (+4% per level)"
+        "per_level": 0.04,
+        "value": 15.0
       },
       {
         "text": " damage per second to nearby enemies and heal for "
@@ -43679,7 +43957,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "90 (+4% per level)"
+        "per_level": 0.04,
+        "value": 90.0
       },
       {
         "text": " per second, and raises Health threshold to "
@@ -43693,7 +43972,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "180 (+4% per level)"
+        "per_level": 0.04,
+        "value": 180.0
       },
       {
         "text": " per second Restoration."
@@ -43794,7 +44074,7 @@ export const TALENTS = {
   "MuradinHeroicAbilityAvatar": {
     "ability": "MuradinAvatar",
     "hotkey": {
-      "label": "R"
+      "label": "Heroic (R)"
     },
     "name": "Avatar",
     "short": [
@@ -43815,7 +44095,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "1000 (+4% per level)"
+        "per_level": 0.04,
+        "value": 1000.0
       },
       {
         "text": " Health."
@@ -43825,7 +44106,7 @@ export const TALENTS = {
   "MuradinHeroicAbilityHaymaker": {
     "ability": "MuradinHaymaker",
     "hotkey": {
-      "label": "R"
+      "label": "Heroic (R)"
     },
     "name": "Haymaker",
     "short": [
@@ -43839,14 +44120,16 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "319 (+4% per level)"
+        "per_level": 0.04,
+        "value": 319.0
       },
       {
         "text": " damage and knocking the target back, hitting enemies in the way for "
       },
       {
         "color": "bfd4fd",
-        "text": "319 (+4% per level)"
+        "per_level": 0.04,
+        "value": 319.0
       },
       {
         "text": " damage and knocking them aside."
@@ -44069,7 +44352,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "72 (+4% per level)"
+        "per_level": 0.04,
+        "value": 72.0
       },
       {
         "text": " damage."
@@ -44308,7 +44592,7 @@ export const TALENTS = {
   },
   "MurkyFasterFish": {
     "hotkey": {
-      "label": "Trait",
+      "label": "W",
       "mark": "upgrade"
     },
     "name": "Faster Fish",
@@ -44425,7 +44709,7 @@ export const TALENTS = {
   "MurkyHeroicAbilityMarchoftheMurlocs": {
     "ability": "MurkyMarchOfTheMurlocs",
     "hotkey": {
-      "label": "R"
+      "label": "Heroic (R)"
     },
     "name": "March of the Murlocs",
     "short": [
@@ -44446,7 +44730,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "130 (+4% per level)"
+        "per_level": 0.04,
+        "value": 130.0
       },
       {
         "text": " damage and slows its target by "
@@ -44477,7 +44762,7 @@ export const TALENTS = {
   "MurkyHeroicAbilityOctoGrab": {
     "ability": "MurkyOctoGrab",
     "hotkey": {
-      "label": "R"
+      "label": "Heroic (R)"
     },
     "name": "Octo-Grab",
     "short": [
@@ -44595,7 +44880,12 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "13700 (+4% per level)%"
+        "per_level": 0.04,
+        "value": 13700.0
+      },
+      {
+        "color": "bfd4fd",
+        "text": "%"
       },
       {
         "text": "."
@@ -44859,7 +45149,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "7 (+4% per level)"
+        "per_level": 0.04,
+        "value": 7.0
       },
       {
         "text": " damage a second and slow the target by "
@@ -44944,7 +45235,7 @@ export const TALENTS = {
   "NecromancerHeroicAbilityPoisonNova": {
     "ability": "NecromancerPoisonNova",
     "hotkey": {
-      "label": "R"
+      "label": "Heroic (R)"
     },
     "name": "Poison Nova",
     "short": [
@@ -44965,7 +45256,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "630 (+4% per level)"
+        "per_level": 0.04,
+        "value": 630.0
       },
       {
         "text": " damage to all enemies hit over "
@@ -44982,7 +45274,7 @@ export const TALENTS = {
   "NecromancerHeroicAbilitySkeletalMages": {
     "ability": "NecromancerSkeletalMages",
     "hotkey": {
-      "label": "R"
+      "label": "Heroic (R)"
     },
     "name": "Skeletal Mages",
     "short": [
@@ -45007,7 +45299,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "47 (+4% per level)"
+        "per_level": 0.04,
+        "value": 46.875
       },
       {
         "text": " damage a second and Slow them by "
@@ -45203,7 +45496,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "230 (+4% per level)"
+        "per_level": 0.04,
+        "value": 230.0
       },
       {
         "text": " damage to enemies in a line."
@@ -45460,7 +45754,7 @@ export const TALENTS = {
   },
   "NecromancerTalentMortalWound": {
     "hotkey": {
-      "label": "Trait",
+      "label": "Q",
       "mark": "upgrade"
     },
     "name": "Mortal Wound",
@@ -45644,7 +45938,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "210 (+4% per level)"
+        "per_level": 0.04,
+        "value": 210.0
       },
       {
         "text": " Health."
@@ -45712,7 +46007,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "108 (+4% per level)"
+        "per_level": 0.04,
+        "value": 108.0
       },
       {
         "text": " damage and Slows by "
@@ -45829,7 +46125,7 @@ export const TALENTS = {
   "NexusHunterFinalStrike": {
     "ability": "NexusHunterFinalStrike",
     "hotkey": {
-      "label": "R"
+      "label": "Heroic (R)"
     },
     "name": "Final Strike",
     "short": [
@@ -45850,7 +46146,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "410 (+4% per level)"
+        "per_level": 0.04,
+        "value": 410.0
       },
       {
         "text": " damage to enemies in a line. This damage is increased by "
@@ -46052,7 +46349,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "150 (+4% per level)"
+        "per_level": 0.04,
+        "value": 150.0
       },
       {
         "text": " damage."
@@ -46169,7 +46467,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "96 (+4% per level)"
+        "per_level": 0.04,
+        "value": 96.0
       },
       {
         "text": " Health over "
@@ -46289,7 +46588,7 @@ export const TALENTS = {
   "NexusHunterUnrelentingStrikes": {
     "ability": "NexusHunterUnrelentingStrikes",
     "hotkey": {
-      "label": "R"
+      "label": "Heroic (R)"
     },
     "name": "Unrelenting Strikes",
     "short": [
@@ -46303,7 +46602,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "44 (+4% per level)"
+        "per_level": 0.04,
+        "value": 44.0
       },
       {
         "text": " damage to nearby enemies every "
@@ -46324,7 +46624,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "160 (+4% per level)"
+        "per_level": 0.04,
+        "value": 160.0
       },
       {
         "text": " damage to nearby enemy Heroes and Stun them for "
@@ -46621,7 +46922,7 @@ export const TALENTS = {
   "NovaHeroicAbilityPrecisionStrike": {
     "ability": "NovaPrecisionStrike",
     "hotkey": {
-      "label": "R"
+      "label": "Heroic (R)"
     },
     "name": "Precision Strike",
     "short": [
@@ -46642,7 +46943,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "435 (+4% per level)"
+        "per_level": 0.04,
+        "value": 435.0
       },
       {
         "text": " damage to enemies within an area. Unlimited range."
@@ -46652,7 +46954,7 @@ export const TALENTS = {
   "NovaHeroicAbilityTripleTap": {
     "ability": "NovaTripleTap",
     "hotkey": {
-      "label": "R"
+      "label": "Heroic (R)"
     },
     "name": "Triple Tap",
     "short": [
@@ -46673,7 +46975,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "372 (+4% per level)"
+        "per_level": 0.04,
+        "value": 372.0
       },
       {
         "text": " damage each."
@@ -47034,7 +47337,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "170 (+4% per level)"
+        "per_level": 0.04,
+        "value": 170.0
       },
       {
         "text": " Shield for "
@@ -47213,7 +47517,7 @@ export const TALENTS = {
   "OrpheaCrushingJaws": {
     "ability": "OrpheaCrushingJaws",
     "hotkey": {
-      "label": "R"
+      "label": "Heroic (R)"
     },
     "name": "Crushing Jaws",
     "short": [
@@ -47234,7 +47538,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "250 (+4% per level)"
+        "per_level": 0.04,
+        "value": 250.0
       },
       {
         "text": " damage and Stunning them for "
@@ -47265,7 +47570,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "90 (+4% per level)"
+        "per_level": 0.04,
+        "value": 90.0
       },
       {
         "text": " Spell Damage to the target and all enemies around them."
@@ -47427,7 +47733,7 @@ export const TALENTS = {
   "OrpheaEternalFeast": {
     "ability": "OrpheaEternalFeast",
     "hotkey": {
-      "label": "R"
+      "label": "Heroic (R)"
     },
     "name": "Eternal Feast",
     "short": [
@@ -47448,7 +47754,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "210 (+4% per level)"
+        "per_level": 0.04,
+        "value": 210.0
       },
       {
         "text": " damage in an area. Eternal Feast repeats every "
@@ -47595,7 +47902,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "150 (+4% per level)"
+        "per_level": 0.04,
+        "value": 150.0
       },
       {
         "text": " damage to all nearby enemies after "
@@ -47609,7 +47917,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "182 (+4% per level)"
+        "per_level": 0.04,
+        "value": 182.0
       },
       {
         "text": " and gain "
@@ -47813,7 +48122,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "60 (+4% per level)"
+        "per_level": 0.04,
+        "value": 60.0
       },
       {
         "text": ". \n\nHeroes that die increase its damage by "
@@ -48061,7 +48371,7 @@ export const TALENTS = {
   "ProbiusNullGateHeroic": {
     "ability": "ProbiusNullGate",
     "hotkey": {
-      "label": "R"
+      "label": "Heroic (R)"
     },
     "name": "Null Gate",
     "short": [
@@ -48086,7 +48396,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "76 (+4% per level)"
+        "per_level": 0.04,
+        "value": 76.0
       },
       {
         "text": " damage per second and are Slowed by "
@@ -48131,7 +48442,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "78 (+5% per level)"
+        "per_level": 0.05,
+        "value": 78.0
       },
       {
         "text": " damage from the impact location in different directions.\n\n"
@@ -48234,7 +48546,7 @@ export const TALENTS = {
   "ProbiusPylonOverchargeHeroic": {
     "ability": "ProbiusPylonOvercharge",
     "hotkey": {
-      "label": "R"
+      "label": "Heroic (R)"
     },
     "name": "Pylon Overcharge",
     "short": [
@@ -48255,7 +48567,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "96 (+4% per level)"
+        "per_level": 0.04,
+        "value": 96.0
       },
       {
         "text": " damage per second. Pylons are Invulnerable for the duration."
@@ -48310,7 +48623,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "105 (+5% per level)"
+        "per_level": 0.05,
+        "value": 105.0
       },
       {
         "text": " damage over "
@@ -48341,14 +48655,16 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "28 (+4% per level)"
+        "per_level": 0.04,
+        "value": 28.0
       },
       {
         "text": " Shields per second, up to "
       },
       {
         "color": "bfd4fd",
-        "text": "112 (+4% per level)"
+        "per_level": 0.04,
+        "value": 112.0
       },
       {
         "text": ". Shields persist for "
@@ -48958,7 +49274,7 @@ export const TALENTS = {
   "RagnarosLavaWave": {
     "ability": "RagnarosLavaWaveTargetPoint",
     "hotkey": {
-      "label": "R"
+      "label": "Heroic (R)"
     },
     "name": "Lava Wave",
     "short": [
@@ -48972,7 +49288,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "240 (+4% per level)"
+        "per_level": 0.04,
+        "value": 240.0
       },
       {
         "text": " damage per second to non-Structure enemies in its path and instantly killing enemy Minions. Damage increased by "
@@ -49051,7 +49368,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "220 (+4% per level)"
+        "per_level": 0.04,
+        "value": 220.0
       },
       {
         "text": " damage. Enemies at its center take "
@@ -49263,7 +49581,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "600 (+4% per level)"
+        "per_level": 0.04,
+        "value": 600.0
       },
       {
         "text": " Health over "
@@ -49280,7 +49599,7 @@ export const TALENTS = {
   "RagnarosSulfurasSmash": {
     "ability": "RagnarosSulfurasSmash",
     "hotkey": {
-      "label": "R",
+      "label": "Heroic (R)",
       "mark": "quest"
     },
     "name": "Sulfuras Smash",
@@ -49302,14 +49621,16 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "250 (+4% per level)"
+        "per_level": 0.04,
+        "value": 250.0
       },
       {
         "text": " damage. Enemies in the center take "
       },
       {
         "color": "bfd4fd",
-        "text": "594 (+4% per level)"
+        "per_level": 0.04,
+        "value": 594.0
       },
       {
         "text": " damage instead and are Stunned for "
@@ -49717,7 +50038,7 @@ export const TALENTS = {
   "RaynorHeroicAbilityHyperion": {
     "ability": "RaynorHyperion",
     "hotkey": {
-      "label": "R"
+      "label": "Heroic (R)"
     },
     "name": "Hyperion",
     "short": [
@@ -49745,7 +50066,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "66 (+4% per level)"
+        "per_level": 0.04,
+        "value": 66.0
       },
       {
         "text": " damage every second. Every "
@@ -49759,7 +50081,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "794 (+4% per level)"
+        "per_level": 0.04,
+        "value": 794.0
       },
       {
         "text": " damage."
@@ -49769,7 +50092,7 @@ export const TALENTS = {
   "RaynorHeroicAbilityRaynorsRaiders": {
     "ability": "RaynorRaynorsRaider",
     "hotkey": {
-      "label": "R"
+      "label": "Heroic (R)"
     },
     "name": "Raynor's Raider",
     "short": [
@@ -49783,14 +50106,16 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "84 (+4% per level)"
+        "per_level": 0.04,
+        "value": 84.0
       },
       {
         "text": " damage per second and regenerates "
       },
       {
         "color": "bfd4fd",
-        "text": "75 (+4% per level)"
+        "per_level": 0.04,
+        "value": 75.0
       },
       {
         "text": " Health per second if it hasn't taken damage in the last "
@@ -49879,7 +50204,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "66 (+4% per level)"
+        "per_level": 0.04,
+        "value": 66.0
       },
       {
         "text": " damage every second. Every "
@@ -49893,7 +50219,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "395 (+4% per level)"
+        "per_level": 0.04,
+        "value": 395.0
       },
       {
         "text": " damage."
@@ -50279,7 +50606,7 @@ export const TALENTS = {
   "RehgarAncestralHealing": {
     "ability": "RehgarAncestralHealing",
     "hotkey": {
-      "label": "R"
+      "label": "Heroic (R)"
     },
     "name": "Ancestral Healing",
     "short": [
@@ -50300,7 +50627,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "1180 (+4% per level)"
+        "per_level": 0.04,
+        "value": 1180.0
       },
       {
         "text": " Health."
@@ -50331,7 +50659,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "590 (+4% per level)"
+        "per_level": 0.04,
+        "value": 590.0
       },
       {
         "text": "."
@@ -50372,7 +50701,7 @@ export const TALENTS = {
   "RehgarBloodlust": {
     "ability": "RehgarBloodlust",
     "hotkey": {
-      "label": "R"
+      "label": "Heroic (R)"
     },
     "name": "Bloodlust",
     "short": [
@@ -50469,7 +50798,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "90 (+4% per level)"
+        "per_level": 0.04,
+        "value": 90.0
       },
       {
         "text": " damage and Slows nearby enemies by "
@@ -50559,7 +50889,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "160 (+4% per level)"
+        "per_level": 0.04,
+        "value": 160.0
       },
       {
         "text": " Health over "
@@ -50716,7 +51047,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "125 (+4% per level)"
+        "per_level": 0.04,
+        "value": 125.0
       },
       {
         "text": " Health and lasts for "
@@ -51033,14 +51365,16 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "220 (+4% per level)"
+        "per_level": 0.04,
+        "value": 220.0
       },
       {
         "text": ".\n\nUsing Purge on an enemy Hero deals up to "
       },
       {
         "color": "bfd4fd",
-        "text": "330 (+4% per level)"
+        "per_level": 0.04,
+        "value": 330.0
       },
       {
         "text": " damage to Shields and reduces healing received by "
@@ -51345,7 +51679,7 @@ export const TALENTS = {
   "RexxarHeroicAbilityBestialWrath": {
     "ability": "RexxarBestialWrath",
     "hotkey": {
-      "label": "R"
+      "label": "Heroic (R)"
     },
     "name": "Bestial Wrath",
     "short": [
@@ -51376,7 +51710,7 @@ export const TALENTS = {
   "RexxarHeroicAbilityUnleashTheBoars": {
     "ability": "RexxarUnleashTheBoars",
     "hotkey": {
-      "label": "R"
+      "label": "Heroic (R)"
     },
     "name": "Unleash the Boars",
     "short": [
@@ -51390,7 +51724,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "110 (+4% per level)"
+        "per_level": 0.04,
+        "value": 110.0
       },
       {
         "text": " damage, revealing, and slowing enemies by "
@@ -51686,7 +52021,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "28 (+4% per level)"
+        "per_level": 0.04,
+        "value": 28.0
       },
       {
         "text": " damage per second to nearby enemies."
@@ -52027,7 +52363,7 @@ export const TALENTS = {
   "SamuroHeroicAbilityBladestorm": {
     "ability": "SamuroBladestorm",
     "hotkey": {
-      "label": "R"
+      "label": "Heroic (R)"
     },
     "name": "Bladestorm",
     "short": [
@@ -52055,7 +52391,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "180 (+4% per level)"
+        "per_level": 0.04,
+        "value": 180.0
       },
       {
         "text": " damage per second to nearby enemies."
@@ -52065,7 +52402,7 @@ export const TALENTS = {
   "SamuroHeroicAbilityIllusionMaster": {
     "ability": "SamuroIllusionMaster",
     "hotkey": {
-      "label": "R"
+      "label": "Heroic (R)"
     },
     "name": "Illusion Master",
     "short": [
@@ -52657,7 +52994,7 @@ export const TALENTS = {
   "SgtHammerHeroicAbilityBluntForceGun": {
     "ability": "SgtHammerBluntForceGun",
     "hotkey": {
-      "label": "R"
+      "label": "Heroic (R)"
     },
     "name": "Blunt Force Gun",
     "short": [
@@ -52671,7 +53008,12 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "500 (+3% per level) "
+        "per_level": 0.03,
+        "value": 500.0
+      },
+      {
+        "color": "bfd4fd",
+        "text": " "
       },
       {
         "text": "damage to enemies in its path.  Deals "
@@ -52688,7 +53030,7 @@ export const TALENTS = {
   "SgtHammerHeroicAbilityNapalmStrike": {
     "ability": "SgtHammerNapalmStrike",
     "hotkey": {
-      "label": "R"
+      "label": "Heroic (R)"
     },
     "name": "Napalm Strike",
     "short": [
@@ -52702,14 +53044,16 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "164 (+4% per level)"
+        "per_level": 0.04,
+        "value": 164.0
       },
       {
         "text": " damage on impact, and leaves a napalm area that deals "
       },
       {
         "color": "bfd4fd",
-        "text": "50 (+4% per level)"
+        "per_level": 0.04,
+        "value": 50.0
       },
       {
         "text": " damage per second. Lasts for "
@@ -53201,7 +53545,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "140 (+4% per level)"
+        "per_level": 0.04,
+        "value": 140.0
       },
       {
         "text": " damage over "
@@ -53253,7 +53598,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "15 (+4% per level)"
+        "per_level": 0.04,
+        "value": 15.0
       },
       {
         "text": " damage per second to nearby enemies. Hitting an enemy Hero with Hook or activating Shambling Horror increases this damage by "
@@ -53367,7 +53713,7 @@ export const TALENTS = {
   "StitchesHeroicAbilityGorge": {
     "ability": "StitchesGorge",
     "hotkey": {
-      "label": "R"
+      "label": "Heroic (R)"
     },
     "name": "Gorge",
     "short": [
@@ -53388,7 +53734,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "274 (+4% per level)"
+        "per_level": 0.04,
+        "value": 274.0
       },
       {
         "text": " damage. The trapped Hero cannot move or act and doesn't take damage from other sources."
@@ -53398,7 +53745,7 @@ export const TALENTS = {
   "StitchesHeroicAbilityPutridBile": {
     "ability": "StitchesPutridBile",
     "hotkey": {
-      "label": "R"
+      "label": "Heroic (R)"
     },
     "name": "Putrid Bile",
     "short": [
@@ -53412,7 +53759,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "37 (+4% per level)"
+        "per_level": 0.04,
+        "value": 37.0
       },
       {
         "text": " damage per second to enemies within, Slowing them by "
@@ -54100,7 +54448,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "230 (+4% per level)"
+        "per_level": 0.04,
+        "value": 230.0
       },
       {
         "text": " damage, applying a Weighted Pustule, and Silencing enemy Heroes inside for "
@@ -54321,7 +54670,7 @@ export const TALENTS = {
   "StukovHeroicAbilityFlailingSwipe": {
     "ability": "StukovFlailingSwipe",
     "hotkey": {
-      "label": "R"
+      "label": "Heroic (R)"
     },
     "name": "Flailing Swipe",
     "short": [
@@ -54349,7 +54698,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "62 (+4% per level)"
+        "per_level": 0.04,
+        "value": 62.0
       },
       {
         "text": " damage to enemies hit and knocking them away. Each swipe is larger than the previous."
@@ -54359,7 +54709,7 @@ export const TALENTS = {
   "StukovHeroicAbilityMassiveShove": {
     "ability": "StukovMassiveShove",
     "hotkey": {
-      "label": "R"
+      "label": "Heroic (R)"
     },
     "name": "Massive Shove",
     "short": [
@@ -54373,7 +54723,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "190 (+4% per level)"
+        "per_level": 0.04,
+        "value": 190.0
       },
       {
         "text": " damage and Stunning them for "
@@ -54663,7 +55014,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "300 (+4% per level)"
+        "per_level": 0.04,
+        "value": 300.0
       },
       {
         "text": " Health."
@@ -54926,7 +55278,7 @@ export const TALENTS = {
   "SylvanasHeroicAbilityWailingArrow": {
     "ability": "SylvanasWailingArrow",
     "hotkey": {
-      "label": "R"
+      "label": "Heroic (R)"
     },
     "name": "Wailing Arrow",
     "short": [
@@ -54940,7 +55292,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "228 (+4% per level)"
+        "per_level": 0.04,
+        "value": 228.0
       },
       {
         "text": " damage and Silence enemies in an area for "
@@ -54957,7 +55310,7 @@ export const TALENTS = {
   "SylvanasMindControl": {
     "ability": "SylvanasMindControlMissile",
     "hotkey": {
-      "label": "R"
+      "label": "Heroic (R)"
     },
     "name": "Mind Control",
     "short": [
@@ -55039,7 +55392,7 @@ export const TALENTS = {
   },
   "SylvanasTalentFesteringWounds": {
     "hotkey": {
-      "label": "Trait",
+      "label": "E",
       "mark": "upgrade"
     },
     "name": "Festering Wounds",
@@ -55284,7 +55637,7 @@ export const TALENTS = {
   },
   "SylvanasTalentUnstablePoison": {
     "hotkey": {
-      "label": "Trait",
+      "label": "W",
       "mark": "upgrade"
     },
     "name": "Unstable Poison",
@@ -55299,7 +55652,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "150 (+4% per level)"
+        "per_level": 0.04,
+        "value": 150.0
       },
       {
         "text": " damage to nearby Minions, Mercenaries, and Summons."
@@ -55548,7 +55902,7 @@ export const TALENTS = {
   },
   "TassadarBeamAlignment": {
     "hotkey": {
-      "label": "Trait",
+      "label": "Q",
       "mark": "upgrade"
     },
     "name": "Beam Alignment",
@@ -55615,7 +55969,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "92 (+4% per level)"
+        "per_level": 0.04,
+        "value": 92.0
       },
       {
         "text": " damage a second to nearby enemies and Slows them by "
@@ -55693,7 +56048,7 @@ export const TALENTS = {
   "TassadarHeroicAbilityArchon": {
     "ability": "TassadarArchon",
     "hotkey": {
-      "label": "R"
+      "label": "Heroic (R)"
     },
     "name": "Archon",
     "short": [
@@ -55728,14 +56083,16 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "140 (+4% per level)"
+        "per_level": 0.04,
+        "value": 140.0
       },
       {
         "text": " damage to the target and splashes "
       },
       {
         "color": "bfd4fd",
-        "text": "70 (+4% per level)"
+        "per_level": 0.04,
+        "value": 70.0
       },
       {
         "text": " damage to nearby enemies. Heroes hit have their Spell Armor reduced by "
@@ -55759,7 +56116,7 @@ export const TALENTS = {
   "TassadarHeroicAbilityBlackHole": {
     "ability": "TassadarBlackHole",
     "hotkey": {
-      "label": "R"
+      "label": "Heroic (R)"
     },
     "name": "Black Hole",
     "short": [
@@ -55780,7 +56137,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "310 (+4% per level)"
+        "per_level": 0.04,
+        "value": 310.0
       },
       {
         "text": " damage and Stuns the target for "
@@ -56086,7 +56444,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "12 (+4% per level)"
+        "per_level": 0.04,
+        "value": 12.0
       },
       {
         "text": " Health a second.\n\nActivate to Channel for up to "
@@ -56787,7 +57146,7 @@ export const TALENTS = {
   "ThrallHeroicAbilityEarthquake": {
     "ability": "ThrallEarthquake",
     "hotkey": {
-      "label": "R"
+      "label": "Heroic (R)"
     },
     "name": "Earthquake",
     "short": [
@@ -56829,7 +57188,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "50 (+4% per level)"
+        "per_level": 0.04,
+        "value": 50.0
       },
       {
         "text": " damage to enemy Heroes. Does "
@@ -56846,7 +57206,7 @@ export const TALENTS = {
   "ThrallHeroicAbilitySundering": {
     "ability": "Sundering",
     "hotkey": {
-      "label": "R"
+      "label": "Heroic (R)"
     },
     "name": "Sundering",
     "short": [
@@ -56867,7 +57227,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "290 (+4% per level)"
+        "per_level": 0.04,
+        "value": 290.0
       },
       {
         "text": " damage and shoving enemies to the side, Stunning them for "
@@ -57051,7 +57412,7 @@ export const TALENTS = {
   },
   "ThrallMasteryGraceOfAir": {
     "hotkey": {
-      "label": "Trait",
+      "label": "E",
       "mark": "upgrade"
     },
     "name": "Grace Of Air",
@@ -57340,7 +57701,7 @@ export const TALENTS = {
   "TinkerHeroicAbilityGravOBomb3000": {
     "ability": "TinkerGravOBomb3000",
     "hotkey": {
-      "label": "R"
+      "label": "Heroic (R)"
     },
     "name": "Grav-O-Bomb 3000",
     "short": [
@@ -57361,7 +57722,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "220 (+4% per level)"
+        "per_level": 0.04,
+        "value": 220.0
       },
       {
         "text": " damage and Stunning them for "
@@ -57392,7 +57754,7 @@ export const TALENTS = {
   "TinkerHeroicAbilityRoboGoblin": {
     "ability": "TinkerRoboGoblinPassive",
     "hotkey": {
-      "label": "R"
+      "label": "Heroic (R)"
     },
     "name": "Robo-Goblin",
     "short": [
@@ -57420,7 +57782,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "100 (+4% per level)"
+        "per_level": 0.04,
+        "value": 100.0
       },
       {
         "text": " bonus damage over "
@@ -57726,7 +58089,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "80 (+4% per level)"
+        "per_level": 0.04,
+        "value": 80.0
       },
       {
         "text": " bonus damage. This is equal to "
@@ -57991,7 +58355,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "240 (+4% per level)"
+        "per_level": 0.04,
+        "value": 240.0
       },
       {
         "text": " damage each to different targets. Heroes hit with these bombs are Slowed by "
@@ -58226,7 +58591,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "175 (+4% per level)"
+        "per_level": 0.04,
+        "value": 175.0
       },
       {
         "text": " damage and are knocked back. "
@@ -58409,7 +58775,7 @@ export const TALENTS = {
   "TychusHeroicAbilityCommandeerOdin": {
     "ability": "TychusCommandeerOdin",
     "hotkey": {
-      "label": "R"
+      "label": "Heroic (R)"
     },
     "name": "Commandeer Odin",
     "short": [
@@ -58447,7 +58813,7 @@ export const TALENTS = {
   "TychusHeroicAbilityDrakkenLaserDrill": {
     "ability": "TychusDrakkenLaserDrill",
     "hotkey": {
-      "label": "R"
+      "label": "Heroic (R)"
     },
     "name": "Drakken Laser Drill",
     "short": [
@@ -58461,7 +58827,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "142 (+4% per level)"
+        "per_level": 0.04,
+        "value": 142.0
       },
       {
         "text": " damage every second. Reactivate to assign a new target. Loses Health over "
@@ -58659,7 +59026,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "319 (+4% per level)"
+        "per_level": 0.04,
+        "value": 319.0
       },
       {
         "text": " damage in its area."
@@ -58814,7 +59182,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "75 (+4% per level)"
+        "per_level": 0.04,
+        "value": 75.0
       },
       {
         "text": " damage over "
@@ -59091,7 +59460,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "20 (+4% per level)"
+        "per_level": 0.04,
+        "value": 20.0
       },
       {
         "text": " Health over "
@@ -59176,7 +59546,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "12 (+4% per level)"
+        "per_level": 0.04,
+        "value": 12.0
       },
       {
         "text": " damage per second to nearby enemies. Teleporting increases this damage from Tyrael by "
@@ -59306,7 +59677,7 @@ export const TALENTS = {
   "TyraelHeroicAbilityJudgement": {
     "ability": "TyraelJudgment",
     "hotkey": {
-      "label": "R"
+      "label": "Heroic (R)"
     },
     "name": "Judgment",
     "short": [
@@ -59327,7 +59698,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "150 (+4% per level)"
+        "per_level": 0.04,
+        "value": 150.0
       },
       {
         "text": " damage and Stunning them for "
@@ -59341,7 +59713,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "75 (+4% per level)"
+        "per_level": 0.04,
+        "value": 75.0
       },
       {
         "text": " damage."
@@ -59351,7 +59724,7 @@ export const TALENTS = {
   "TyraelHeroicAbilitySanctification": {
     "ability": "TyraelSanctificationStationary",
     "hotkey": {
-      "label": "R"
+      "label": "Heroic (R)"
     },
     "name": "Sanctification",
     "short": [
@@ -59577,7 +59950,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "170 (+4% per level)"
+        "per_level": 0.04,
+        "value": 170.0
       },
       {
         "text": " damage to nearby Heroes and Summons.\n\nFor each enemy Hero damaged by Reciprocate or El'Druin's Might, Tyrael heals for "
@@ -59684,7 +60058,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "150 (+4% per level)"
+        "per_level": 0.04,
+        "value": 150.0
       },
       {
         "text": " Health if his Shield is destroyed. Does not increase the Shield amount gained by allies."
@@ -59987,7 +60362,7 @@ export const TALENTS = {
   "TyrandeHeroicAbilityShadowstalk": {
     "ability": "TyrandeShadowstalk",
     "hotkey": {
-      "label": "R"
+      "label": "Heroic (R)"
     },
     "name": "Shadowstalk",
     "short": [
@@ -60008,7 +60383,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "380 (+4% per level)"
+        "per_level": 0.04,
+        "value": 380.0
       },
       {
         "text": " Health over "
@@ -60032,7 +60408,7 @@ export const TALENTS = {
   "TyrandeHeroicAbilityStarfall": {
     "ability": "TyrandeStarfall",
     "hotkey": {
-      "label": "R"
+      "label": "Heroic (R)"
     },
     "name": "Starfall",
     "short": [
@@ -60046,7 +60422,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "92 (+4% per level)"
+        "per_level": 0.04,
+        "value": 92.0
       },
       {
         "text": " damage per second and Slow enemies by "
@@ -60519,7 +60896,7 @@ export const TALENTS = {
   },
   "UtherEternalDevotionArmorOfFaith": {
     "hotkey": {
-      "label": "Trait",
+      "label": "Q",
       "mark": "upgrade"
     },
     "name": "Armor of Faith",
@@ -60719,7 +61096,7 @@ export const TALENTS = {
   "UtherHeroicAbilityDivineShield": {
     "ability": "UtherDivineShield",
     "hotkey": {
-      "label": "R"
+      "label": "Heroic (R)"
     },
     "name": "Divine Shield",
     "short": [
@@ -60750,7 +61127,7 @@ export const TALENTS = {
   "UtherHeroicAbilityDivineStorm": {
     "ability": "UtherDivineStorm",
     "hotkey": {
-      "label": "R"
+      "label": "Heroic (R)"
     },
     "name": "Divine Storm",
     "short": [
@@ -60764,7 +61141,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "170"
+        "per_level": 0.04,
+        "value": 170.0
       },
       {
         "text": " damage and Stun nearby enemies for "
@@ -60794,7 +61172,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "13 (+4% per level)"
+        "per_level": 0.04,
+        "value": 13.0
       },
       {
         "text": " damage per second to nearby enemies. Basic Attacks against enemy Heroes increase this damage by"
@@ -61082,7 +61461,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "145 (+4% per level)"
+        "per_level": 0.04,
+        "value": 145.0
       },
       {
         "text": " damage to the target enemy, and gain the self-healing benefits of Holy Light. Shares a cooldown with Holy Light."
@@ -61345,7 +61725,7 @@ export const TALENTS = {
   "ValeeraCloakOfShadows": {
     "ability": "ValeeraCloakOfShadows",
     "hotkey": {
-      "label": "R"
+      "label": "Heroic (R)"
     },
     "name": "Cloak of Shadows",
     "short": [
@@ -61688,7 +62068,7 @@ export const TALENTS = {
   "ValeeraSmokeBomb": {
     "ability": "ValeeraSmokeBomb",
     "hotkey": {
-      "label": "R"
+      "label": "Heroic (R)"
     },
     "name": "Smoke Bomb",
     "short": [
@@ -62144,7 +62524,7 @@ export const TALENTS = {
   "VarianColossusSmash": {
     "ability": "VarianColossusSmash",
     "hotkey": {
-      "label": "R"
+      "label": "Heroic (R)"
     },
     "name": "Colossus Smash",
     "short": [
@@ -62158,7 +62538,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "185 (+4% per level)"
+        "per_level": 0.04,
+        "value": 185.0
       },
       {
         "text": " damage and lowering their Armor by "
@@ -62611,14 +62992,16 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "50 (+4% per level)"
+        "per_level": 0.04,
+        "value": 50.0
       },
       {
         "text": " damage, and up to "
       },
       {
         "color": "bfd4fd",
-        "text": "1400 (+4% per level)"
+        "per_level": 0.04,
+        "value": 1400.0
       },
       {
         "text": " bonus damage to their Shields.\n\n"
@@ -62642,7 +63025,7 @@ export const TALENTS = {
   "VarianTaunt": {
     "ability": "VarianTaunt",
     "hotkey": {
-      "label": "R"
+      "label": "Heroic (R)"
     },
     "name": "Taunt",
     "short": [
@@ -62820,7 +63203,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "350 (+4% per level)"
+        "per_level": 0.04,
+        "value": 350.0
       },
       {
         "text": " Health. When a nearby enemy Minion or Monster dies, the cooldown is reduced by "
@@ -62915,7 +63299,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "190 (+4% per level)"
+        "per_level": 0.04,
+        "value": 190.0
       },
       {
         "text": " and reapplies "
@@ -63023,7 +63408,7 @@ export const TALENTS = {
   "WhitemaneDivineReckoning": {
     "ability": "WhitemaneDivineReckoning",
     "hotkey": {
-      "label": "R"
+      "label": "Heroic (R)"
     },
     "name": "Divine Reckoning",
     "short": [
@@ -63051,7 +63436,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "50 (+4% per level)"
+        "per_level": 0.04,
+        "value": 50.0
       },
       {
         "text": " damage every "
@@ -63147,7 +63533,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "50 (+4% per level)"
+        "per_level": 0.04,
+        "value": 50.0
       },
       {
         "text": " damage every "
@@ -63283,7 +63670,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "300 (+4% per level)"
+        "per_level": 0.04,
+        "value": 300.0
       },
       {
         "text": " damage over "
@@ -63321,7 +63709,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "55 (+4% per level)"
+        "per_level": 0.04,
+        "value": 55.0
       },
       {
         "text": " Spell damage and remove the mark."
@@ -63331,7 +63720,7 @@ export const TALENTS = {
   "WhitemaneScarletAegis": {
     "ability": "WhitemaneScarletAegis",
     "hotkey": {
-      "label": "R"
+      "label": "Heroic (R)"
     },
     "name": "Scarlet Aegis",
     "short": [
@@ -63345,7 +63734,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "300 (+4% per level)"
+        "per_level": 0.04,
+        "value": 300.0
       },
       {
         "text": " and granting them "
@@ -63887,7 +64277,7 @@ export const TALENTS = {
   "WitchDoctorHeroicAbilityGargantuan": {
     "ability": "WitchDoctorGargantuan",
     "hotkey": {
-      "label": "R"
+      "label": "Heroic (R)"
     },
     "name": "Gargantuan",
     "short": [
@@ -63908,21 +64298,24 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "100 (+4% per level)"
+        "per_level": 0.04,
+        "value": 100.0
       },
       {
         "text": " damage when summoned, attacks for "
       },
       {
         "color": "bfd4fd",
-        "text": "140 (+4% per level)"
+        "per_level": 0.04,
+        "value": 140.0
       },
       {
         "text": " damage, and can be ordered to stomp nearby enemies. The Gargantuan's Stomp deals "
       },
       {
         "color": "bfd4fd",
-        "text": "240 (+4% per level)"
+        "per_level": 0.04,
+        "value": 240.0
       },
       {
         "text": " damage and Slows by "
@@ -63946,7 +64339,7 @@ export const TALENTS = {
   "WitchDoctorHeroicAbilityRavenousSpirits": {
     "ability": "WitchDoctorRavenousSpirit",
     "hotkey": {
-      "label": "R"
+      "label": "Heroic (R)"
     },
     "name": "Ravenous Spirit",
     "short": [
@@ -63960,7 +64353,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "230 (+4% per level)"
+        "per_level": 0.04,
+        "value": 230.0
       },
       {
         "text": " damage per second. Cannot move while channeling. Lasts for "
@@ -64157,7 +64551,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "319 (+4% per level)"
+        "per_level": 0.04,
+        "value": 318.75
       },
       {
         "text": " damage over "
@@ -64455,14 +64850,16 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "66 (+4% per level)"
+        "per_level": 0.04,
+        "value": 66.0
       },
       {
         "text": " to "
       },
       {
         "color": "bfd4fd",
-        "text": "165 (+4% per level)"
+        "per_level": 0.04,
+        "value": 165.0
       },
       {
         "text": " over "
@@ -64604,14 +65001,16 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "270 (+3% per level)"
+        "per_level": 0.03,
+        "value": 270.0
       },
       {
         "text": " to "
       },
       {
         "color": "bfd4fd",
-        "text": "371 (+3% per level)"
+        "per_level": 0.03,
+        "value": 371.25
       },
       {
         "text": "."
@@ -64911,7 +65310,7 @@ export const TALENTS = {
   "WizardHeroicAbilityDisintegrate": {
     "ability": "WizardDisintegrate",
     "hotkey": {
-      "label": "R"
+      "label": "Heroic (R)"
     },
     "name": "Disintegrate",
     "short": [
@@ -64925,7 +65324,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "480 (+5% per level)"
+        "per_level": 0.05,
+        "value": 480.0
       },
       {
         "text": " damage over "
@@ -64942,7 +65342,7 @@ export const TALENTS = {
   "WizardHeroicAbilityWaveOfForce": {
     "ability": "WizardWaveOfForce",
     "hotkey": {
-      "label": "R"
+      "label": "Heroic (R)"
     },
     "name": "Wave of Force",
     "short": [
@@ -64956,7 +65356,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "160 (+5% per level)"
+        "per_level": 0.05,
+        "value": 160.0
       },
       {
         "text": " damage."
@@ -64980,7 +65381,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "87 (+4% per level)"
+        "per_level": 0.04,
+        "value": 87.0
       },
       {
         "text": " damage."
@@ -65035,7 +65437,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "140 (+4% per level)"
+        "per_level": 0.04,
+        "value": 140.0
       },
       {
         "text": " damage."
@@ -65126,7 +65529,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "300 (+3% per level)"
+        "per_level": 0.03,
+        "value": 300.0
       },
       {
         "text": " damage to enemy Heroes near the destination."
@@ -65265,7 +65669,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "25 (+4% per level)"
+        "per_level": 0.04,
+        "value": 25.0
       },
       {
         "text": " damage."
@@ -65350,7 +65755,7 @@ export const TALENTS = {
   },
   "XalatathDarkBarrier": {
     "hotkey": {
-      "label": "Trait",
+      "label": "W",
       "mark": "upgrade"
     },
     "name": "Dark Barrier",
@@ -65463,7 +65868,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "9 (+4% per level)"
+        "per_level": 0.04,
+        "value": 9.0
       },
       {
         "text": " damage to enemies. Damage is increased the longer a target stands in the flames.\n\n"
@@ -65505,7 +65911,7 @@ export const TALENTS = {
   "XalatathHeroicAbilityVoidConvergence": {
     "ability": "XalatathVoidConvergence",
     "hotkey": {
-      "label": "R"
+      "label": "Heroic (R)"
     },
     "name": "Void Convergence",
     "short": [
@@ -65547,14 +65953,23 @@ export const TALENTS = {
       },
       {
         "color": "a7a7a7",
-        "text": "The Portal expires after 20 seconds.\nVoid Minions automatically choose a nearby lane to push.\nVoid Minion Basic Attacks deal 50 (+4% per level) damage per hit.\nVoid Minions lose Health over 12 seconds."
+        "text": "The Portal expires after 20 seconds.\nVoid Minions automatically choose a nearby lane to push.\nVoid Minion Basic Attacks deal "
+      },
+      {
+        "color": "a7a7a7",
+        "per_level": 0.04,
+        "value": 50.0
+      },
+      {
+        "color": "a7a7a7",
+        "text": " damage per hit.\nVoid Minions lose Health over 12 seconds."
       }
     ]
   },
   "XalatathHeroicAbilityVoidEruption": {
     "ability": "XalatathVoidEruption",
     "hotkey": {
-      "label": "R"
+      "label": "Heroic (R)"
     },
     "name": "Void Eruption",
     "short": [
@@ -65575,7 +65990,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "81 (+4% per level)"
+        "per_level": 0.04,
+        "value": 81.25
       },
       {
         "text": " damage and are Blinded for "
@@ -65589,21 +66005,24 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "320 (+4% per level)"
+        "per_level": 0.04,
+        "value": 320.0
       },
       {
         "text": " damage.\n\nCharging up this Ability increases its contact damage up to "
       },
       {
         "color": "bfd4fd",
-        "text": "146 (+4% per level)"
+        "per_level": 0.04,
+        "value": 146.25
       },
       {
         "text": " and its explosion damage up to "
       },
       {
         "color": "bfd4fd",
-        "text": "672 (+4% per level)"
+        "per_level": 0.04,
+        "value": 672.0
       },
       {
         "text": ".\n\n"
@@ -65631,7 +66050,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "200 (+4% per level)"
+        "per_level": 0.04,
+        "value": 200.0
       },
       {
         "text": " point Shield that rapidly decays.\n\n"
@@ -65804,7 +66224,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "250 (+4% per level)"
+        "per_level": 0.04,
+        "value": 250.0
       },
       {
         "text": " damage to enemies inside and Silences them for "
@@ -65873,14 +66294,24 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "450 (+4% per level)"
+        "per_level": 0.04,
+        "value": 450.0
       },
       {
         "text": " to enemies in the area.\n\n"
       },
       {
         "color": "a7a7a7",
-        "text": "Deals 75 (+4% per level) damage every 1 second."
+        "text": "Deals "
+      },
+      {
+        "color": "a7a7a7",
+        "per_level": 0.04,
+        "value": 75.0
+      },
+      {
+        "color": "a7a7a7",
+        "text": " damage every 1 second."
       }
     ]
   },
@@ -65967,14 +66398,23 @@ export const TALENTS = {
       },
       {
         "color": "a7a7a7",
-        "text": "Void Minions automatically choose a nearby lane to push.\nVoid Minion Basic Attacks deal 50 (+4% per level) damage per hit.\nVoid Minion loses Health over 12 seconds."
+        "text": "Void Minions automatically choose a nearby lane to push.\nVoid Minion Basic Attacks deal "
+      },
+      {
+        "color": "a7a7a7",
+        "per_level": 0.04,
+        "value": 50.0
+      },
+      {
+        "color": "a7a7a7",
+        "text": " damage per hit.\nVoid Minion loses Health over 12 seconds."
       }
     ]
   },
   "YrelArdentDefender": {
     "ability": "YrelArdentDefender",
     "hotkey": {
-      "label": "R"
+      "label": "Heroic (R)"
     },
     "name": "Ardent Defender",
     "short": [
@@ -66227,7 +66667,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "275 (+4% per level)"
+        "per_level": 0.04,
+        "value": 275.0
       },
       {
         "text": "."
@@ -66333,7 +66774,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "160 (+4% per level)"
+        "per_level": 0.04,
+        "value": 160.0
       },
       {
         "text": "."
@@ -66405,7 +66847,7 @@ export const TALENTS = {
   "YrelSacredGround": {
     "ability": "YrelSacredGround",
     "hotkey": {
-      "label": "R"
+      "label": "Heroic (R)"
     },
     "name": "Sacred Ground",
     "short": [
@@ -66636,7 +67078,7 @@ export const TALENTS = {
   "ZagaraHeroicAbilityDevouringMaw": {
     "ability": "ZagaraDevouringMaw",
     "hotkey": {
-      "label": "R"
+      "label": "Heroic (R)"
     },
     "name": "Devouring Maw",
     "short": [
@@ -66657,7 +67099,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "94 (+4% per level)"
+        "per_level": 0.04,
+        "value": 94.0
       },
       {
         "text": " damage per second.\n\n"
@@ -66671,7 +67114,7 @@ export const TALENTS = {
   "ZagaraHeroicAbilityNydusAssault": {
     "ability": "ZagaraNydusNetwork",
     "hotkey": {
-      "label": "R"
+      "label": "Heroic (R)"
     },
     "name": "Nydus Network",
     "short": [
@@ -66964,7 +67407,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "230 (+4% per level)"
+        "per_level": 0.04,
+        "value": 230.0
       },
       {
         "text": " damage over "
@@ -67085,7 +67529,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "450 (+4.5% per level)"
+        "per_level": 0.045,
+        "value": 450.0
       },
       {
         "text": " Health."
@@ -67549,7 +67994,7 @@ export const TALENTS = {
   "ZaryaHeroicAbilityExpulsionZone": {
     "ability": "ZaryaExpulsionZone",
     "hotkey": {
-      "label": "R"
+      "label": "Heroic (R)"
     },
     "name": "Expulsion Zone",
     "short": [
@@ -67563,7 +68008,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "124 (+4% per level)"
+        "per_level": 0.04,
+        "value": 124.0
       },
       {
         "text": " damage and creates an expulsion zone for "
@@ -67594,7 +68040,7 @@ export const TALENTS = {
   "ZaryaHeroicAbilityGravitonSurge": {
     "ability": "ZaryaGravitonSurge",
     "hotkey": {
-      "label": "R"
+      "label": "Heroic (R)"
     },
     "name": "Graviton Surge",
     "short": [
@@ -67622,7 +68068,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "30 (+4% per level)"
+        "per_level": 0.04,
+        "value": 30.0
       },
       {
         "text": " damage a second."
@@ -67766,7 +68213,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "25 (+4% per level)"
+        "per_level": 0.04,
+        "value": 25.0
       },
       {
         "text": " more damage and Slows Movement Speed by "
@@ -67804,7 +68252,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "110 (+4% per level)"
+        "per_level": 0.04,
+        "value": 110.0
       },
       {
         "text": " damage to nearby enemies."
@@ -67828,7 +68277,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "140 (+4% per level)"
+        "per_level": 0.04,
+        "value": 140.0
       },
       {
         "text": " damage. \n\n"
@@ -68066,7 +68516,9 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "5.35 (+4% per level)"
+        "digits": 2,
+        "per_level": 0.04,
+        "value": 5.348571428571428
       },
       {
         "text": " damage done by the bearer contributes "
@@ -68188,7 +68640,7 @@ export const TALENTS = {
   "ZeratulHeroicAbilityVoidPrison": {
     "ability": "ZeratulVoidPrison",
     "hotkey": {
-      "label": "R"
+      "label": "Heroic (R)"
     },
     "name": "Void Prison",
     "short": [
@@ -68282,7 +68734,7 @@ export const TALENTS = {
   "ZeratulMightOfTheNerazim": {
     "ability": "ZeratulMightOfTheNerazimPassive",
     "hotkey": {
-      "label": "R"
+      "label": "Heroic (R)"
     },
     "name": "Might Of The Nerazim",
     "short": [
@@ -68597,7 +69049,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "260 (+4% per level)"
+        "per_level": 0.04,
+        "value": 260.0
       },
       {
         "text": " damage for "
@@ -69030,7 +69483,7 @@ export const TALENTS = {
   "ZuljinGuillotine": {
     "ability": "ZuljinGuillotine",
     "hotkey": {
-      "label": "R"
+      "label": "Heroic (R)"
     },
     "name": "Guillotine",
     "short": [
@@ -69044,7 +69497,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "330 (+4% per level)"
+        "per_level": 0.04,
+        "value": 330.0
       },
       {
         "text": " damage plus bonus damage the lower his Health is."
@@ -69272,7 +69726,7 @@ export const TALENTS = {
   "ZuljinTazdingo": {
     "ability": "ZuljinTazdingo",
     "hotkey": {
-      "label": "R"
+      "label": "Heroic (R)"
     },
     "name": "Taz'dingo!",
     "short": [
@@ -69409,7 +69863,8 @@ export const TALENTS = {
       },
       {
         "color": "bfd4fd",
-        "text": "100 (+4% per level)"
+        "per_level": 0.04,
+        "value": 100.0
       },
       {
         "text": " damage and count as "

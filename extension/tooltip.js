@@ -1,9 +1,15 @@
 // The game's tooltip (StandardTooltip.StormLayout): one element outside the panels that
-// shows what the anchor under the pointer says, centred above it (the panel's buttons
-// anchor theirs TopCenter) or below it when the screen has no room above, kept inside
-// the screen. Inside an element with `data-tip-side="right"` (the talent panel) it
-// stands right of that element instead, level with the anchor, so it covers none of the
-// element's other anchors. It fades in and out (StandardTooltip's FadeTime, in the
+// shows what the anchor under the pointer says. Where it stands is up to the closest
+// `data-tip-side` around the anchor:
+//
+// - `corner` (the command card): its bottom left corner at the anchor's top right one, as
+//   the game places a command's tooltip;
+// - `right` (the talent panel): right of that whole element, level with the anchor, so it
+//   covers none of the element's other anchors;
+// - none: centred above the anchor (the scoreboard's buttons anchor theirs TopCenter), or
+//   below it when the screen has no room above.
+//
+// It is kept inside the screen, and fades in and out (StandardTooltip's FadeTime, in the
 // stylesheet).
 
 /** Between an anchor and its tooltip, in layout units. */
@@ -11,25 +17,37 @@ const GAP = 8;
 
 export class Tooltip {
   /**
-   * `element` is the tooltip. `describe(anchor, element)` fills it with what `anchor`
-   * says and returns whether it says anything.
+   * `element` is the tooltip. `describe(anchor, element, full)` fills it with what
+   * `anchor` says, whole when `full`, and returns whether it says anything.
    */
   constructor(element, describe) {
     this.element = element;
     this.describe = describe;
     this.anchor = null;
+    this.full = false;
+  }
+
+  get shown() {
+    return this.anchor !== null;
   }
 
   /** Shows what `anchor` says; hides the tooltip when it says nothing. */
   show(anchor) {
     if (anchor === this.anchor) return;
-    if (!this.describe(anchor, this.element)) {
+    if (!this.describe(anchor, this.element, this.full)) {
       this.hide();
       return;
     }
     this.anchor = anchor;
     this.place(anchor);
     this.element.classList.add("shown");
+  }
+
+  /** Whether texts read whole (the game's Alt). */
+  setFull(full) {
+    if (full === this.full) return;
+    this.full = full;
+    this.refresh();
   }
 
   hide() {
@@ -53,19 +71,19 @@ export class Tooltip {
     const target = anchor.getBoundingClientRect();
     const box = this.element.getBoundingClientRect();
     const gap = GAP * k;
-    const side = anchor.closest('[data-tip-side="right"]');
-    if (side) {
-      const middle = target.top + (target.height - box.height) / 2;
-      const right = side.getBoundingClientRect().right;
-      this.element.style.left = `${Math.min(right + gap, innerWidth - box.width)}px`;
-      this.element.style.top = `${Math.max(0, Math.min(middle, innerHeight - box.height))}px`;
-      return;
+    const around = anchor.closest("[data-tip-side]");
+    let left = target.left + (target.width - box.width) / 2;
+    let top = target.top - gap - box.height;
+    if (around?.dataset.tipSide === "corner") {
+      left = target.right;
+      top = target.top - box.height;
+    } else if (around?.dataset.tipSide === "right") {
+      left = around.getBoundingClientRect().right + gap;
+      top = target.top + (target.height - box.height) / 2;
+    } else if (top < 0) {
+      top = target.bottom + gap;
     }
-    const centred = target.left + (target.width - box.width) / 2;
-    const left = Math.max(0, Math.min(centred, innerWidth - box.width));
-    const above = target.top - gap - box.height;
-    const below = Math.min(target.bottom + gap, innerHeight - box.height);
-    this.element.style.left = `${left}px`;
-    this.element.style.top = `${above >= 0 ? above : Math.max(0, below)}px`;
+    this.element.style.left = `${Math.max(0, Math.min(left, innerWidth - box.width))}px`;
+    this.element.style.top = `${Math.max(0, Math.min(top, innerHeight - box.height))}px`;
   }
 }

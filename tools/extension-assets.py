@@ -73,11 +73,12 @@ storm_ui_ingame_talentpanel_talentselected storm_ui_ingame_talentpanel_talentuna
 storm_ui_talentborder storm_ui_talentborder_unavailable hud_btn_bg_ability_alphamask
 storm_ui_ingame_shop_shopbuttonnormal storm_ui_ingame_shop_shopbuttonselected
 storm_ui_ingame_shop_shopbuttonhover storm_ui_ingame_shop_shopbuttonavailable
+storm_ui_ingame_talentpanel_questiconborder
 storm_ui_heroselect_customizepanel_hotkeyborder_ability
 storm_ui_heroselect_customizepanel_hotkeyborder_heroic
 storm_ui_heroselect_customizepanel_hotkeyborder_passive
 storm_ui_heroselect_customizepanel_hotkeyborder_active
-storm_ui_heroselect_customizepanel_abilityframe_traitupgradearrow
+storm_ui_heroselect_customizepanel_abilityframe_upgradearrow
 """.split()
 UI += [
     f"storm_ui_deathrecap_{tab}_button{state}"
@@ -107,6 +108,9 @@ TIPS = {
     "showTalents": "UI/HeroLeaderPanel/ToggleDisplayButton/ShowTalents",
     "showDeathRecap": "UI/HeroLeaderPanel/ToggleDisplayButton/ShowDeathRecap",
 }
+
+# The hint under an ability's tooltip that talents change; `<h>` holds the key.
+SHOW_MORE = "UI/ShowTooltip"
 
 # The child element of each catalog entry this script reads.
 FIELDS = {"CHero": "ScoreScreenImage", "CTalent": "Face", "CButton": "Icon"}
@@ -173,7 +177,7 @@ class Game:
         return None if icon is None else png_name(icon)
 
 
-TIP_KEYS = set(TIPS.values())
+TIP_KEYS = {*TIPS.values(), SHOW_MORE}
 
 
 def plain(key, text):
@@ -182,6 +186,14 @@ def plain(key, text):
     if "<" in text:
         sys.exit(f"markup this script does not read in {key}: {text}")
     return text
+
+
+def show_more(text):
+    """The hint around its key, which the game binds to Alt."""
+    found = re.fullmatch(r"([^<]*)<h>%advancedTooltipsHotkey%</h>([^<]*)", text)
+    if found is None:
+        sys.exit(f"a hint this script does not read: {text}")
+    return {"before": found[1], "key": "Alt", "after": found[2]}
 
 
 def png_name(value):
@@ -207,13 +219,14 @@ def main():
         copy(args.extracted / font, OUT / "fonts" / Path(font).name)
 
     heroes = args.heroes or sorted(game.trees)
-    missing = [key for key in TIPS.values() if key not in game.tips]
+    missing = [key for key in TIP_KEYS if key not in game.tips]
     if missing:
         sys.exit(f"missing strings {missing}")
     catalog = {
         "heroes": {},
         "talents": {},
         "tips": {name: plain(key, game.tips[key]) for name, key in TIPS.items()},
+        "showMore": show_more(game.tips[SHOW_MORE]),
     }
     for hero in heroes:
         if hero not in game.trees:
@@ -240,18 +253,28 @@ def main():
                                     encoding="utf-8")
     abilities = hero_texts("abilities", args.extracted, heroes)
     (OUT / "abilities.js").write_text(abilities, encoding="utf-8")
-    # The module names each ability's icon by its texture; the extension holds them here.
-    listed = json.loads(abilities[abilities.index("{"):abilities.rindex("}") + 1])
-    icons = {a["icon"] for each in listed.values() for a in each if "icon" in a}
+    # The module names the icons of the abilities and the quests by their textures; the
+    # extension holds them here.
+    listed, quests = constants(abilities)
+    icons = {entry["icon"] for heroes in (listed, quests) for each in heroes.values()
+             for entry in each if "icon" in entry}
     for icon in icons:
         copy(game.texture(icon + ".png"), OUT / "img/abilities" / (icon + ".png"))
     print(f"{len(UI)} UI textures, {len(catalog['heroes'])} heroes, "
           f"{len(catalog['talents'])} talents, "
-          f"{sum(len(each) for each in listed.values())} abilities")
+          f"{sum(len(each) for each in listed.values())} abilities, "
+          f"{sum(len(each) for each in quests.values())} quests")
+
+
+def constants(module):
+    """The values of a generated module's constants, in order."""
+    return [json.loads(value) for value in
+            re.findall(r"^export const \w+ = (.*?);$", module, re.MULTILINE | re.DOTALL)]
 
 
 def hero_texts(kind, extracted, heroes):
-    """The JavaScript module of the heroes' talents or abilities, from the hots-data crate."""
+    """A JavaScript module of the heroes' texts (talents, or abilities and quests), from the
+    hots-data crate."""
     return subprocess.run(
         ["cargo", "run", "--quiet", "--release", "-p", "hots-data", "--",
          kind, "--extracted", str(extracted), *heroes],

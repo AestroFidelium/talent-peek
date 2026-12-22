@@ -366,6 +366,11 @@ export const CATALOG = {
       "portrait": "img/heroes/storm_ui_ingame_hero_leaderboard_zuljin.png"
     }
   },
+  "showMore": {
+    "after": ") for more information",
+    "before": "Hold (",
+    "key": "Alt"
+  },
   "talents": {
     "AbathurCombatStyleBombardStrain": "img/talents/storm_ui_icon_abathur_spawnlocust.png",
     "AbathurCombatStyleLocustBrood": "img/talents/storm_ui_icon_abathur_spawnlocust.png",
