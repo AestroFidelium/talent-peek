@@ -4,7 +4,8 @@
 //!
 //! The frame is drawn by the game's code, not its data; these rules are ours, fitted on
 //! what the game shows (Orphea's first tier: `Q` with the arrow, `E` with the quest mark,
-//! `Trait` with the arrow).
+//! `Trait` with the arrow; Uther's tiers 1, 4, 7, 10 and 16, where Armor of Faith is
+//! flagged `Trait` and names Holy Light: `Q`).
 
 use crate::catalog::Catalog;
 use crate::data::{GameData, LookupError};
@@ -26,6 +27,8 @@ pub struct Hotkey {
 pub enum Label {
     /// The key of the ability the talent belongs to; never `D`, which reads `Trait`.
     Key(Key),
+    /// The talent is a heroic ability.
+    Heroic,
     /// The talent belongs to the trait.
     Trait,
     /// The talent is an ability of its own, on no key (`Active`).
@@ -44,12 +47,13 @@ pub enum Mark {
 }
 
 impl Label {
-    /// The text as the game's English strings write it (`UI/Trait`, `UI/Active`,
-    /// `UI/Passive`).
+    /// The text as the game's English strings write it (`UI/Heroic`, `UI/Trait`,
+    /// `UI/Active`, `UI/Passive`).
     #[must_use]
     pub fn as_str(self) -> &'static str {
         match self {
             Self::Key(key) => key.as_str(),
+            Self::Heroic => "Heroic (R)",
             Self::Trait => "Trait",
             Self::Active => "Active",
             Self::Passive => "Passive",
@@ -106,8 +110,8 @@ impl TalentFields {
 
 impl Hotkey {
     /// The hotkey frame of a talent of `hero`'s tree. Its `Abil` names the ability it
-    /// belongs to, keyed as `hero`'s hero-select screen keys it; `Trait` puts it on the
-    /// trait; `Active` makes it an ability of its own (a heroic is one: no arrow);
+    /// belongs to, keyed as `hero`'s hero-select screen keys it; without a key `Trait` puts
+    /// it on the trait; `Active` makes it an ability of its own (a heroic is one: no arrow);
     /// `QuestData` makes it a quest.
     pub(crate) fn of_talent(talent: &TalentFields, hero: &Hero) -> Self {
         let key = talent
@@ -115,9 +119,10 @@ impl Hotkey {
             .as_deref()
             .and_then(|abil| hero.ability_of(abil).and_then(|ability| ability.key));
         let label = match key {
-            _ if talent.is_trait => Label::Trait,
-            Some(Key::D) => Label::Trait,
-            Some(key) => Label::Key(key),
+            Some(Key::R) if talent.active => Label::Heroic,
+            Some(key) if key != Key::D => Label::Key(key),
+            Some(_) => Label::Trait,
+            None if talent.is_trait => Label::Trait,
             None if talent.active => Label::Active,
             None => Label::Passive,
         };

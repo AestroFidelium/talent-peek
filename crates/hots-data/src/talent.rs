@@ -1,16 +1,15 @@
 //! A talent as the game shows it: its row in the talent panel (name, short description,
 //! hotkey frame) and its tooltip (name and description), as its button names them.
 
-use crate::button::{ButtonText, TextError, field};
+use crate::button::{TextError, field};
 use crate::catalog::Catalog;
 use crate::data::GameData;
+use crate::face::Face;
 use crate::hero::Hero;
 use crate::hotkey::{Hotkey, TalentFields};
-use crate::markup::Markup;
 use crate::palette::Palette;
-use crate::path::FieldPath;
 use crate::strings::GameStrings;
-use crate::tooltip::{Context, Rendered, render};
+use crate::tooltip::Rendered;
 
 /// A talent as its row and its tooltip show it.
 #[derive(Debug, Clone, PartialEq)]
@@ -45,25 +44,8 @@ impl TalentText {
         hero: &Hero,
         talent: &str,
     ) -> Result<Self, TextError> {
-        let face = field(data, Catalog::Talent, talent, "Face")?;
-        let short_key = data.text(
-            Catalog::Button,
-            &face,
-            &FieldPath::named("SimpleDisplayText"),
-        )?;
-        let ButtonText { name, tooltip } = ButtonText::read(data, strings, &face)?;
-        let context = Context {
-            data,
-            palette,
-            scaling: hero.scaling(),
-        };
-        let short = short_key
-            .and_then(|key| strings.get(&key))
-            .map(|text| {
-                text.parse::<Markup>()
-                    .map(|markup| render(&markup, &context))
-            })
-            .transpose()?;
+        let button = field(data, Catalog::Talent, talent, "Face")?;
+        let Face { name, short, text } = Face::read(data, strings, palette, hero, &button)?;
         let fields = TalentFields::read(data, talent)?;
         // An ability of its own that the hero-select screen lists: the talent is it.
         let ability = fields
@@ -78,7 +60,7 @@ impl TalentText {
             short,
             hotkey,
             ability,
-            text: render(&tooltip, &context),
+            text,
         })
     }
 }

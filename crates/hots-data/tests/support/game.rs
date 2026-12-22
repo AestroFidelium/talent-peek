@@ -1,6 +1,6 @@
 //! A tiny game: a hero with two talents and the abilities its hero-select screen lists,
 //! their buttons, strings and colours, in the shapes the extracted game has them; and, in
-//! the extracted game, a second hero whose talents cannot all be read.
+//! the extracted game, a second hero whose talents and quests cannot all be read.
 
 use std::fs;
 use std::path::Path;
@@ -296,7 +296,16 @@ pub(crate) fn extracted(root: &Path) {
             <CTalent id="ZealMute"><Face value="ZealMuteButton"/></CTalent>
             <CButton id="ZealBrokenButton"/>
             <CButton id="ZealMuteButton"/>
-            <CButton id="ZealSilence"/>"#,
+            <CButton id="ZealSilence"/>
+            <CUnit id="HeroZeal">
+              <BehaviorArray Link="ZealOath"/><BehaviorArray Link="ZealVow"/>
+            </CUnit>
+            <CBehaviorTokenCounter id="ZealOath">
+              <BehaviorCategories index="Quest" value="1"/><Face value="ZealBrokenButton"/>
+            </CBehaviorTokenCounter>
+            <CBehaviorTokenCounter id="ZealVow">
+              <BehaviorCategories index="Quest" value="1"/><Face value="ZealMuteButton"/>
+            </CBehaviorTokenCounter>"#,
         ),
     );
     // A formula the game's data gets wrong, and a talent with no strings at all.

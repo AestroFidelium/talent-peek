@@ -1,6 +1,7 @@
 //! A hero's ability as the game's tooltip shows it: its name, cost, cooldown and
 //! description.
 
+use crate::appended::Appended;
 use crate::button::{self, ButtonText, TextError};
 use crate::cooldown;
 use crate::cost;
@@ -19,6 +20,8 @@ pub struct Ability {
     pub id: String,
     /// Its key, if the game binds it to one.
     pub key: Option<Key>,
+    /// Whether it cannot be pressed: its tooltip shows no key.
+    pub passive: bool,
     /// Its name.
     pub name: String,
     /// What it costs (`Mana: 45`), if the tooltip shows a cost.
@@ -27,6 +30,8 @@ pub struct Ability {
     pub cooldown: Option<Rendered>,
     /// Its description, drawn.
     pub text: Rendered,
+    /// What its tooltip adds for the talents picked.
+    pub appended: Vec<Appended>,
     /// The name of its icon's texture (`storm_ui_icon_seer_bolt`), if it has one.
     pub icon: Option<String>,
 }
@@ -63,10 +68,16 @@ impl Ability {
         Ok(Self {
             id: listed.button.clone(),
             key: listed.key,
+            passive: listed.passive,
             name,
             cost: draw(cost::line(data, strings, abil, &listed.button)?)?,
             cooldown: draw(cooldown::line(data, strings, abil, &listed.button)?)?,
             text: render(&tooltip, &context),
+            appended: Appended::of_button(
+                data,
+                hero,
+                listed.card_button.as_deref().unwrap_or(&listed.button),
+            )?,
             icon: button::icon(data, &listed.button)?,
         })
     }

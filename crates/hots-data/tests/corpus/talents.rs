@@ -1,6 +1,7 @@
 use hots_data::tooltip::ValueError;
 
-use crate::corpus::{heroes, load, plain};
+use crate::corpus::{heroes, load};
+use crate::plain_support::plain;
 
 /// Blizzard now and then ships a slip in a formula and fixes it some patches later; the
 /// game reads past the ones seen so far (`100(…)`, `*-`, `--`, a trailing `,`), and so do

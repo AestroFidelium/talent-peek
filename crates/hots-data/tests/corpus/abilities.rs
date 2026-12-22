@@ -2,7 +2,8 @@ use hots_data::game::Game;
 use hots_data::layout::Key;
 use hots_data::tooltip::ValueError;
 
-use crate::corpus::{heroes, load, plain};
+use crate::corpus::{heroes, load};
+use crate::plain_support::plain;
 
 /// Every ability of every hero's hero-select screen reads, as the talents do (see
 /// `talents.rs` on Blizzard's slips; a statistic of the running match, such as the damage

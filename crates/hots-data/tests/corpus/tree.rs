@@ -3,7 +3,8 @@ use hots_data::hotkey::{Hotkey, Label, Mark};
 use hots_data::layout::Key;
 use hots_data::talent::TalentText;
 
-use crate::corpus::{heroes, load, plain};
+use crate::corpus::{heroes, load};
+use crate::plain_support::plain;
 
 fn talent(game: &Game, hero: &str, id: &str) -> TalentText {
     game.talents(&game.hero(hero).unwrap())
@@ -58,11 +59,49 @@ fn the_rows_are_the_games() {
     assert_eq!(
         jaws.hotkey,
         Hotkey {
-            label: Label::Key(Key::R),
+            label: Label::Heroic,
             mark: None
         }
     );
     assert_eq!(jaws.ability.as_deref(), Some("OrpheaCrushingJaws"));
+}
+
+/// The hotkey frames of Uther's rows as the game's talent panel shows them.
+#[test]
+#[ignore = "reads the extracted game from the corpus"]
+fn uthers_hotkeys_are_the_games() {
+    let game = load();
+    let uther = game.hero("Uther").unwrap();
+    let hotkeys: Vec<(String, &str, Option<Mark>)> = game
+        .talents(&uther)
+        .into_iter()
+        .map(|talent| {
+            let text = talent.text.unwrap();
+            (text.name, text.hotkey.label.as_str(), text.hotkey.mark)
+        })
+        .collect();
+    for (name, label, mark) in [
+        ("Silver Touch", "Q", Some(Mark::Quest)),
+        ("Wave of Light", "W", Some(Mark::Quest)),
+        ("Hammer of the Lightbringer", "E", Some(Mark::Quest)),
+        ("Holy Shock", "Active", None),
+        ("Pursuit of Justice", "E", Some(Mark::Upgrade)),
+        ("Holy Fire", "Passive", None),
+        ("Armor of Faith", "Q", Some(Mark::Upgrade)),
+        ("Guardian of Ancient Kings", "Trait", Some(Mark::Upgrade)),
+        ("Hand of Protection", "Active", None),
+        ("Divine Shield", "Heroic (R)", None),
+        ("Divine Storm", "Heroic (R)", None),
+        ("Beacon of Light", "Q", Some(Mark::Upgrade)),
+        ("Tyr's Deliverance", "W", Some(Mark::Upgrade)),
+        ("Benediction", "Active", None),
+    ] {
+        assert!(
+            hotkeys.contains(&(name.to_owned(), label, mark)),
+            "{name} is not {label} {mark:?}: {:?}",
+            hotkeys.iter().find(|(of, ..)| of == name)
+        );
+    }
 }
 
 /// Every hero's tree has seven tiers with the heroics in one; Chromie learns her talents

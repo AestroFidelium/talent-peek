@@ -6,7 +6,8 @@ use hots_data::data::GameData;
 use hots_data::hero::Hero;
 use hots_data::palette::Palette;
 use hots_data::strings::GameStrings;
-use hots_data::tooltip::Run;
+
+use crate::plain_support::plain;
 
 const STRINGS: &str = "Button/Name/Spell=Spell
 Button/Tooltip/Spell=Casts.
@@ -140,16 +141,7 @@ fn the_cooldown_shown_is_the_games() {
                 &hero.abilities()[0],
             )
             .unwrap();
-            let shown = ability.cooldown.map(|cooldown| {
-                cooldown
-                    .runs
-                    .iter()
-                    .map(|run| match run {
-                        Run::Text { text, .. } => text.as_str(),
-                        Run::QuestIcon => "[quest]",
-                    })
-                    .collect::<String>()
-            });
+            let shown = ability.cooldown.map(|cooldown| plain(&cooldown.runs));
             assert_eq!(shown, scenario.line());
         });
 }

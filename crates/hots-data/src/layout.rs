@@ -52,12 +52,16 @@ impl Key {
 #[derive(Debug, Default)]
 pub(crate) struct Layout(Vec<Placed>);
 
+/// A button on a command card.
 #[derive(Debug)]
-struct Placed {
-    face: Option<Box<str>>,
+pub(crate) struct Placed {
+    pub(crate) key: Key,
+    /// The button it shows (`CButton`).
+    pub(crate) face: Option<Box<str>>,
     /// The ability its command uses (`AbilCmd="SeerBolt,Execute"`).
     abil: Option<Box<str>>,
-    key: Key,
+    /// Whether it only shows what the hero has: pressing it does nothing.
+    pub(crate) passive: bool,
 }
 
 impl Layout {
@@ -77,15 +81,16 @@ impl Layout {
                             .attribute("AbilCmd")
                             .and_then(|command| command.split(',').next())
                             .map(Box::from),
+                        passive: button.attribute("Type") == Some("Passive"),
                     })
                 })
                 .collect(),
         )
     }
 
-    /// The key of the button `face`; for a button only the hero-select screen has, the
-    /// key of a command of its ability `abil`.
-    pub(crate) fn key(&self, face: &str, abil: Option<&str>) -> Option<Key> {
+    /// The button `face`; for one only the hero-select screen has, the button of its
+    /// ability `abil`.
+    pub(crate) fn placed(&self, face: &str, abil: Option<&str>) -> Option<&Placed> {
         let by_face = self
             .0
             .iter()
@@ -96,6 +101,6 @@ impl Layout {
                 .iter()
                 .find(|placed| placed.abil.as_deref() == Some(abil))
         };
-        by_face.or_else(by_abil).map(|placed| placed.key)
+        by_face.or_else(by_abil)
     }
 }

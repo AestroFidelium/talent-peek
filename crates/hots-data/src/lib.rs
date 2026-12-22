@@ -7,11 +7,13 @@
 //! their parents.
 
 pub mod ability;
+pub mod appended;
 pub mod button;
 pub mod catalog;
 pub mod constant;
 pub mod data;
 pub mod export;
+pub mod face;
 pub mod formula;
 pub mod game;
 pub mod hero;
@@ -21,6 +23,7 @@ pub mod markup;
 pub mod number;
 pub mod palette;
 pub mod path;
+pub mod quest;
 pub mod strings;
 pub mod talent;
 pub mod tooltip;

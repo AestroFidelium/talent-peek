@@ -10,6 +10,7 @@ use crate::button::TextError;
 use crate::data::{CatalogFileError, GameData, LookupError};
 use crate::hero::Hero;
 use crate::palette::Palette;
+use crate::quest::Quest;
 use crate::strings::GameStrings;
 use crate::talent::TalentText;
 
@@ -41,6 +42,15 @@ pub struct HeroAbilityText {
     pub id: String,
     /// Its tooltip.
     pub ability: Result<Ability, TextError>,
+}
+
+/// A quest a hero has from the start, or why its text cannot be read.
+#[derive(Debug, Clone)]
+pub struct HeroQuest {
+    /// Its button's id.
+    pub id: String,
+    /// Its text.
+    pub quest: Result<Quest, TextError>,
 }
 
 /// Why the extracted game cannot be loaded.
@@ -120,6 +130,22 @@ impl Game {
                 ability: Ability::read(&self.data, &self.strings, &self.palette, hero, listed),
             })
             .collect()
+    }
+
+    /// The quests the hero has from the start.
+    ///
+    /// # Errors
+    ///
+    /// When the parents of a behavior of the hero are missing or go round in a circle.
+    pub fn quests(&self, hero: &Hero) -> Result<Vec<HeroQuest>, LookupError> {
+        Ok(hero
+            .quests(&self.data)?
+            .into_iter()
+            .map(|id| HeroQuest {
+                quest: Quest::read(&self.data, &self.strings, &self.palette, hero, &id),
+                id,
+            })
+            .collect())
     }
 
     fn add_mod(&mut self, folder: &Path) -> Result<(), LoadError> {

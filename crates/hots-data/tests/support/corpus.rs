@@ -39,12 +39,13 @@ pub(crate) fn heroes(game: &Game) -> Vec<&str> {
     heroes
 }
 
-/// Drawn text as plain text, the quest icon as `[quest]`.
-pub(crate) fn plain(runs: &[Run]) -> String {
+/// The runs' text as a hero of `level` reads it.
+pub(crate) fn plain_at(level: u8, runs: &[Run]) -> String {
     runs.iter()
         .map(|run| match run {
-            Run::Text { text, .. } => text.as_str(),
-            Run::QuestIcon => "[quest]",
+            Run::Text { text, .. } => text.clone(),
+            Run::Growing { number, .. } => number.precision.format(number.at(level)).unwrap(),
+            Run::QuestIcon => "[quest]".to_owned(),
         })
         .collect()
 }

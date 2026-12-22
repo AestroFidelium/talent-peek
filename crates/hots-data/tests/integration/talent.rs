@@ -5,6 +5,7 @@ use hots_data::talent::TalentText;
 use hots_data::tooltip::Run;
 
 use crate::game_support::{data, palette, strings};
+use crate::plain_support::plain;
 
 #[test]
 fn a_hero_lists_its_talents_in_the_order_of_its_tree() {
@@ -22,17 +23,8 @@ fn a_talent_reads_its_name_and_description_through_its_button() {
     let hero = Hero::read(&data, "Seer").unwrap();
     let dread = TalentText::read(&data, &strings, &palette, &hero, "SeerGrowingDread").unwrap();
     assert_eq!(dread.name, "Growing Dread");
-    let text: String = dread
-        .text
-        .runs
-        .iter()
-        .map(|run| match run {
-            Run::Text { text, .. } => text.as_str(),
-            Run::QuestIcon => "[quest]",
-        })
-        .collect();
     assert_eq!(
-        text,
+        plain(&dread.text.runs),
         "Increase Dread's damage by 50%.\n\n[quest]Quest: Dread deals 85 (+4% per level) damage."
     );
 

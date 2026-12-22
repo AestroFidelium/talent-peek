@@ -9,14 +9,7 @@ use hots_data::tooltip::{Rendered, Run};
 use crate::game_support::{data, palette, strings};
 
 fn plain(rendered: &Rendered) -> String {
-    rendered
-        .runs
-        .iter()
-        .map(|run| match run {
-            Run::Text { text, .. } => text.as_str(),
-            Run::QuestIcon => "[quest]",
-        })
-        .collect()
+    crate::plain_support::plain(&rendered.runs)
 }
 
 fn listed<'a>(hero: &'a Hero, button: &str) -> &'a HeroAbility {

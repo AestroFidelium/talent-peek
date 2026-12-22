@@ -44,6 +44,20 @@ impl FieldPath {
         )
     }
 
+    /// The path with an array's first element named by the array alone, as the data may
+    /// write it either way: `Amount[0]` is `Amount`.
+    pub(crate) fn without_zeros(&self) -> Self {
+        Self(
+            self.0
+                .iter()
+                .map(|segment| Segment {
+                    name: segment.name.clone(),
+                    index: segment.index.clone().filter(|index| &**index != "0"),
+                })
+                .collect(),
+        )
+    }
+
     /// The segments, outermost first.
     #[must_use]
     pub fn segments(&self) -> &[Segment] {
