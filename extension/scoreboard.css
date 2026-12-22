@@ -625,6 +625,14 @@ body {
   --bottom: #d5ffaf;
 }
 
+/*
+ * It leads off Twitch, to Heroes Profile, and must say so. Metronic draws its diagonal
+ * arrows the wrong way round: its U+2199 is the one that points up and right.
+ */
+.player-name[href]::after {
+  content: "\a0\2199";
+}
+
 a.t[href]:hover {
   text-decoration: underline;
   text-decoration-color: currentcolor;

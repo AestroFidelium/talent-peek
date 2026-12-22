@@ -366,10 +366,76 @@ export const CATALOG = {
       "portrait": "img/heroes/storm_ui_ingame_hero_leaderboard_zuljin.png"
     }
   },
-  "showMore": {
-    "after": ") for more information",
-    "before": "Hold (",
-    "key": "Alt"
+  "quests": {
+    "Alarak": [
+      "img/abilities/storm_ui_icon_alarak_sadism.png"
+    ],
+    "Arthas": [
+      "img/abilities/storm_ui_icon_arthas_frostmournehungers_off.png"
+    ],
+    "Azmodan": [
+      "img/abilities/storm_ui_icon_azmodan_globeofannihilation.png"
+    ],
+    "Butcher": [
+      "img/abilities/storm_ui_icon_butcher_freshmeat.png"
+    ],
+    "Deathwing": [
+      "img/abilities/storm_ui_icon_deathwing_cataclysm.png"
+    ],
+    "Diablo": [
+      "img/abilities/storm_ui_icon_diablo_blacksoulstone_var1.png"
+    ],
+    "Jaina": [
+      "img/abilities/storm_ui_icon_jaina_frostbite.png"
+    ],
+    "KelThuzad": [
+      "img/abilities/storm_ui_icon_kel'thuzad_powerofthecolddark.png"
+    ],
+    "Kerrigan": [
+      "img/abilities/storm_ui_icon_kerrigan_ravage.png"
+    ],
+    "LostVikings": [
+      "img/abilities/storm_ui_icon_lostvikings_vikinghoard.png"
+    ],
+    "Maiev": [
+      "img/abilities/storm_ui_icon_maiev_trait.png"
+    ],
+    "Medivh": [
+      "img/abilities/storm_ui_icon_medivh_arcanemissile.png"
+    ],
+    "Muradin": [
+      "img/abilities/storm_ui_icon_muradin_stormbolt.png"
+    ],
+    "Murky": [
+      "img/abilities/storm_ui_icon_murky_pufferfish.png"
+    ],
+    "NexusHunter": [
+      "img/abilities/storm_ui_icon_nexushunter_w.png"
+    ],
+    "Nova": [
+      "img/abilities/storm_ui_icon_nova_snipe.png"
+    ],
+    "Stitches": [
+      "img/abilities/storm_ui_icon_stitches_hook.png"
+    ],
+    "Sylvanas": [
+      "img/abilities/storm_ui_icon_sylvanas_blackarrows.png"
+    ],
+    "Tyrande": [
+      "img/abilities/storm_ui_icon_tyrande_lunarflare.png"
+    ],
+    "Whitemane": [
+      "img/abilities/storm_ui_icon_whitemane_lash.png"
+    ],
+    "WitchDoctor": [
+      "img/abilities/storm_ui_icon_nazeebo_voodooritual.png"
+    ],
+    "Xalatath": [
+      "img/abilities/storm_ui_icon_xalatath_trait.png"
+    ],
+    "Zuljin": [
+      "img/abilities/storm_ui_icon_talent_seasonedmarksman.png"
+    ]
   },
   "talents": {
     "AbathurCombatStyleBombardStrain": "img/talents/storm_ui_icon_abathur_spawnlocust.png",

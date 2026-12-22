@@ -64,9 +64,9 @@ machine; the game's memory is never read.
   - `tooltip.js` places the game's tooltip, `tips.js` fills it (a talent's
     `HeroTalentTooltip`, an ability's name, hotkey, cost, cooldown, text and what the
     picked talents add, a quest's, the game's lines from `catalog.js` `tips`), `runs.js`
-    draws a text at a level; `hotkey.js` the hotkey frame; `keys.js` the game's keys for
-    the panels; `filters.js` the SVG colour filters; `live.js` takes the snapshots the
-    channel broadcasts (Twitch's helper), `demo.js` holds sample ones.
+    draws a text at a level; `hotkey.js` the hotkey frame; `filters.js` the SVG colour
+    filters; `live.js` takes the snapshots the channel broadcasts (Twitch's helper),
+    `demo.js` holds sample ones.
   - `catalog.js`, `talents.js` (texts and `TREES`), `abilities.js` (abilities and
     `QUESTS`), `img/` and `fonts/` come from the game, written by
     `tools/extension-assets.py` (not by hand), for every hero.
@@ -146,7 +146,8 @@ Paths inside the Wine prefix, user `steamuser`:
 - What an ability's tooltip adds for picked talents: its command card button's
   `TooltipAppender`s, `Validator` (`CValidatorPlayerTalent`, combined by
   `CValidatorCombine`) → `Face`, a talent's button. In short (`SimpleDisplayText`) with the
-  hint `Hold (Alt) for more information`, whole while Alt is held. A text that also needs
+  hint `Hold (Alt) for more information`, whole while Alt is held (here: on a click, see
+  the decisions). A text that also needs
   a state of the match counts as the talent's.
 - A passive ability (its card button is of type `Passive`) shows no key in its tooltip.
 - The talent tree: the hero's latest `TalentTreeArray` grouped by `Tier`, each tier's
@@ -214,6 +215,9 @@ from the corpus, at run time.
   (`board` opens the scoreboard on a tab, `talents` a player's talent panel) — the page
   uses ES modules, which do not load from `file://`. Not `python3 -m http.server`:
   the browser then keeps old scripts and mixes them with the new page.
+- `python3 tools/package-extension.py` — `dist/talent-peek-extension.zip` for Twitch's
+  developer console: the page and every file it names, nothing else. It follows names
+  written out in the sources, so never put a file's name together at run time.
 - `cargo run -p talent-peek -- --prefix <wine prefix>`; add `--channel <id> --client-id
   <id>` to send to Twitch (the KeePassXC entry must exist, see below;
   `tools/store-secret.sh` asks for the secret and creates it).
@@ -280,9 +284,13 @@ from the corpus, at run time.
   and clickable (owner's decision, 2026-12-07). The game blurs the screen under the
   panel's rows; a backdrop filter would blur Firefox's text as a blend mode does, so a
   faint veil stands in.
-- The game's keys (owner's request, 2026-12-07): Tab, F1 and F2 open and close the
-  scoreboard, Ctrl alone the streamer's talent panel, Escape closes both. The page hears
-  keys only while it has the focus, after the viewer clicked one of its zones or panels.
+- No keyboard shortcuts: Twitch forbids them (guidelines 2.3), so the game's Tab, Ctrl and
+  Alt (owner's request, 2026-12-07) went for the review. The portrait and the score open
+  the panels, a click on an ability's zone reads its tooltip whole, till the pointer leaves.
+- Until a match is broadcast the page shows nothing and answers nothing; the samples of
+  `demo.js` show only with `#demo=`.
+- A player's name is the only link and ends in an arrow: Twitch wants a link off its site
+  to look like one (4.6.2).
 - Stacking: the talent panel lies over the scoreboard and the tooltip over everything;
   the talent panel's tooltips stand right of the whole panel, level with the anchor. An
   ability zone's stands as the game's: its bottom left corner at the zone's top right.

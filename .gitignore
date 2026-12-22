@@ -6,6 +6,7 @@ secrets/
 /target
 /result
 /result-*
+/dist
 /.direnv
 
 # Real game files for the corpus tests: other players' names and account ids (CLAUDE.md).

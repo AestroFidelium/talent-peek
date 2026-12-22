@@ -6,14 +6,14 @@
 // a 1920 x 1080 capture and checked against the layouts: the command card is centred at
 // the bottom, the portrait (PortraitPanel, 246 x 216) sits in the bottom left corner.
 
-import { abilitiesOn, abilityOfTalent } from "./tips.js";
+import { abilitiesOn, abilityOfTalent, appendedTalents } from "./tips.js";
 
-/** The abilities a key's zone tells of, by id: the heroic picked, else every heroic. */
-export function zoneAbilities(player, key) {
+/** The abilities a key's zone tells of: on R the heroic picked, else every heroic. */
+function zoneAbilities(player, key) {
   const listed = abilitiesOn(player.h, key);
-  if (key !== "R") return listed.map((ability) => ability.id);
+  if (key !== "R") return listed;
   const picked = (player.tl ?? []).map((id) => abilityOfTalent(player.h, id)).find(Boolean);
-  return picked ? [picked.id] : listed.map((ability) => ability.id);
+  return picked ? [picked] : listed;
 }
 
 export class Hud {
@@ -28,16 +28,24 @@ export class Hud {
     element.querySelector(".zone-score").addEventListener("click", () => actions.score());
   }
 
-  /** Points the zones at the streamer's hero; with no streamer, the ability zones are off. */
-  update(player) {
+  /**
+   * Points the zones at the hero of `players[me]`, the streamer; with no streamer only the
+   * score's is on, and with no match none. `data-more` marks an ability whose tooltip has
+   * more to tell on a click.
+   */
+  update(players, me) {
+    const player = players[me];
+    const picks = player?.tl ?? [];
     for (const zone of this.zones) {
-      const ids = player ? zoneAbilities(player, zone.dataset.key) : [];
-      zone.hidden = ids.length === 0;
+      const abilities = player ? zoneAbilities(player, zone.dataset.key) : [];
+      zone.hidden = abilities.length === 0;
+      zone.toggleAttribute("data-more", abilities.some((a) => appendedTalents(a, picks).length > 0));
       zone.dataset.hero = player?.h ?? "";
-      zone.dataset.abilities = ids.join(" ");
-      zone.dataset.picks = (player?.tl ?? []).join(" ");
+      zone.dataset.abilities = abilities.map((ability) => ability.id).join(" ");
+      zone.dataset.picks = picks.join(" ");
       zone.dataset.level = String(player?.l ?? 0);
     }
     this.element.querySelector(".zone-portrait").hidden = !player;
+    this.element.querySelector(".zone-score").hidden = players.length === 0;
   }
 }

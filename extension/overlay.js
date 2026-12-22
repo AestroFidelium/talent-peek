@@ -1,17 +1,14 @@
 // The video overlay: zones over the game's HUD in the stream, the talent panel the
-// portrait (or Ctrl) opens and the scoreboard the score (or Tab) opens, filled from the
-// snapshots the channel broadcasts (crates/hots-live/src/snapshot.rs; `m` names the
-// streamer, whose hero the HUD zones and the portrait follow).
+// portrait opens and the scoreboard the score opens, filled from the snapshots the channel
+// broadcasts (crates/hots-live/src/snapshot.rs; `m` names the streamer, whose hero the HUD
+// zones and the portrait follow). Until a match is broadcast the page shows nothing.
 //
-// With #demo=<name> (or where the Twitch helper does not load) it shows one of demo.js's
-// matches; for a look at one part, &board=<stats|talents> opens the scoreboard on a tab,
+// With #demo=<name> it shows one of demo.js's matches; for a look at one part, &board=<stats|talents> opens the scoreboard on a tab,
 // &talents=<player index> opens a player's talent panel, &palette=<default|colorblind>
 // picks the team colours.
 
-import { DEMOS } from "./demo.js";
 import { add, desaturate, filterSet, recolor, tint } from "./filters.js";
 import { Hud } from "./hud.js";
-import { listenForKeys } from "./keys.js";
 import { listenForSnapshots } from "./live.js";
 import { Scoreboard, teamFilters, view } from "./scoreboard.js";
 import { TalentPanel } from "./talent-panel.js";
@@ -52,24 +49,6 @@ function panelFilters() {
 }
 
 /**
- * The game's Alt: held, the tooltip reads whole. The pointer's events carry it even while
- * the page has no focus; the keys are heard with it. The browser's menu must not open
- * for an Alt meant for the tooltip.
- */
-function listenForAlt(tooltip) {
-  const byPointer = (event) => tooltip.setFull(event.altKey);
-  const byKey = (event) => {
-    if (event.key !== "Alt") return;
-    if (tooltip.shown) event.preventDefault();
-    tooltip.setFull(event.type === "keydown");
-  };
-  document.addEventListener("pointermove", byPointer);
-  document.addEventListener("keydown", byKey);
-  document.addEventListener("keyup", byKey);
-  window.addEventListener("blur", () => tooltip.setFull(false));
-}
-
-/**
  * Fits the screen to the video: the largest 16:9 rectangle centred in the frame. The
  * game scales its UI by the screen's height over 1200.
  */
@@ -85,7 +64,13 @@ function fitScreen(screen) {
   document.documentElement.style.setProperty("--k", String(height / 1200));
 }
 
-function main() {
+/** A sample match to look at the page without Twitch; demo.js is not in Twitch's package. */
+async function sample(name) {
+  const { DEMOS } = await import("./demo.js");
+  return DEMOS[name] ?? DEMOS.match;
+}
+
+async function main() {
   const params = new URLSearchParams(location.hash.slice(1));
   const palette = params.get("palette") === "default" ? "default" : "colorblind";
   document.documentElement.dataset.palette = palette;
@@ -94,7 +79,7 @@ function main() {
   fitScreen(screen);
   window.addEventListener("resize", () => fitScreen(screen));
 
-  const demo = params.has("demo") ? (DEMOS[params.get("demo")] ?? DEMOS.match) : null;
+  const demo = params.has("demo") ? await sample(params.get("demo")) : null;
   // The latest snapshot's players and the streamer's index among them.
   let players = [];
   let me;
@@ -102,7 +87,6 @@ function main() {
   let shownTalents;
 
   const tooltip = new Tooltip(document.querySelector(".tooltip"), fill);
-  listenForAlt(tooltip);
   // The tooltip's text is measured to place it, so the font must be there before the first.
   document.fonts.load('18px "Metronic"');
   document.fonts.addEventListener("loadingdone", () => tooltip.refresh());
@@ -135,14 +119,9 @@ function main() {
     const portrait = event.target.closest(".portrait[data-player]");
     if (portrait) toggleTalents(Number(portrait.dataset.player));
   });
-  listenForKeys(document, {
-    scoreboard: toggleScoreboard,
-    talents: () => toggleTalents(me),
-    close: () => {
-      talents.hide();
-      scoreboard.hide();
-      tooltip.hide();
-    },
+  // The game reads a tooltip whole while Alt is held; Twitch allows no keyboard shortcuts.
+  hud.element.addEventListener("click", (event) => {
+    if (event.target.closest("[data-abilities]")) tooltip.toggleFull();
   });
   document.addEventListener("pointerover", (event) => {
     const anchor = event.target.closest?.(TIPPED);
@@ -154,7 +133,8 @@ function main() {
   const received = (snapshot) => {
     players = snapshot.p ?? [];
     me = snapshot.m;
-    hud.update(players[me]);
+    hud.update(players, me);
+    if (players.length === 0) scoreboard.hide();
     // The panel follows its player's level and picks; another hero in the seat (a new
     // match) closes it.
     const shown = players[shownTalents];
@@ -163,7 +143,8 @@ function main() {
     document.fonts.ready.then(() => scoreboard.update(view(snapshot)));
     tooltip.refresh();
   };
-  if (demo || !listenForSnapshots(received)) received((demo ?? DEMOS.match).snapshot);
+  if (demo) received(demo.snapshot);
+  else listenForSnapshots(received);
   if (params.has("board")) scoreboard.show();
   if (params.has("talents")) toggleTalents(Number(params.get("talents")));
 }

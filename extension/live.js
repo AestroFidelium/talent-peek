@@ -2,14 +2,9 @@
 // (crates/hots-live/src/snapshot.rs) to the channel's broadcast topic over Twitch's
 // Extension PubSub, and the helper hands it to every viewer's page.
 
-/**
- * Calls `received(snapshot)` with each snapshot the channel broadcasts. Returns false,
- * and calls nothing, outside Twitch (no helper on the page).
- */
+/** Calls `received(snapshot)` with each snapshot the channel broadcasts; outside Twitch, never. */
 export function listenForSnapshots(received) {
-  const ext = window.Twitch?.ext;
-  if (!ext) return false;
-  ext.listen("broadcast", (_target, _contentType, message) => {
+  window.Twitch?.ext?.listen("broadcast", (_target, _contentType, message) => {
     let snapshot;
     try {
       snapshot = JSON.parse(message);
@@ -20,5 +15,4 @@ export function listenForSnapshots(received) {
       received(snapshot);
     }
   });
-  return true;
 }

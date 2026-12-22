@@ -27,13 +27,20 @@ export class Tooltip {
     this.full = false;
   }
 
-  get shown() {
-    return this.anchor !== null;
-  }
-
-  /** Shows what `anchor` says; hides the tooltip when it says nothing. */
+  /** Shows what `anchor` says, in short; hides the tooltip when it says nothing. */
   show(anchor) {
     if (anchor === this.anchor) return;
+    this.full = false;
+    this.draw(anchor);
+  }
+
+  /** Whether the texts read whole, until the pointer leaves the anchor. */
+  toggleFull() {
+    this.full = !this.full;
+    this.refresh();
+  }
+
+  draw(anchor) {
     if (!this.describe(anchor, this.element, this.full)) {
       this.hide();
       return;
@@ -41,13 +48,6 @@ export class Tooltip {
     this.anchor = anchor;
     this.place(anchor);
     this.element.classList.add("shown");
-  }
-
-  /** Whether texts read whole (the game's Alt). */
-  setFull(full) {
-    if (full === this.full) return;
-    this.full = full;
-    this.refresh();
   }
 
   hide() {
@@ -60,9 +60,8 @@ export class Tooltip {
    * be gone or hidden with its panel.
    */
   refresh() {
-    const anchor = this.anchor;
-    this.anchor = null;
-    if (anchor?.isConnected && !anchor.closest("[hidden]")) this.show(anchor);
+    const { anchor } = this;
+    if (anchor?.isConnected && !anchor.closest("[hidden]")) this.draw(anchor);
     else this.hide();
   }
 
