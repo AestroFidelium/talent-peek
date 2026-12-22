@@ -1,5 +1,6 @@
-// A text of the generated modules (talents.js, abilities.js) as nodes: runs of coloured
-// text, numbers that grow with the hero's level, and the quest icon.
+// A text of the generated modules (talents.js, abilities.js, vehicles.js) as nodes: runs of
+// coloured text, numbers that grow with the hero's level or a vehicle's upgrades, and the
+// quest icon.
 
 /** The texts' quest icon, @UI/StormTalentInTextQuestIcon. */
 const QUEST_ICON = "img/ui/storm_ui_ingame_talentpanel_upgrade_quest_icon.png";
@@ -21,7 +22,15 @@ function growing({ value, per_level: growth, digits = 0 }, level) {
   return `${rounded(value * factor ** level, digits)} (+${rounded(growth * 100, 2)}%\u00a0per\u00a0level)`;
 }
 
-/** A text's runs as nodes, its numbers those of a hero of `level`. */
+/** A vehicle's growing number after `upgrades` of them. */
+function upgraded({ value, per_upgrade: step, digits = 0 }, upgrades) {
+  return String(rounded(value + step * upgrades, digits));
+}
+
+/**
+ * A text's runs as nodes, its numbers those of a hero of `level`, or of a vehicle upgraded
+ * `level` times.
+ */
 export function describe(runs, level) {
   return runs.map((run) => {
     if (run.icon === "quest") {
@@ -30,7 +39,7 @@ export function describe(runs, level) {
       icon.alt = "";
       return icon;
     }
-    const text = run.text ?? growing(run, level);
+    const text = run.text ?? ("per_upgrade" in run ? upgraded(run, level) : growing(run, level));
     return run.color ? coloured(text, run.color) : document.createTextNode(text);
   });
 }

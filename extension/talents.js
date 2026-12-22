@@ -80,6 +80,9 @@ export const TALENTS = {
   },
   "AbathurHeroicAbilityEvolveMonstrosity": {
     "ability": "AbathurEvolveMonstrosityHotbar",
+    "counting": {
+      "goal": 40.0
+    },
     "hotkey": {
       "label": "Heroic (R)",
       "mark": "quest"
@@ -515,7 +518,7 @@ export const TALENTS = {
         "text": "1.5"
       },
       {
-        "text": " seconds.The same Hero or Structure can only be Stunned or disabled once every "
+        "text": " seconds.\n\nThe same Hero or Structure can only be Stunned or disabled once every "
       },
       {
         "color": "bfd4fd",
@@ -754,6 +757,9 @@ export const TALENTS = {
     ]
   },
   "AlarakChaosReigns": {
+    "counting": {
+      "goal": 220.0
+    },
     "hotkey": {
       "label": "Q",
       "mark": "quest"
@@ -910,6 +916,14 @@ export const TALENTS = {
     ]
   },
   "AlarakExtendedLightning": {
+    "counting": {
+      "counter": {
+        "of": 2,
+        "offset": 1,
+        "rank": 1
+      },
+      "goal": 3.0
+    },
     "hotkey": {
       "label": "E",
       "mark": "quest"
@@ -1244,6 +1258,7 @@ export const TALENTS = {
     ]
   },
   "AlarakNegativelyCharged": {
+    "counting": {},
     "hotkey": {
       "label": "E",
       "mark": "quest"
@@ -1599,6 +1614,9 @@ export const TALENTS = {
     ]
   },
   "AlexstraszaCircleOfLifeAbundance": {
+    "counting": {
+      "goal": 15.0
+    },
     "hotkey": {
       "label": "W",
       "mark": "quest"
@@ -1851,6 +1869,9 @@ export const TALENTS = {
     ]
   },
   "AlexstraszaFlamesOfFuryFlameBuffet": {
+    "counting": {
+      "goal": 50.0
+    },
     "hotkey": {
       "label": "E",
       "mark": "quest"
@@ -2939,6 +2960,7 @@ export const TALENTS = {
     ]
   },
   "AmazonThunderstroke": {
+    "counting": {},
     "hotkey": {
       "label": "Q",
       "mark": "quest"
@@ -3659,6 +3681,7 @@ export const TALENTS = {
     ]
   },
   "AnaShrikeVampiricRounds": {
+    "counting": {},
     "hotkey": {
       "label": "Trait",
       "mark": "quest"
@@ -4437,6 +4460,9 @@ export const TALENTS = {
     ]
   },
   "AnduinPiercingLight": {
+    "counting": {
+      "goal": 10.0
+    },
     "hotkey": {
       "label": "E",
       "mark": "quest"
@@ -5536,6 +5562,7 @@ export const TALENTS = {
     ]
   },
   "ArtanisProtectorOfAiur": {
+    "counting": {},
     "hotkey": {
       "label": "Passive",
       "mark": "quest"
@@ -6385,6 +6412,9 @@ export const TALENTS = {
     ]
   },
   "ArthasMasteryFrostPresenceHowlingBlast": {
+    "counting": {
+      "goal": 30.0
+    },
     "hotkey": {
       "label": "W",
       "mark": "quest"
@@ -7151,6 +7181,9 @@ export const TALENTS = {
     ]
   },
   "AurielIncreasingClaritySacredSweepTalent": {
+    "counting": {
+      "goal": 25.0
+    },
     "hotkey": {
       "label": "Q",
       "mark": "quest"
@@ -7303,6 +7336,9 @@ export const TALENTS = {
     ]
   },
   "AurielRepeatedOffenseDetainmentStrikeTalent": {
+    "counting": {
+      "goal": 6.0
+    },
     "hotkey": {
       "label": "E",
       "mark": "quest"
@@ -7382,6 +7418,7 @@ export const TALENTS = {
     ]
   },
   "AurielReservoirofHopeRayOfHeavenTalent": {
+    "counting": {},
     "hotkey": {
       "label": "W",
       "mark": "quest"
@@ -7861,6 +7898,9 @@ export const TALENTS = {
     ]
   },
   "AzmodanGluttony": {
+    "counting": {
+      "goal": 225.0
+    },
     "hotkey": {
       "label": "Q",
       "mark": "quest"
@@ -7920,6 +7960,9 @@ export const TALENTS = {
     ]
   },
   "AzmodanGreed": {
+    "counting": {
+      "goal": 225.0
+    },
     "hotkey": {
       "label": "Q",
       "mark": "quest"
@@ -8286,6 +8329,9 @@ export const TALENTS = {
     ]
   },
   "AzmodanWrath": {
+    "counting": {
+      "goal": 225.0
+    },
     "hotkey": {
       "label": "Q",
       "mark": "quest"
@@ -10179,6 +10225,10 @@ export const TALENTS = {
     ]
   },
   "ChenAccumulatingFlame": {
+    "counting": {
+      "goal": 80.0,
+      "goes_on": true
+    },
     "hotkey": {
       "label": "Passive",
       "mark": "quest"
@@ -10233,7 +10283,7 @@ export const TALENTS = {
         "text": "25"
       },
       {
-        "text": " damage, increase the range of Keg Smash.\n"
+        "text": " damage, increase the range of Keg Smash.\n\n"
       },
       {
         "icon": "quest"
@@ -10583,6 +10633,9 @@ export const TALENTS = {
     ]
   },
   "ChenFreshestIngredients": {
+    "counting": {
+      "goal": 15.0
+    },
     "hotkey": {
       "label": "Trait",
       "mark": "quest"
@@ -11633,6 +11686,9 @@ export const TALENTS = {
     ]
   },
   "ChoTheWillofCho": {
+    "counting": {
+      "goal": 30.0
+    },
     "hotkey": {
       "label": "Trait",
       "mark": "quest"
@@ -11827,6 +11883,10 @@ export const TALENTS = {
     ]
   },
   "ChromieDragonsBreathDeepBreathing": {
+    "counting": {
+      "goal": 20.0,
+      "goes_on": true
+    },
     "hotkey": {
       "label": "W",
       "mark": "quest"
@@ -12174,6 +12234,9 @@ export const TALENTS = {
     ]
   },
   "ChromieSandBlastOnceAgainTheFirstTime": {
+    "counting": {
+      "goal": 20.0
+    },
     "hotkey": {
       "label": "Q",
       "mark": "quest"
@@ -12451,7 +12514,7 @@ export const TALENTS = {
     ],
     "text": [
       {
-        "text": "Time Trap will activate on enemy Heroes automatically.After its Time Stop ends, enemies affected by Time Trap are Slowed by "
+        "text": "Time Trap will activate on enemy Heroes automatically.\n\nAfter its Time Stop ends, enemies affected by Time Trap are Slowed by "
       },
       {
         "color": "bfd4fd",
@@ -13114,6 +13177,7 @@ export const TALENTS = {
     ]
   },
   "CrusaderMasteryLawsOfHope": {
+    "counting": {},
     "hotkey": {
       "label": "Active",
       "mark": "quest"
@@ -13214,6 +13278,9 @@ export const TALENTS = {
     ]
   },
   "CrusaderMasteryPunishSubdue": {
+    "counting": {
+      "goal": 1.0
+    },
     "hotkey": {
       "label": "Q",
       "mark": "quest"
@@ -13345,6 +13412,10 @@ export const TALENTS = {
     ]
   },
   "CrusaderPassiveDivineFortress": {
+    "counting": {
+      "gambit": true,
+      "goal": 5.0
+    },
     "hotkey": {
       "label": "Passive",
       "mark": "quest"
@@ -14012,7 +14083,7 @@ export const TALENTS = {
         "text": "8"
       },
       {
-        "text": " seconds.\nThis effect has a "
+        "text": " seconds.\n\nThis effect has a "
       },
       {
         "color": "bfd4fd",
@@ -15743,6 +15814,10 @@ export const TALENTS = {
     ]
   },
   "DeckardScrollOfIdentify": {
+    "counting": {
+      "goal": 30.0,
+      "goes_on": true
+    },
     "hotkey": {
       "label": "E",
       "mark": "quest"
@@ -16200,6 +16275,10 @@ export const TALENTS = {
     ]
   },
   "DehakaDragTalentFeedingFrenzy": {
+    "counting": {
+      "gambit": true,
+      "goal": 3.0
+    },
     "hotkey": {
       "label": "Q",
       "mark": "quest"
@@ -16373,6 +16452,9 @@ export const TALENTS = {
     ]
   },
   "DehakaEssenceCollectionTalentEnhancedAgility": {
+    "counting": {
+      "goal": 10.0
+    },
     "hotkey": {
       "label": "Z",
       "mark": "quest"
@@ -16470,6 +16552,14 @@ export const TALENTS = {
     ]
   },
   "DehakaEssenceCollectionTalentTissueRegeneration": {
+    "counting": {
+      "counter": {
+        "of": 2,
+        "offset": 12,
+        "rank": 1
+      },
+      "goal": 10.0
+    },
     "hotkey": {
       "label": "Trait",
       "mark": "quest"
@@ -16830,6 +16920,14 @@ export const TALENTS = {
     ]
   },
   "DemonHunterCreedoftheHunter": {
+    "counting": {
+      "counter": {
+        "of": 2,
+        "offset": 15,
+        "rank": 1
+      },
+      "goal": 300.0
+    },
     "hotkey": {
       "label": "Trait",
       "mark": "quest"
@@ -17301,6 +17399,7 @@ export const TALENTS = {
     ]
   },
   "DemonHunterMasteryPuncturingArrow": {
+    "counting": {},
     "hotkey": {
       "label": "Q",
       "mark": "quest"
@@ -17446,6 +17545,13 @@ export const TALENTS = {
     ]
   },
   "DemonHunterMultishotFireAtWill": {
+    "counting": {
+      "counter": {
+        "of": 2,
+        "offset": 4,
+        "rank": 1
+      }
+    },
     "hotkey": {
       "label": "W",
       "mark": "quest"
@@ -17686,6 +17792,9 @@ export const TALENTS = {
     ]
   },
   "DiabloDevastatingCharge": {
+    "counting": {
+      "goal": 5.0
+    },
     "hotkey": {
       "label": "Q",
       "mark": "quest"
@@ -19679,6 +19788,9 @@ export const TALENTS = {
     ]
   },
   "ETCMasteryProgRock": {
+    "counting": {
+      "goal": 20.0
+    },
     "hotkey": {
       "label": "E",
       "mark": "quest"
@@ -19983,6 +20095,9 @@ export const TALENTS = {
     ]
   },
   "FalstadHammerangGatheringStorm": {
+    "counting": {
+      "goal": 150.0
+    },
     "hotkey": {
       "label": "Q",
       "mark": "quest"
@@ -20167,6 +20282,9 @@ export const TALENTS = {
     ]
   },
   "FalstadLightningRodDishonorableDischarge": {
+    "counting": {
+      "goal": 75.0
+    },
     "hotkey": {
       "label": "W",
       "mark": "quest"
@@ -20667,6 +20785,9 @@ export const TALENTS = {
     ]
   },
   "FalstadTailwindFrequentFlyer": {
+    "counting": {
+      "goal": 300.0
+    },
     "hotkey": {
       "label": "Active",
       "mark": "quest"
@@ -20886,6 +21007,9 @@ export const TALENTS = {
     ]
   },
   "FenixAdvancedTargeting": {
+    "counting": {
+      "goal": 120.0
+    },
     "hotkey": {
       "label": "Q",
       "mark": "quest"
@@ -22154,6 +22278,9 @@ export const TALENTS = {
     ]
   },
   "FirebatNewHabits": {
+    "counting": {
+      "goal": 15.0
+    },
     "hotkey": {
       "label": "Trait",
       "mark": "quest"
@@ -22254,6 +22381,9 @@ export const TALENTS = {
     ]
   },
   "FirebatOilSpillGrillandKill": {
+    "counting": {
+      "goal": 30.0
+    },
     "hotkey": {
       "label": "W",
       "mark": "quest"
@@ -22460,6 +22590,7 @@ export const TALENTS = {
     ]
   },
   "GallBombsAway": {
+    "counting": {},
     "hotkey": {
       "label": "E",
       "mark": "quest"
@@ -22543,6 +22674,9 @@ export const TALENTS = {
     ]
   },
   "GallDoubleTrouble": {
+    "counting": {
+      "goal": 20.0
+    },
     "hotkey": {
       "label": "Q",
       "mark": "quest"
@@ -23044,6 +23178,7 @@ export const TALENTS = {
     ]
   },
   "GallTheWillofGall": {
+    "counting": {},
     "hotkey": {
       "label": "Trait",
       "mark": "quest"
@@ -23498,6 +23633,9 @@ export const TALENTS = {
     ]
   },
   "GarroshGroundbreakerWarbreaker": {
+    "counting": {
+      "goal": 15.0
+    },
     "hotkey": {
       "label": "Q",
       "mark": "quest"
@@ -24683,6 +24821,10 @@ export const TALENTS = {
     ]
   },
   "GenericTalentRegenerationMaster": {
+    "counting": {
+      "goal": 25.0,
+      "goes_on": true
+    },
     "hotkey": {
       "label": "Passive",
       "mark": "quest"
@@ -25106,6 +25248,9 @@ export const TALENTS = {
     ]
   },
   "GenjiDeflectZanshin": {
+    "counting": {
+      "goal": 6500.0
+    },
     "hotkey": {
       "label": "W",
       "mark": "quest"
@@ -25317,6 +25462,9 @@ export const TALENTS = {
     ]
   },
   "GenjiShurikenShurikenMastery": {
+    "counting": {
+      "goal": 60.0
+    },
     "hotkey": {
       "label": "Q",
       "mark": "quest"
@@ -25765,6 +25913,9 @@ export const TALENTS = {
     ]
   },
   "GreymaneGilneanCocktailIncendiaryElixir": {
+    "counting": {
+      "goal": 15.0
+    },
     "hotkey": {
       "label": "Q",
       "mark": "quest"
@@ -26267,6 +26418,14 @@ export const TALENTS = {
     ]
   },
   "GreymaneWizenedDuelist": {
+    "counting": {
+      "counter": {
+        "of": 2,
+        "offset": 4,
+        "rank": 1
+      },
+      "goal": 30.0
+    },
     "hotkey": {
       "label": "Trait",
       "mark": "quest"
@@ -26396,6 +26555,9 @@ export const TALENTS = {
     ]
   },
   "GuldanChaoticEnergy": {
+    "counting": {
+      "goal": 15.0
+    },
     "hotkey": {
       "label": "W",
       "mark": "quest"
@@ -26527,6 +26689,9 @@ export const TALENTS = {
     ]
   },
   "GuldanCorruptionEchoedCorruption": {
+    "counting": {
+      "goal": 85.0
+    },
     "hotkey": {
       "label": "E",
       "mark": "quest"
@@ -26792,6 +26957,9 @@ export const TALENTS = {
     ]
   },
   "GuldanFelFlamePursuitOfFlame": {
+    "counting": {
+      "goal": 30.0
+    },
     "hotkey": {
       "label": "Q",
       "mark": "quest"
@@ -27635,6 +27803,9 @@ export const TALENTS = {
     ]
   },
   "HanzoRedemption": {
+    "counting": {
+      "goal": 12.0
+    },
     "hotkey": {
       "label": "Passive",
       "mark": "quest"
@@ -27783,6 +27954,9 @@ export const TALENTS = {
     ]
   },
   "HanzoSimpleGeometry": {
+    "counting": {
+      "goal": 20.0
+    },
     "hotkey": {
       "label": "W",
       "mark": "quest"
@@ -27835,6 +28009,14 @@ export const TALENTS = {
     ]
   },
   "HanzoTargetPractice": {
+    "counting": {
+      "counter": {
+        "of": 3,
+        "offset": 5,
+        "rank": 2
+      },
+      "goal": 5.0
+    },
     "hotkey": {
       "label": "Q",
       "mark": "quest"
@@ -28132,6 +28314,9 @@ export const TALENTS = {
     ]
   },
   "HoggerBruteForce": {
+    "counting": {
+      "goal": 150.0
+    },
     "hotkey": {
       "label": "Q",
       "mark": "quest"
@@ -28488,6 +28673,9 @@ export const TALENTS = {
     ]
   },
   "HoggerJourneymanCooking": {
+    "counting": {
+      "goal": 75.0
+    },
     "hotkey": {
       "label": "W",
       "mark": "quest"
@@ -29344,6 +29532,9 @@ export const TALENTS = {
     ]
   },
   "IllidanMasteryUnboundSweepingStrike": {
+    "counting": {
+      "goal": 15.0
+    },
     "hotkey": {
       "label": "W",
       "mark": "quest"
@@ -29496,6 +29687,10 @@ export const TALENTS = {
     ]
   },
   "IllidanUnendingHatredPassive": {
+    "counting": {
+      "goal": 20.0,
+      "goes_on": true
+    },
     "hotkey": {
       "label": "Passive",
       "mark": "quest"
@@ -29589,7 +29784,7 @@ export const TALENTS = {
         "text": "3"
       },
       {
-        "text": " seconds.If the Shield lasts the full duration, this ability can be reactivated within "
+        "text": " seconds.\n\nIf the Shield lasts the full duration, this ability can be reactivated within "
       },
       {
         "color": "bfd4fd",
@@ -30546,6 +30741,9 @@ export const TALENTS = {
     ]
   },
   "JainaFingersOfFrost": {
+    "counting": {
+      "goal": 20.0
+    },
     "hotkey": {
       "label": "Passive",
       "mark": "quest"
@@ -31384,6 +31582,9 @@ export const TALENTS = {
     ]
   },
   "JunkratFragLauncherTasteForExplosions": {
+    "counting": {
+      "goal": 200.0
+    },
     "hotkey": {
       "label": "Q",
       "mark": "quest"
@@ -31836,6 +32037,7 @@ export const TALENTS = {
     ]
   },
   "KaelthasFlamestrikeConvection": {
+    "counting": {},
     "hotkey": {
       "label": "Q",
       "mark": "quest"
@@ -32213,6 +32415,10 @@ export const TALENTS = {
     ]
   },
   "KaelthasManaAddict": {
+    "counting": {
+      "goal": 20.0,
+      "goes_on": true
+    },
     "hotkey": {
       "label": "Passive",
       "mark": "quest"
@@ -32988,6 +33194,9 @@ export const TALENTS = {
     ]
   },
   "KelThuzadPhylactery": {
+    "counting": {
+      "goal": 12.0
+    },
     "hotkey": {
       "label": "Passive",
       "mark": "quest"
@@ -34652,6 +34861,9 @@ export const TALENTS = {
     ]
   },
   "LeoricMithrilMaceTalent": {
+    "counting": {
+      "goal": 100.0
+    },
     "hotkey": {
       "label": "Passive",
       "mark": "quest"
@@ -36463,6 +36675,9 @@ export const TALENTS = {
     ]
   },
   "LucioCrossfadePartyMixQuest": {
+    "counting": {
+      "goal": 480.0
+    },
     "hotkey": {
       "label": "W",
       "mark": "quest"
@@ -36905,6 +37120,9 @@ export const TALENTS = {
     ]
   },
   "LucioSoundwaveSubwoofer": {
+    "counting": {
+      "goal": 3.0
+    },
     "hotkey": {
       "label": "Q",
       "mark": "quest"
@@ -37092,7 +37310,7 @@ export const TALENTS = {
         "text": "1.5"
       },
       {
-        "text": " seconds.Containment Disc automatically activates "
+        "text": " seconds.\n\nContainment Disc automatically activates "
       },
       {
         "color": "bfd4fd",
@@ -37236,6 +37454,14 @@ export const TALENTS = {
     ]
   },
   "MaievFanOfKnivesPinDown": {
+    "counting": {
+      "counter": {
+        "of": 2,
+        "offset": 1,
+        "rank": 1
+      },
+      "goal": 4.0
+    },
     "hotkey": {
       "label": "Q",
       "mark": "quest"
@@ -37610,6 +37836,10 @@ export const TALENTS = {
     ]
   },
   "MaievUmbralBindBondsOfJustice": {
+    "counting": {
+      "goal": 10.0,
+      "goes_on": true
+    },
     "hotkey": {
       "label": "W",
       "mark": "quest"
@@ -38048,7 +38278,7 @@ export const TALENTS = {
         "text": "4"
       },
       {
-        "text": " seconds.Does not provide quest stacks while active."
+        "text": " seconds.\n\nDoes not provide quest stacks while active."
       }
     ]
   },
@@ -38091,6 +38321,15 @@ export const TALENTS = {
     ]
   },
   "MalGanisFelClawsWillOfTichondrius": {
+    "counting": {
+      "counter": {
+        "of": 2,
+        "offset": 1,
+        "rank": 1
+      },
+      "goal": 20.0,
+      "goes_on": true
+    },
     "hotkey": {
       "label": "Q",
       "mark": "quest"
@@ -38326,7 +38565,7 @@ export const TALENTS = {
         "text": "75"
       },
       {
-        "text": " Physical Armor against the next enemy Hero Basic Attack.If Winged Guard has no charges, Mal'Ganis will gain "
+        "text": " Physical Armor against the next enemy Hero Basic Attack.\n\nIf Winged Guard has no charges, Mal'Ganis will gain "
       },
       {
         "color": "bfd4fd",
@@ -38669,6 +38908,7 @@ export const TALENTS = {
     ]
   },
   "MalfurionEntanglingRootsDeepRootsTalent": {
+    "counting": {},
     "hotkey": {
       "label": "E",
       "mark": "quest"
@@ -39030,6 +39270,7 @@ export const TALENTS = {
     ]
   },
   "MalfurionMasteryVengefulRoots": {
+    "counting": {},
     "hotkey": {
       "label": "E",
       "mark": "quest"
@@ -39322,6 +39563,9 @@ export const TALENTS = {
     ]
   },
   "MalthaelBlackHarvest": {
+    "counting": {
+      "goal": 150.0
+    },
     "hotkey": {
       "label": "Trait",
       "mark": "quest"
@@ -39597,6 +39841,9 @@ export const TALENTS = {
   },
   "MalthaelLastRites": {
     "ability": "MalthaelLastRites",
+    "counting": {
+      "goal": 10.0
+    },
     "hotkey": {
       "label": "Heroic (R)",
       "mark": "quest"
@@ -40213,6 +40460,9 @@ export const TALENTS = {
     ]
   },
   "MedicClear": {
+    "counting": {
+      "goal": 30.0
+    },
     "hotkey": {
       "label": "E",
       "mark": "quest"
@@ -41460,7 +41710,7 @@ export const TALENTS = {
         "text": "+100%"
       },
       {
-        "text": " Portal Mana CostMedivh can manually place both Portal locations.\n\n"
+        "text": " Portal Mana Cost\nMedivh can manually place both Portal locations.\n\n"
       },
       {
         "color": "ffff80",
@@ -43012,6 +43262,9 @@ export const TALENTS = {
     ]
   },
   "MephistoSkullMissileUnyieldingPower": {
+    "counting": {
+      "goal": 40.0
+    },
     "hotkey": {
       "label": "Q",
       "mark": "quest"
@@ -43511,6 +43764,9 @@ export const TALENTS = {
     ]
   },
   "MonkInsight": {
+    "counting": {
+      "goal": 100.0
+    },
     "hotkey": {
       "label": "Trait",
       "mark": "quest"
@@ -44791,6 +45047,9 @@ export const TALENTS = {
     ]
   },
   "MurkyLivingtheDream": {
+    "counting": {
+      "goal": 25.0
+    },
     "hotkey": {
       "label": "Passive",
       "mark": "quest"
@@ -44905,7 +45164,7 @@ export const TALENTS = {
     ],
     "text": [
       {
-        "text": "March of the Murlocs can be channeled indefinitely, and will always last its base duration when canceled early. In addition, it no longer deals reduced damage to Structures."
+        "text": "March of the Murlocs can be channeled indefinitely, and will always last its base duration when canceled early. \n\nIn addition, it no longer deals reduced damage to Structures."
       }
     ]
   },
@@ -45027,6 +45286,9 @@ export const TALENTS = {
     ]
   },
   "MurkySlimeTime": {
+    "counting": {
+      "goal": 20.0
+    },
     "hotkey": {
       "label": "Q",
       "mark": "quest"
@@ -45288,7 +45550,7 @@ export const TALENTS = {
         "text": "Vector Targeting"
       },
       {
-        "text": "Summon "
+        "text": "\nSummon "
       },
       {
         "color": "bfd4fd",
@@ -45667,6 +45929,9 @@ export const TALENTS = {
     ]
   },
   "NecromancerTalentJailors": {
+    "counting": {
+      "goal": 80.0
+    },
     "hotkey": {
       "label": "Trait",
       "mark": "quest"
@@ -47800,6 +48065,9 @@ export const TALENTS = {
     ]
   },
   "OrpheaGrowingNightmare": {
+    "counting": {
+      "goal": 1.0
+    },
     "hotkey": {
       "label": "E",
       "mark": "quest"
@@ -47970,6 +48238,9 @@ export const TALENTS = {
     ]
   },
   "OrpheaMindDevourer": {
+    "counting": {
+      "goal": 30.0
+    },
     "hotkey": {
       "label": "E",
       "mark": "quest"
@@ -48081,6 +48352,7 @@ export const TALENTS = {
     ]
   },
   "OrpheaRavenousHunger": {
+    "counting": {},
     "hotkey": {
       "label": "W",
       "mark": "quest"
@@ -48248,6 +48520,9 @@ export const TALENTS = {
     ]
   },
   "ProbiusGatherMineralsPhotonCannonQuest": {
+    "counting": {
+      "goal": 70.0
+    },
     "hotkey": {
       "label": "E",
       "mark": "quest"
@@ -48385,7 +48660,7 @@ export const TALENTS = {
         "text": "Vector Targeting"
       },
       {
-        "text": "Project a barrier of negative energy in the target direction that lasts "
+        "text": "\nProject a barrier of negative energy in the target direction that lasts "
       },
       {
         "color": "bfd4fd",
@@ -48796,6 +49071,9 @@ export const TALENTS = {
     ]
   },
   "ProbiusWarpResonanceWarpRiftQuest": {
+    "counting": {
+      "goal": 16.0
+    },
     "hotkey": {
       "label": "W",
       "mark": "quest"
@@ -49019,6 +49297,9 @@ export const TALENTS = {
     ]
   },
   "RagnarosCatchingFire": {
+    "counting": {
+      "goal": 15.0
+    },
     "hotkey": {
       "label": "Active",
       "mark": "quest"
@@ -49206,6 +49487,9 @@ export const TALENTS = {
     ]
   },
   "RagnarosEmpowerSulfurasSulfurasHungers": {
+    "counting": {
+      "goal": 25.0
+    },
     "hotkey": {
       "label": "Q",
       "mark": "quest"
@@ -49422,6 +49706,9 @@ export const TALENTS = {
     ]
   },
   "RagnarosLivingMeteorShiftingMeteor": {
+    "counting": {
+      "goal": 75.0
+    },
     "hotkey": {
       "label": "W",
       "mark": "quest"
@@ -49462,7 +49749,7 @@ export const TALENTS = {
         "text": "75"
       },
       {
-        "text": " Heroes with Living Meteor."
+        "text": " Heroes with Living Meteor.\n\n"
       },
       {
         "icon": "quest"
@@ -49598,6 +49885,9 @@ export const TALENTS = {
   },
   "RagnarosSulfurasSmash": {
     "ability": "RagnarosSulfurasSmash",
+    "counting": {
+      "goal": 8.0
+    },
     "hotkey": {
       "label": "Heroic (R)",
       "mark": "quest"
@@ -49809,6 +50099,7 @@ export const TALENTS = {
     ]
   },
   "RaynorBehemothArmor": {
+    "counting": {},
     "hotkey": {
       "label": "Passive",
       "mark": "quest"
@@ -50223,7 +50514,7 @@ export const TALENTS = {
         "value": 395.0
       },
       {
-        "text": " damage."
+        "text": " damage.\n\n"
       },
       {
         "color": "00ff90",
@@ -50538,6 +50829,7 @@ export const TALENTS = {
     ]
   },
   "RaynorVeteranMarksman": {
+    "counting": {},
     "hotkey": {
       "label": "Trait",
       "mark": "quest"
@@ -51201,6 +51493,9 @@ export const TALENTS = {
     ]
   },
   "RehgarLightningShieldStormcaller": {
+    "counting": {
+      "goal": 200.0
+    },
     "hotkey": {
       "label": "W",
       "mark": "quest"
@@ -51770,6 +52065,9 @@ export const TALENTS = {
     ]
   },
   "RexxarHunterGatherer": {
+    "counting": {
+      "goal": 25.0
+    },
     "hotkey": {
       "label": "Passive",
       "mark": "quest"
@@ -52671,6 +52969,9 @@ export const TALENTS = {
     ]
   },
   "SamuroWayOfIllusion": {
+    "counting": {
+      "goal": 40.0
+    },
     "hotkey": {
       "label": "Q",
       "mark": "quest"
@@ -52708,7 +53009,7 @@ export const TALENTS = {
         "text": "10"
       },
       {
-        "text": ".\n"
+        "text": ".\n\n"
       },
       {
         "icon": "quest"
@@ -53659,6 +53960,9 @@ export const TALENTS = {
     ]
   },
   "StitchesGiftFromTheEmbalmer": {
+    "counting": {
+      "goal": 40.0
+    },
     "hotkey": {
       "label": "R",
       "mark": "quest"
@@ -53879,6 +54183,7 @@ export const TALENTS = {
     ]
   },
   "StitchesHungryforMore": {
+    "counting": {},
     "hotkey": {
       "label": "Passive",
       "mark": "quest"
@@ -54152,6 +54457,9 @@ export const TALENTS = {
     ]
   },
   "StitchesSavortheFlavorDevour": {
+    "counting": {
+      "goal": 100.0
+    },
     "hotkey": {
       "label": "E",
       "mark": "quest"
@@ -54201,6 +54509,10 @@ export const TALENTS = {
     ]
   },
   "StitchesSecondHelping": {
+    "counting": {
+      "gambit": true,
+      "goal": 5.0
+    },
     "hotkey": {
       "label": "E",
       "mark": "quest"
@@ -54342,6 +54654,9 @@ export const TALENTS = {
     ]
   },
   "StitchesUnderPressure": {
+    "counting": {
+      "goal": 75.0
+    },
     "hotkey": {
       "label": "W",
       "mark": "quest"
@@ -54554,6 +54869,9 @@ export const TALENTS = {
     ]
   },
   "StukovFetidTouch": {
+    "counting": {
+      "goal": 15.0
+    },
     "hotkey": {
       "label": "W",
       "mark": "quest"
@@ -55503,7 +55821,7 @@ export const TALENTS = {
         "text": "60%"
       },
       {
-        "text": " more damage. Sylvanas's Basic Attacks Stun and instantly apply "
+        "text": " more damage. \n\nSylvanas's Basic Attacks Stun and instantly apply "
       },
       {
         "color": "bfd4fd",
@@ -56221,6 +56539,9 @@ export const TALENTS = {
     ]
   },
   "TassadarKhaydarinAmulet": {
+    "counting": {
+      "goal": 160.0
+    },
     "hotkey": {
       "label": "Trait",
       "mark": "quest"
@@ -56628,6 +56949,9 @@ export const TALENTS = {
     ]
   },
   "TassadarStaticCharge": {
+    "counting": {
+      "goal": 200.0
+    },
     "hotkey": {
       "label": "Q",
       "mark": "quest"
@@ -56797,6 +57121,9 @@ export const TALENTS = {
     ]
   },
   "ThrallCrashLightning": {
+    "counting": {
+      "goal": 30.0
+    },
     "hotkey": {
       "label": "Q",
       "mark": "quest"
@@ -56887,6 +57214,9 @@ export const TALENTS = {
     ]
   },
   "ThrallEchooftheElements": {
+    "counting": {
+      "goal": 125.0
+    },
     "hotkey": {
       "label": "Q",
       "mark": "quest"
@@ -57092,6 +57422,9 @@ export const TALENTS = {
     ]
   },
   "ThrallFrostwolfPack": {
+    "counting": {
+      "goal": 6.0
+    },
     "hotkey": {
       "label": "W",
       "mark": "quest"
@@ -57243,6 +57576,9 @@ export const TALENTS = {
     ]
   },
   "ThrallMaelstromWeapon": {
+    "counting": {
+      "goal": 100.0
+    },
     "hotkey": {
       "label": "E",
       "mark": "quest"
@@ -57475,7 +57811,7 @@ export const TALENTS = {
         "text": "Passive"
       },
       {
-        "text": ": Chain Lightning bounces an additional time.For "
+        "text": ": Chain Lightning bounces an additional time.\n\nFor "
       },
       {
         "color": "bfd4fd",
@@ -57600,6 +57936,9 @@ export const TALENTS = {
     ]
   },
   "ThrallThunderstorm": {
+    "counting": {
+      "goal": 5.0
+    },
     "hotkey": {
       "label": "Q",
       "mark": "quest"
@@ -57771,7 +58110,7 @@ export const TALENTS = {
         "text": "1.5"
       },
       {
-        "text": " seconds. "
+        "text": " seconds. \n\n"
       },
       {
         "color": "00ff90",
@@ -58648,6 +58987,9 @@ export const TALENTS = {
     ]
   },
   "TracerUntouchable": {
+    "counting": {
+      "goal": 5.0
+    },
     "hotkey": {
       "label": "Q",
       "mark": "quest"
@@ -58843,6 +59185,7 @@ export const TALENTS = {
     ]
   },
   "TychusInTheRhythm": {
+    "counting": {},
     "hotkey": {
       "label": "Trait",
       "mark": "quest"
@@ -58878,6 +59221,9 @@ export const TALENTS = {
     ]
   },
   "TychusMasterAssassin": {
+    "counting": {
+      "goal": 15.0
+    },
     "hotkey": {
       "label": "Passive",
       "mark": "quest"
@@ -59440,6 +59786,7 @@ export const TALENTS = {
     ]
   },
   "TyraelArdentRestoration": {
+    "counting": {},
     "hotkey": {
       "label": "Passive",
       "mark": "quest"
@@ -60457,7 +60804,7 @@ export const TALENTS = {
     ],
     "text": [
       {
-        "text": "Tyrande's Basic Attacks against targets with Hunter's Mark bounce to nearby enemy Heroes."
+        "text": "Tyrande's Basic Attacks against targets with Hunter's Mark bounce to nearby enemy Heroes.\n\n"
       },
       {
         "color": "00ff90",
@@ -60829,6 +61176,9 @@ export const TALENTS = {
     ]
   },
   "UtherCombatStyleHammerOfTheLightbringer": {
+    "counting": {
+      "goal": 75.0
+    },
     "hotkey": {
       "label": "E",
       "mark": "quest"
@@ -61202,6 +61552,9 @@ export const TALENTS = {
     ]
   },
   "UtherHolyLightSilverTouch": {
+    "counting": {
+      "goal": 80.0
+    },
     "hotkey": {
       "label": "Q",
       "mark": "quest"
@@ -61501,6 +61854,9 @@ export const TALENTS = {
     ]
   },
   "UtherMasteryWaveofLightHolyRadiance": {
+    "counting": {
+      "goal": 60.0
+    },
     "hotkey": {
       "label": "W",
       "mark": "quest"
@@ -61634,6 +61990,9 @@ export const TALENTS = {
     ]
   },
   "ValeeraBladeFlurryFatalFinesse": {
+    "counting": {
+      "goal": 15.0
+    },
     "hotkey": {
       "label": "W",
       "mark": "quest"
@@ -62244,6 +62603,9 @@ export const TALENTS = {
     ]
   },
   "ValeeraVigor": {
+    "counting": {
+      "goal": 20.0
+    },
     "hotkey": {
       "label": "Passive",
       "mark": "quest"
@@ -62529,7 +62891,7 @@ export const TALENTS = {
     "name": "Colossus Smash",
     "short": [
       {
-        "text": "Gain Damage, Lose HealthSmash enemies and lower their Armor"
+        "text": "Gain Damage, Lose Health\nSmash enemies and lower their Armor"
       }
     ],
     "text": [
@@ -62657,6 +63019,14 @@ export const TALENTS = {
     ]
   },
   "VarianHighKingsQuestQuest": {
+    "counting": {
+      "counter": {
+        "of": 5,
+        "offset": 3,
+        "rank": 3
+      },
+      "goal": 3.0
+    },
     "hotkey": {
       "label": "Passive",
       "mark": "quest"
@@ -62781,6 +63151,9 @@ export const TALENTS = {
     ]
   },
   "VarianLionsFangLionsMawQuest": {
+    "counting": {
+      "goal": 25.0
+    },
     "hotkey": {
       "label": "Q",
       "mark": "quest"
@@ -63030,7 +63403,7 @@ export const TALENTS = {
     "name": "Taunt",
     "short": [
       {
-        "text": "Gain HealthForce a Hero to attack Varian"
+        "text": "Gain Health\nForce a Hero to attack Varian"
       }
     ],
     "text": [
@@ -63092,7 +63465,7 @@ export const TALENTS = {
     "name": "Twin Blades of Fury",
     "short": [
       {
-        "text": "Gain Attack Speed, Lose DamageBasic Attacks reduce Heroic Strike cooldown"
+        "text": "Gain Attack Speed, Lose Damage\nBasic Attacks reduce Heroic Strike cooldown"
       }
     ],
     "text": [
@@ -63512,7 +63885,7 @@ export const TALENTS = {
         "text": "Desperation"
       },
       {
-        "text": ". Only one can be active at a time and has global cast range.Increases the Spell Power bonus provided by Whitemane's trait by 15%."
+        "text": ". Only one can be active at a time and has global cast range.\n\nIncreases the Spell Power bonus provided by Whitemane's trait by 15%."
       }
     ]
   },
@@ -64445,6 +64818,9 @@ export const TALENTS = {
     ]
   },
   "WitchDoctorPandemic": {
+    "counting": {
+      "goal": 70.0
+    },
     "hotkey": {
       "label": "E",
       "mark": "quest"
@@ -64689,6 +65065,9 @@ export const TALENTS = {
     ]
   },
   "WitchDoctorThingOfTheDeep": {
+    "counting": {
+      "goal": 100.0
+    },
     "hotkey": {
       "label": "Passive",
       "mark": "quest"
@@ -64799,6 +65178,11 @@ export const TALENTS = {
     ]
   },
   "WitchDoctorVileInfection": {
+    "counting": {
+      "goal": 175.0,
+      "goes_on": true,
+      "hero": true
+    },
     "hotkey": {
       "label": "Trait",
       "mark": "quest"
@@ -64874,6 +65258,9 @@ export const TALENTS = {
     ]
   },
   "WitchDoctorWidowmakers": {
+    "counting": {
+      "goal": 100.0
+    },
     "hotkey": {
       "label": "Q",
       "mark": "quest"
@@ -66340,6 +66727,9 @@ export const TALENTS = {
     ]
   },
   "XalatathVoidAdept": {
+    "counting": {
+      "goal": 10.0
+    },
     "hotkey": {
       "label": "Q",
       "mark": "quest"
@@ -66363,7 +66753,7 @@ export const TALENTS = {
         "text": "Quest:"
       },
       {
-        "text": " Detonate the Dark Heart on targets afflicted by Shadow Mark.\nEach successful detonation permanently increases Shadow Mark and the Dark Heart Ritual Detonation damage by "
+        "text": " Detonate the Dark Heart on targets afflicted by Shadow Mark.\n\nEach successful detonation permanently increases Shadow Mark and the Dark Heart Ritual Detonation damage by "
       },
       {
         "color": "bfd4fd",
@@ -67240,6 +67630,9 @@ export const TALENTS = {
     ]
   },
   "ZagaraMasteryBileDrop": {
+    "counting": {
+      "goal": 12.0
+    },
     "hotkey": {
       "label": "E",
       "mark": "quest"
@@ -67447,6 +67840,7 @@ export const TALENTS = {
     ]
   },
   "ZagaraMasteryInfest": {
+    "counting": {},
     "hotkey": {
       "label": "Active",
       "mark": "quest"
@@ -67569,6 +67963,7 @@ export const TALENTS = {
     ]
   },
   "ZagaraMasterySerratedSpines": {
+    "counting": {},
     "hotkey": {
       "label": "Passive",
       "mark": "quest"
@@ -67865,6 +68260,9 @@ export const TALENTS = {
     ]
   },
   "ZaryaEnergyMaximumChargeQuest": {
+    "counting": {
+      "goal": 150.0
+    },
     "hotkey": {
       "label": "Trait",
       "mark": "quest"
@@ -68107,6 +68505,9 @@ export const TALENTS = {
     ]
   },
   "ZaryaParticleGrenadeDemolitionsExpertQuest": {
+    "counting": {
+      "goal": 40.0
+    },
     "hotkey": {
       "label": "Q",
       "mark": "quest"
@@ -68403,6 +68804,9 @@ export const TALENTS = {
     ]
   },
   "ZaryaShieldAllyGiveMeTwentyQuest": {
+    "counting": {
+      "goal": 20.0
+    },
     "hotkey": {
       "label": "E",
       "mark": "quest"
@@ -68440,7 +68844,7 @@ export const TALENTS = {
         "text": "300"
       },
       {
-        "text": " permanently. "
+        "text": " permanently. \n\n"
       },
       {
         "icon": "quest"
@@ -68938,6 +69342,9 @@ export const TALENTS = {
     ]
   },
   "ZeratulShadowHunter": {
+    "counting": {
+      "goal": 15.0
+    },
     "hotkey": {
       "label": "E",
       "mark": "quest"
@@ -69290,6 +69697,7 @@ export const TALENTS = {
     ]
   },
   "ZuljinArcaniteAxes": {
+    "counting": {},
     "hotkey": {
       "label": "W",
       "mark": "quest"
@@ -69506,6 +69914,9 @@ export const TALENTS = {
     ]
   },
   "ZuljinHeadhunter": {
+    "counting": {
+      "goal": 5.0
+    },
     "hotkey": {
       "label": "Passive",
       "mark": "quest"

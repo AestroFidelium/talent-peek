@@ -24,9 +24,11 @@ machine; the game's memory is never read.
     `hots-replay` (hots-smurf-finder) and **copied**, not shared, so this public repo
     builds on its own (owner's decision).
   - `lobby`, `tracker/` (`tail`: frames out of a growing file; `event`: the events we
-    follow), `save/` (`details`: who sits where; `scores`: totals) — the game's files.
-  - `game/` — the match state machine (`Idle → Loading → Playing → Ended`), and
-    `snapshot` — the published JSON (its module doc is the format reference).
+    follow; `unit`: the heroes' and vehicles' units among them), `save/` (`details`: who
+    sits where; `scores`: totals; `counters`: how far the quests are) — the game's files.
+  - `game/` — the match state machine (`Idle → Loading → Playing → Ended`) with `units`
+    (whose blow killed whom, who drives what), and `snapshot` — the published JSON (its
+    module doc is the format reference).
   - `watch/` — polls the folders and turns files into `Input`s; `follow` — watcher →
     game → snapshot, logging what does not fit.
 - `crates/twitch-ext` — Twitch's side, pure core, thin shell too: `id`s, `secret`,
@@ -45,15 +47,26 @@ machine; the game's memory is never read.
   tree, hero-select abilities, level scaling), `layout` (the command card's keys),
   `tooltip` (markup → coloured runs, growing numbers), `button` (a button's strings and
   icon), `face` (its texts drawn), `talent` with `hotkey` (its row's frame), `quest`,
-  `ability` with `cost` and `cooldown` (its tooltip's lines) and `appended` (the talents
-  it tells of); `game` loads the extracted mods; `export` and the binary `hero-texts`
+  `counting` (what completes a quest and which counter is its), `listed` (a hero-select
+  ability), `ability` with `cost` and `cooldown` (its tooltip's lines) and `appended` (the
+  talents it tells of), `vehicle` (an objective's, off its map's mod) with `upgrade` (what
+  its upgrades add); `game` loads the extracted mods; `export` and the binary `hero-texts`
   write the JS modules.
 - `extension/` — the extension's pages. `video_overlay.html` (`overlay.js` is its main,
   `overlay.css` + `scoreboard.css`) lies over the stream's 16:9 video, in the game's
   layout units scaled by height / 1200:
   - `hud.js` — invisible zones over the game's own HUD: the ability buttons (Q W E R D,
-    the mount Z) show their tooltips, the portrait opens the talent panel, the score at
-    the top the scoreboard.
+    the mount Z), the active talents over them, the hero's own widget right of the portrait
+    and the buffs under the health bar show tooltips; the portrait and the heroes' portraits
+    in the top bar open the talent panel, the score the scoreboard.
+  - `kit.js` — what those zones tell of, for a player: the abilities on each key (in a
+    vehicle the vehicle's), the active talents, the widget's and the buffs' subjects.
+    `status.js` is the widgets' table, hero → ids, written by hand from their layouts.
+  - `progress.js` — how far a player's quests are: the snapshot's counters (`q`) read by
+    each quest's `counting`. The binary knows none of the game's data, the page has it.
+  - `command-card.js` — another hero's ability buttons, drawn over the stream's while their
+    talents are open; `hero-widgets.js` — that hero's widget, on the talent panel's base.
+    `anchor.js` writes what an element tells of as the data attributes `tips.js` reads.
   - `talent-panel.js` — the game's talent panel (`HeroTalentTreeSelectionPanel`), drawn
     and clickable: a player's whole tree, a tier's rows over the tier buttons, picks
     marked. The streamer's portrait opens theirs, a scoreboard portrait anyone's. A row is
@@ -68,8 +81,9 @@ machine; the game's memory is never read.
     filters; `live.js` takes the snapshots the channel broadcasts (Twitch's helper),
     `demo.js` holds sample ones.
   - `catalog.js`, `talents.js` (texts and `TREES`), `abilities.js` (abilities and
-    `QUESTS`), `img/` and `fonts/` come from the game, written by
-    `tools/extension-assets.py` (not by hand), for every hero.
+    `QUESTS`), `vehicles.js`, `img/` and `fonts/` come from the game, written by
+    `tools/extension-assets.py` (not by hand), for every hero. An ability's icon that is a
+    talent's too lies in `img/talents` alone; `catalog.js` holds the paths.
 - `docs/` — privacy policy and terms (GitHub Pages); `assets/` — listing images.
 
 ## The game's files (facts verified on the corpus)
@@ -85,13 +99,31 @@ Paths inside the Wine prefix, user `steamuser`:
   `PlayerInit` (id, team, account), `PlayerSpawned` (hero), `TalentChosen`, `LevelUp`,
   `PlayerDeath` (victim, killers). Takedowns and deaths counted from `PlayerDeath` equal
   the scoreboard.
+- A solo kill is the killing blow; the other killers of a `PlayerDeath` assist, so solo
+  kills + assists = takedowns on every board. The stream names the blow in the hero unit's
+  `UnitDied` (event 2, its killer's unit), at most a loop before the `PlayerDeath`. Kills by
+  a minion or a tower, and those of Leoric (his unit does not die) and Tyrael (it dies 63
+  loops later) are not found there: at least 90 % are, and the next rejoin save has them
+  all, for itself and the deaths before it.
+- Who steers a vehicle: its unit (`VehicleDragon`, `VolskayaVehicle`, its gunner's seat
+  `VolskayaVehicleGunner`) changes owner (event 3) to the player, and back or dies. Its
+  power is the upgrades (event 5) its owner has had by then. No other map's vehicle is
+  known.
 - The scoreboard (event 11) is written as the match ends, with levels filled in. The
   game **also writes it mid-match** with every level 0 (one corpus match, a minute in):
   that one is not the end.
 - Rejoin saves (MPQ, `<hash>.StormSave`) — about every 89 s and once right after the
   end. `save.details`: working-set slot + 1 = `PlayerID`, and the account. `save.ioSync22`:
   16 records found by a 16-byte anchor (byte 8 varies by build: C3, C4, C5 seen); stat
-  offsets in `save/scores.rs`. Final-save totals equal the replay's scoreboard.
+  offsets in `save/scores.rs` (damage, healing, self healing, experience, solo kills,
+  takedowns, deaths). Final-save totals equal the replay's scoreboard.
+- `save.ioSync34` begins with every behavior on the units (used slots and capacity, `u32`
+  each, then the slots; a free one is 8 bytes, a behavior 71 and its class's own, a token
+  counter 90; the module doc of `save/counters.rs` has the fields). A quest is a token
+  counter: its owner, its type (the behavior's index in what the game loaded, new with
+  every build), the loop it was added in (the one after `TalentChosen` or `PlayerSpawned`)
+  and its count, 20.12 fixed. A quest that counts globes equals the globes the tracker
+  stream shows since the pick (checked on 32 saves).
 - The final `.StormReplay` is not needed: the live stream's last flush holds the end
   and the final save holds the totals.
 
@@ -150,6 +182,11 @@ Paths inside the Wine prefix, user `steamuser`:
   the decisions). A text that also needs
   a state of the match counts as the talent's.
 - A passive ability (its card button is of type `Passive`) shows no key in its tooltip.
+- A line break is written `<n/>`, `<n>` or `</n>`: all three break the line.
+- A vehicle's abilities: its unit's (`CUnit`) last command card button on each key that is
+  passive or whose ability exists (Volskaya's `FighterFlight` does not). They are in the
+  maps' own mods (`dragonshire`, `volskayadata`). Its numbers grow by its upgrades, not by
+  level: `CUpgrade` `EffectArray` adds to a field per upgrade (Flame Breath 85 + 12 each).
 - The talent tree: the hero's latest `TalentTreeArray` grouped by `Tier`, each tier's
   talents by `Column`; `PrerequisiteTalentArray` is what a talent requires. A tier's
   level and whether it holds the heroics: `TalentTierArray[tier - 1]` `Level` /
@@ -172,6 +209,20 @@ Paths inside the Wine prefix, user `steamuser`:
   Axe?`, not Berserker (owner, 2026-12-22). 23 heroes have one each, the rewards by level
   (Stitches's Hook at 13, Maiev's Vault at 20) among them; heroics' quests are none. The
   text shown is the button's `SimpleDisplayText`: its tooltip counts the running match.
+
+- How a quest counts: its counter is the talent's `QuestData` `StackBehavior`, or the
+  starting quest's behavior. Its goal, in this order: a `ConditionalEvents` with the event
+  `QuestComplete` (the count goes on after it: Chen's Accumulating Flame at 80, though its
+  `TargetCount` says 400); one without `Compare` whose events have no `EventId` (Auriel's 25:
+  the count then jumps to the `Max`); the `Max` under 1000, or a greater one that the text
+  names (Jaina's 30000); `TargetCount` only when the counter is the hero's own (Nazeebo's
+  Vile Infection, 175). No `Max` is the engine's own, 5. Else it has no end (Whitemane's). An
+  `Init` at the `Max` is a gambit: it starts there and falls.
+- Which of the counters that came along is the quest's: the behaviors are numbered by the
+  first place in the files that defines one or refers to it (`Reference="Behavior,X,…"`), so
+  the distance from the first counter that came with the same talent tells it, and where
+  files not read here refer to some (Varian's High King's Quest), its rank. 167 of 173 on the
+  corpus by distance, the rest by rank.
 
 ## Corpus (local, git-ignored)
 
@@ -200,7 +251,7 @@ from the corpus, at run time.
 - `nix develop` (or direnv) — the dev shell; it installs the git hooks.
 - `tools/gate quick` (pre-commit), `tools/gate all` (before merging; runs the corpus
   when it exists), `tools/gate cov` (branch coverage, HTML).
-- `cargo bench -p hots-live` — divan benches (`benches/tracker.rs`).
+- `cargo bench -p hots-live` — divan benches (`benches/tracker.rs`, `benches/save.rs`).
 - `nix shell nixpkgs#python3 -c python3 -I tools/extension-assets.py [HERO ...]`, from
   the dev shell (it runs cargo) — copy the panel's art and the heroes' portraits,
   talent and ability icons from the extracted game (`/mnt/Projects/HotsExtracted`) and
@@ -209,9 +260,9 @@ from the corpus, at run time.
 - `cargo run -p hots-data -- talents|abilities [--extracted DIR] HERO...` — the heroes'
   talent texts, or their abilities' and quests', as a JS module on stdout; what it
   cannot compute it logs and shows as `?`. Heroes by their `CHero` id (Gazlowe is
-  `Tinker`).
+  `Tinker`). `… -- vehicles [--extracted DIR]` — the vehicles' abilities.
 - `python3 tools/serve-extension.py [PORT]` (default 8766) and open
-  `video_overlay.html#demo=try|uther|match&board=stats|talents&talents=<player index>&palette=colorblind|default`
+  `video_overlay.html#demo=try|uther|match|chromie|quests|dragon|hanzo&board=stats|talents&talents=<player index>&palette=colorblind|default`
   (`board` opens the scoreboard on a tab, `talents` a player's talent panel) — the page
   uses ES modules, which do not load from `file://`. Not `python3 -m http.server`:
   the browser then keeps old scripts and mixes them with the new page.
@@ -265,13 +316,34 @@ from the corpus, at run time.
   not by an outside tool such as HeroesDataParser (owner's decision, 2026-12-07).
 - The extension ships every hero (owner's decision, 2026-12-07): about 1 MB of
   `talents.js` and 23 MB of talent icons, of which a viewer loads only the match's. The
-  abilities too, for what comes next (owner's request, 2026-12-07): 0.5 MB of
-  `abilities.js`, 13 MB of icons.
+  abilities too: 0.5 MB of `abilities.js`; all but 19 of their icons are talents' too.
 - A sort belongs to the Stats tab: the Talents tab lists the teams unsorted, and back on
   Stats the sort returns (owner's decision, 2026-12-07).
 - The scoreboard draws the streamer's row as the game draws the local player: green
   names, gold frame (owner's decision, 2026-12-07). The ability zones and the portrait
-  follow the streamer's hero; without a streamer they are off.
+  follow the streamer's hero, in a vehicle the vehicle; without a streamer they are off, and
+  so are the top bar's heroes (an observer's screen differs).
+- While another hero's talents are open, that hero's abilities are drawn over the stream's
+  buttons and the zones tell of them (viewers' feedback, 2026-12-22). So is that hero's
+  widget (owner, 2026-12-23): round icons, two at most, on a base that hides the stream's; a
+  hero without one has the bare base, and the buffs' zone is off. A streamer's active talent
+  the hero has no match for is covered by the game's lock, as on an unpicked heroic, and its
+  tooltip says why (owner, 2026-12-23).
+- A quest on the scoreboard looks as the game's (`QuestIconImageTemplate`; owner's
+  screenshot, 2026-12-23): a gold frame filled from below with the count, whole when it is
+  done, the count alone when it has no end. The counts are the last rejoin save's, up to 90 s
+  old (owner: good enough); the tooltip says so. Until a save has told of a picked quest it
+  has a thin gold line inside its usual frame and the quest mark: a whole frame would say
+  "done". Over the streamer's own widget and buffs the tooltip tells no progress: the stream
+  shows the number itself, and newer.
+- Every place that opens something says so in a tooltip: the score, the portraits (viewers
+  feared to click, 2026-12-23).
+- Texts cannot be selected (`user-select: none`): the overlay is a HUD, and Ctrl+A marked
+  all of it.
+- A double click on the video is the player's full screen: Twitch's helper listens for
+  `dblclick` on `document`, bubbling, and tells the player. Over our controls (`CLICKABLE` in
+  `overlay.js`) the stage stops it; elsewhere it stays the player's.
+- A vehicle's number shows its present value alone, as the game does.
 - The streamer (owner's decision, 2026-12-22, as `hots-score` finds whose win it is):
   the one player whose account has a folder `Accounts/<id>/<handle>/` on the machine.
   The watcher reports the set whenever it changes; the snapshot's `m` is the streamer's
@@ -279,9 +351,11 @@ from the corpus, at run time.
   or if two accounts of the machine play.
 - A growing number keeps its growth, ` (+4% per level)`, though the game shows the number
   alone (owner's decision, 2026-12-22): `210 (+4% per level)`.
-- Over the game's HUD the overlay draws nothing: the abilities are only hover zones
-  over the game's buttons in the stream. The talent panel the portrait opens is drawn
-  and clickable (owner's decision, 2026-12-07). The game blurs the screen under the
+- Over the game's HUD the overlay draws nothing but another hero's abilities: the zones
+  are invisible, over the game's buttons in the stream. The talent panel the portrait opens
+  is drawn and clickable (owner's decision, 2026-12-07), its base down to the health bar, cut
+  out around the portrait and, for the streamer, clear over the hero's widget: the game
+  draws it under them. The game blurs the screen under the
   panel's rows; a backdrop filter would blur Firefox's text as a blend mode does, so a
   faint veil stands in.
 - No keyboard shortcuts: Twitch forbids them (guidelines 2.3), so the game's Tab, Ctrl and
@@ -290,7 +364,8 @@ from the corpus, at run time.
 - Until a match is broadcast the page shows nothing and answers nothing; the samples of
   `demo.js` show only with `#demo=`.
 - A player's name is the only link and ends in an arrow: Twitch wants a link off its site
-  to look like one (4.6.2).
+  to look like one (4.6.2). Its tooltip is ours (`data-note` in `tips.js`), never the
+  browser's `title`.
 - Stacking: the talent panel lies over the scoreboard and the tooltip over everything;
   the talent panel's tooltips stand right of the whole panel, level with the anchor. An
   ability zone's stands as the game's: its bottom left corner at the zone's top right.

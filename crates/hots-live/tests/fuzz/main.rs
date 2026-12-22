@@ -2,6 +2,13 @@
 //! malformed. Long campaigns: `cargo bolero test --test fuzz <name> -T 10min`.
 
 #[cfg(test)]
+#[path = "../support/counters.rs"]
+#[expect(
+    dead_code,
+    reason = "the fuzz targets only write pools, they never compare them"
+)]
+mod counters_support;
+#[cfg(test)]
 #[path = "../support/ids.rs"]
 #[expect(
     dead_code,
@@ -29,6 +36,8 @@ mod save_support;
 )]
 mod versioned_support;
 
+#[cfg(test)]
+mod counters;
 #[cfg(test)]
 mod ids;
 #[cfg(test)]

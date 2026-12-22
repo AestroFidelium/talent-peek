@@ -14,7 +14,7 @@ fn tally(frames: &[Frame]) -> BTreeMap<&'static str, usize> {
             Some(TrackerEvent::LevelUp { .. }) => "LevelUp",
             Some(TrackerEvent::PlayerDeath { .. }) => "PlayerDeath",
             Some(TrackerEvent::MatchEnded) => "MatchEnded",
-            None => continue,
+            Some(TrackerEvent::Unit(_)) | None => continue,
         };
         *tally.entry(kind).or_default() += 1;
     }
@@ -62,7 +62,7 @@ fn the_growing_live_file_decodes_like_the_final_one() {
 }
 
 /// The game writes the scoreboard at the end, and at times also mid-match (one corpus
-/// match has one a minute in); only the end counts.
+/// match has one a minute in); only the end counts. Units still die after it.
 #[test]
 #[ignore = "needs ./corpus (see CLAUDE.md)"]
 fn every_match_ends_once_with_its_last_event() {
@@ -74,6 +74,7 @@ fn every_match_ends_once_with_its_last_event() {
             .unwrap()
             .iter()
             .filter_map(|frame| TrackerEvent::decode(frame).unwrap())
+            .filter(|event| !matches!(event, TrackerEvent::Unit(_)))
             .collect();
         let ends = followed
             .iter()

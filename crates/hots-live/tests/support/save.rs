@@ -3,9 +3,10 @@
 
 use bolero::{Driver, TypeGenerator, ValueGenerator};
 use hots_live::player::PlayerId;
-use hots_live::save::{PlayerStats, RejoinSave};
+use hots_live::save::{PlayerStats, RejoinSave, SavePlayer, Score};
 use hots_live::toon::ToonHandle;
 
+use crate::counters_support::PoolScenario;
 use crate::ids_support::ToonParts;
 use crate::mpq_support::{ArchiveScenario, File, Storage};
 use crate::versioned_support::Node;
@@ -33,6 +34,30 @@ pub(crate) struct Totals {
     pub(crate) damage_taken: u32,
     #[generator(0u32..=60_000)]
     pub(crate) experience: u32,
+    #[generator(0u32..=100_000)]
+    pub(crate) self_healing: u32,
+    pub(crate) score: Tally,
+}
+
+/// Kills and deaths; the save keeps them in 20.12 fixed point.
+#[derive(Debug, Clone, Copy, TypeGenerator)]
+pub(crate) struct Tally {
+    #[generator(0u16..=5)]
+    pub(crate) solo_kills: u16,
+    #[generator(0u16..=5)]
+    pub(crate) assists: u16,
+    #[generator(0u16..=5)]
+    pub(crate) deaths: u16,
+}
+
+impl Tally {
+    pub(crate) fn expected(self) -> Score {
+        Score {
+            solo_kills: self.solo_kills,
+            takedowns: self.solo_kills + self.assists,
+            deaths: self.deaths,
+        }
+    }
 }
 
 impl Totals {
@@ -43,6 +68,7 @@ impl Totals {
             healing: self.healing_fixed / 4096,
             damage_taken: self.damage_taken,
             experience: self.experience,
+            self_healing: self.self_healing,
         }
     }
 }
@@ -102,10 +128,20 @@ pub(crate) fn scores(seated: &[Seated], gaps: &[usize; SLOTS], build: u8) -> Vec
         record[8] = build;
         if let Some(t) = totals {
             // Little-endian i64 fields, at these offsets from the record's base.
+            let Score {
+                solo_kills,
+                takedowns,
+                deaths,
+            } = t.score.expected();
+            let fixed = |count: u16| u32::from(count) * 4096;
             for (offset, value) in [
+                (-88, fixed(takedowns)),
+                (-80, fixed(deaths)),
+                (-72, t.self_healing),
                 (-64, t.healing_fixed),
                 (0, t.hero_damage),
                 (16, t.siege_damage),
+                (56, fixed(solo_kills)),
                 (88, t.experience),
                 (184, t.damage_taken),
             ] {
@@ -141,6 +177,7 @@ pub(crate) struct SaveScenario {
     pub(crate) build: u8,
     /// `save.details` lists players from this one on, wrapping around.
     pub(crate) rotation: usize,
+    pub(crate) pool: PoolScenario,
 }
 
 impl TypeGenerator for SaveScenario {
@@ -153,6 +190,7 @@ impl TypeGenerator for SaveScenario {
             gaps: std::array::from_fn(|_| (0usize..=48).generate(driver).unwrap_or_default()),
             build: (0xC0u8..=0xCF).generate(driver)?,
             rotation: driver.produce()?,
+            pool: driver.produce()?,
         })
     }
 }
@@ -182,7 +220,7 @@ impl SaveScenario {
         scores(&self.seated(), &self.gaps, self.build)
     }
 
-    /// The save as the game stores it: an MPQ archive with both files.
+    /// The save as the game stores it: an MPQ archive with its files.
     pub(crate) fn archive(&self) -> Vec<u8> {
         ArchiveScenario {
             prefix: b"MPQ\x1b user data".to_vec(),
@@ -197,17 +235,27 @@ impl SaveScenario {
                     contents: self.scores(),
                     storage: Storage::Bzip2,
                 },
+                File {
+                    name: "save.ioSync34".into(),
+                    contents: self.pool.encode(),
+                    storage: Storage::Bzip2,
+                },
             ],
             spare_slots: 2,
         }
         .write()
     }
 
-    /// Each seated player: id, account and stats.
-    pub(crate) fn expected(&self) -> Vec<(PlayerId, Option<ToonHandle>, PlayerStats)> {
+    /// The players a correct reader finds.
+    pub(crate) fn expected(&self) -> Vec<SavePlayer> {
         self.seated()
             .into_iter()
-            .map(|seat| (seat.player, seat.toon, seat.totals.expected()))
+            .map(|seat| SavePlayer {
+                player: seat.player,
+                toon: seat.toon,
+                stats: seat.totals.expected(),
+                score: seat.totals.score.expected(),
+            })
             .collect()
     }
 }

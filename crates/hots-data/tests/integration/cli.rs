@@ -1,6 +1,8 @@
+use std::path::Path;
 use std::process::Command;
 
-use crate::game_support::extracted;
+use crate::game_support::{extracted, write};
+use crate::golem_support;
 
 fn hero_texts(kind: &str) -> Command {
     let mut command = Command::new(env!("CARGO_BIN_EXE_hero-texts"));
@@ -154,4 +156,65 @@ fn the_module_of_the_abilities_holds_the_quests_it_can_read() {
         log.contains("ZealMuteButton") && log.contains("no text"),
         "{log}"
     );
+}
+
+/// The maps' mods, each with a golem in place of its vehicles.
+fn add_maps(root: &Path) {
+    for (map, units) in [
+        ("dragonshire", &["VehicleDragon"][..]),
+        (
+            "volskayadata",
+            &["VolskayaVehicle", "VolskayaVehicleGunner"],
+        ),
+    ] {
+        let folder = format!("heroesmapmods/battlegroundmapmods/{map}.stormmod");
+        for unit in units {
+            let catalog = golem_support::CATALOG
+                .replace("\"Golem\"", &format!("\"{unit}\""))
+                .replace("\"GolemUpgrade\"", &format!("\"{unit}Upgrade\""));
+            let file = format!("{folder}/base.stormdata/GameData/{unit}Data.xml");
+            write(root, &file, &catalog);
+        }
+        let strings = format!("{folder}/enus.stormdata/LocalizedData/GameStrings.txt");
+        write(root, &strings, golem_support::STRINGS);
+    }
+}
+
+#[test]
+fn the_program_writes_the_module_of_the_maps_vehicles() {
+    let dir = tempfile::tempdir().unwrap();
+    extracted(dir.path());
+    add_maps(dir.path());
+    let output = hero_texts("vehicles")
+        .arg("--extracted")
+        .arg(dir.path())
+        .output()
+        .unwrap();
+    assert!(
+        output.status.success(),
+        "{}",
+        String::from_utf8_lossy(&output.stderr)
+    );
+    let module = String::from_utf8(output.stdout).unwrap();
+    assert!(module.contains("export const VEHICLES = {"), "{module}");
+    for unit in ["VehicleDragon", "VolskayaVehicle", "VolskayaVehicleGunner"] {
+        assert!(module.contains(&format!("\"{unit}\": [")), "{module}");
+    }
+    assert!(module.contains("\"per_upgrade\": 12.0"), "{module}");
+}
+
+#[test]
+fn the_vehicles_take_no_hero_and_need_their_maps() {
+    let dir = tempfile::tempdir().unwrap();
+    extracted(dir.path());
+    let with_hero = hero_texts("vehicles").arg("Seer").output().unwrap();
+    assert!(!with_hero.status.success());
+    assert!(String::from_utf8_lossy(&with_hero.stderr).contains("usage: hero-texts"));
+    let without_maps = hero_texts("vehicles")
+        .arg("--extracted")
+        .arg(dir.path())
+        .output()
+        .unwrap();
+    assert!(!without_maps.status.success());
+    assert!(String::from_utf8_lossy(&without_maps.stderr).contains("dragonshire.stormmod"));
 }

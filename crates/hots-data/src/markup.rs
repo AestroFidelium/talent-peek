@@ -3,8 +3,8 @@
 //! `<d score="…"/>`) and images (`<img/>`).
 //!
 //! The game reads it loosely and so does this: a closing tag that closes nothing is
-//! ignored (fifteen talents have one too many `</c>`, others `</n>`), a tag left open ends
-//! with the text, and attributes need no space between them (`width="20"height="22"`).
+//! ignored (fifteen talents have one too many `</c>`), a tag left open ends with the text,
+//! `</n>` is a line break as well as `<n/>` (Muradin's Storm Bolt), and attributes need no space between them (`width="20"height="22"`).
 
 use std::fmt;
 use std::str::FromStr;
@@ -21,7 +21,7 @@ pub struct Markup(Box<[Piece]>);
 pub enum Piece {
     /// Plain text.
     Text(Box<str>),
-    /// `<n/>`.
+    /// `<n/>`, or `</n>`.
     Newline,
     /// `<c val="…">…</c>`: `color` is a colour constant (`#TooltipNumbers`) or hex digits.
     Color {
@@ -225,7 +225,8 @@ fn tag(cursor: &mut Cursor<'_>, tree: &mut Tree) -> Result<(), MarkupError> {
         match name.trim().to_ascii_lowercase().as_str() {
             "c" => tree.close(Wrap::Color),
             "s" => tree.close(Wrap::Style),
-            // Anything else closes nothing (`</n>`).
+            "n" => tree.push(Piece::Newline),
+            // Anything else closes nothing.
             _ => {}
         }
         return Ok(());

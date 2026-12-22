@@ -45,6 +45,8 @@ pub(crate) fn plain_at(level: u8, runs: &[Run]) -> String {
         .map(|run| match run {
             Run::Text { text, .. } => text.clone(),
             Run::Growing { number, .. } => number.precision.format(number.at(level)).unwrap(),
+            // Heroes' numbers grow with their levels only.
+            Run::Upgraded { number, .. } => number.precision.format(number.value).unwrap(),
             Run::QuestIcon => "[quest]".to_owned(),
         })
         .collect()

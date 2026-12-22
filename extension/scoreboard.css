@@ -845,6 +845,75 @@ a.t[href]:hover {
   background-image: url("img/ui/storm_ui_ingame_leader_talent_available_ult.png");
 }
 
+/*
+ * A quest's progress (QuestIconImageTemplate), over the usual frame: a gold one filled from
+ * below, a tenth of the slot in from either end (FillInset), the right half of its texture.
+ */
+.quest-frame {
+  position: absolute;
+  z-index: 1;
+  left: 0;
+  bottom: 0;
+  width: 68px;
+  height: calc(68px * (0.1 + 0.8 * var(--progress, 0)));
+  background: url("img/ui/storm_ui_ingame_tab_screen_quest_progress_bar.png") -68px 100% / 136px 68px no-repeat;
+}
+
+/* QuestCompleteImage. */
+[data-progress="done"] .quest-frame {
+  left: 7px;
+  bottom: 6px;
+  width: 56px;
+  height: 56px;
+  background: url("img/ui/storm_ui_ingame_tab_screen_questcomplete.png");
+}
+
+/*
+ * QuestProgressStackLabel, Storm_LeaderTalentQuestStack: white, outlined in black. Placed as
+ * on the game's screen.
+ */
+.quest-count {
+  position: absolute;
+  z-index: 1;
+  left: 0;
+  right: 0;
+  bottom: 10px;
+  text-align: center;
+  font: 700 16px / 16px "Metronic", sans-serif;
+  color: #fff;
+  text-shadow:
+    -2px 0 #000,
+    2px 0 #000,
+    0 -2px #000,
+    0 2px #000,
+    -1.4px -1.4px #000,
+    1.4px -1.4px #000,
+    -1.4px 1.4px #000,
+    1.4px 1.4px #000;
+}
+
+/*
+ * A picked quest whose progress no save has told yet: what the game marks one with in the
+ * talent panel (QuestIconBorder), a thin gold line, here inside the usual frame, and the
+ * quest mark.
+ */
+.talent[data-progress="unknown"] img {
+  outline: 2px solid #e7a631;
+  outline-offset: -2px;
+}
+
+.talent[data-progress="unknown"]::after {
+  background:
+    url("img/ui/storm_ui_ingame_talentpanel_upgrade_quest_icon.png") 50% 42px / 20px 24px no-repeat,
+    url("img/ui/storm_ui_ingame_leader_talent_available.png");
+}
+
+.talent.ult[data-progress="unknown"]::after {
+  background-image:
+    url("img/ui/storm_ui_ingame_talentpanel_upgrade_quest_icon.png"),
+    url("img/ui/storm_ui_ingame_leader_talent_available_ult.png");
+}
+
 .talent:is([data-state="open"], [data-state="picked"]) img {
   visibility: visible;
 }

@@ -2,7 +2,7 @@ use hots_data::data::GameData;
 use hots_data::hero::LevelScaling;
 use hots_data::markup::Markup;
 use hots_data::palette::Color;
-use hots_data::tooltip::{Context, Rendered, Run, ValueError, render};
+use hots_data::tooltip::{Context, Rendered, Run, Scaling, ValueError, render};
 
 use crate::game_support::{data, palette};
 
@@ -24,7 +24,7 @@ fn rendered(data: &GameData, scaling: &LevelScaling, markup: &str) -> Rendered {
         &Context {
             data,
             palette: &palette(),
-            scaling,
+            scaling: Scaling::Levels(scaling),
         },
     )
 }

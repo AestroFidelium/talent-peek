@@ -13,6 +13,10 @@ use crate::palette::Palette;
 use crate::quest::Quest;
 use crate::strings::GameStrings;
 use crate::talent::TalentText;
+use crate::vehicle::Vehicle;
+
+/// Where the maps' mods are.
+const MAPS: &str = "heroesmapmods/battlegroundmapmods";
 
 /// The game's data, strings and colours, as the client loads them: the core mod, the
 /// heroes' shared data, then each hero's mod.
@@ -35,9 +39,10 @@ pub struct HeroTalent {
     pub text: Result<TalentText, TextError>,
 }
 
-/// An ability a hero's hero-select screen lists, or why its tooltip cannot be read.
+/// An ability a hero's hero-select screen or a vehicle's command card lists, or why its
+/// tooltip cannot be read.
 #[derive(Debug, Clone)]
-pub struct HeroAbilityText {
+pub struct AbilityText {
     /// Its button's id.
     pub id: String,
     /// Its tooltip.
@@ -100,6 +105,16 @@ impl Game {
         Ok(game)
     }
 
+    /// Adds the mod of the map `name` to the game loaded from the same `root`: what a
+    /// match on that map changes, its vehicles' data and strings among it.
+    ///
+    /// # Errors
+    ///
+    /// When there is no such mod, a file of it cannot be read, or one is malformed.
+    pub fn add_map(&mut self, root: &Path, name: &str) -> Result<(), LoadError> {
+        self.add_mod(&root.join(MAPS).join(format!("{name}.stormmod")))
+    }
+
     /// The hero with this `CHero` id.
     ///
     /// # Errors
@@ -122,14 +137,33 @@ impl Game {
 
     /// The abilities the hero's hero-select screen lists, in its order.
     #[must_use]
-    pub fn abilities(&self, hero: &Hero) -> Vec<HeroAbilityText> {
+    pub fn abilities(&self, hero: &Hero) -> Vec<AbilityText> {
         hero.abilities()
             .iter()
-            .map(|listed| HeroAbilityText {
+            .map(|listed| AbilityText {
                 id: listed.button.clone(),
                 ability: Ability::read(&self.data, &self.strings, &self.palette, hero, listed),
             })
             .collect()
+    }
+
+    /// The abilities on the command card of the vehicle with this `CUnit` id, by their
+    /// keys.
+    ///
+    /// # Errors
+    ///
+    /// When there is no such unit.
+    pub fn vehicle(&self, unit: &str) -> Result<Vec<AbilityText>, LookupError> {
+        let vehicle = Vehicle::read(&self.data, unit)?;
+        let (data, strings, palette) = (&self.data, &self.strings, &self.palette);
+        Ok(vehicle
+            .abilities()
+            .iter()
+            .map(|listed| AbilityText {
+                id: listed.button.clone(),
+                ability: Ability::of_vehicle(data, strings, palette, &vehicle, listed),
+            })
+            .collect())
     }
 
     /// The quests the hero has from the start.
@@ -141,9 +175,9 @@ impl Game {
         Ok(hero
             .quests(&self.data)?
             .into_iter()
-            .map(|id| HeroQuest {
-                quest: Quest::read(&self.data, &self.strings, &self.palette, hero, &id),
-                id,
+            .map(|base| HeroQuest {
+                quest: Quest::read(&self.data, &self.strings, &self.palette, hero, &base),
+                id: base.button,
             })
             .collect())
     }

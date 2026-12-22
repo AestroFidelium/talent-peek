@@ -6,7 +6,9 @@
 // corner (the stylesheet places them); the panel is scaled with the rest of the HUD.
 
 import { CATALOG } from "./catalog.js";
+import { heroWidgets } from "./hero-widgets.js";
 import { hotkeyFrame } from "./hotkey.js";
+import { isQuest } from "./kit.js";
 import { describe } from "./runs.js";
 import { TALENTS, TREES } from "./talents.js";
 
@@ -46,13 +48,18 @@ export function picksByTier(tree, picks) {
 }
 
 export class TalentPanel {
-  /** `element` is the panel's section, with its `.talent-rows` list and `.talent-tiers`. */
+  /**
+   * `element` is the panel's section, with its `.talent-rows` list, `.talent-tiers` and
+   * `.talent-widgets`.
+   */
   constructor(element) {
     this.element = element;
     this.rows = element.querySelector(".talent-rows");
     this.tiers = element.querySelector(".talent-tiers");
+    this.widgets = element.querySelector(".talent-widgets");
     this.owner = element.querySelector(".talent-owner");
     this.player = null;
+    this.own = false;
     this.tier = 0;
     this.tiers.addEventListener("click", (event) => {
       const button = event.target.closest("button[data-tier]");
@@ -68,10 +75,11 @@ export class TalentPanel {
 
   /**
    * Opens on `player` (a snapshot player), at the tier the game would open at; `own` when
-   * it is the streamer's, whose name the panel then leaves out.
+   * it is the streamer's, whose name and widget the panel then leaves to the stream.
    */
   show(player, own = false) {
     this.player = player;
+    this.own = own;
     this.element.toggleAttribute("data-own", own);
     const tree = TREES[player.h] ?? [];
     this.tier = openingTier(tree, player.l ?? 0, picksByTier(tree, player.tl ?? []));
@@ -106,6 +114,7 @@ export class TalentPanel {
     this.tiers.replaceChildren(
       ...tree.map((tier, i) => this.tierButton(tier, i, level, picked[i])),
     );
+    this.widgets.replaceChildren(...(this.own ? [] : heroWidgets(player)));
   }
 
   /** A talent's row, `slot` rows above the bottom one. */
@@ -153,7 +162,7 @@ export class TalentPanel {
       icon.alt = "";
       icon.src = CATALOG.talents[pick];
       button.append(icon);
-      button.toggleAttribute("data-quest", TALENTS[pick]?.hotkey.mark === "quest");
+      if (isQuest(pick)) button.dataset.mark = "quest";
     } else {
       const label = document.createElement("span");
       label.className = "t talent-tier-level";

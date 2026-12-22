@@ -11,6 +11,8 @@ mod plain_support;
 #[cfg(test)]
 mod abilities;
 #[cfg(test)]
+mod counting;
+#[cfg(test)]
 mod levels;
 #[cfg(test)]
 mod quests;
@@ -18,3 +20,5 @@ mod quests;
 mod talents;
 #[cfg(test)]
 mod tree;
+#[cfg(test)]
+mod vehicles;

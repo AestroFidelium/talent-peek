@@ -3,6 +3,7 @@
 
 use crate::button::{TextError, field};
 use crate::catalog::Catalog;
+use crate::counting::Counting;
 use crate::data::GameData;
 use crate::face::Face;
 use crate::hero::Hero;
@@ -26,6 +27,9 @@ pub struct TalentText {
     pub ability: Option<String>,
     /// Its description, drawn.
     pub text: Rendered,
+    /// How it counts, if it is a quest and a counter that comes with it, or with the hero,
+    /// counts it.
+    pub counting: Option<Counting>,
 }
 
 impl TalentText {
@@ -55,12 +59,17 @@ impl TalentText {
             .and_then(|abil| hero.ability_of(abil))
             .map(|ability| ability.button.clone());
         let hotkey = Hotkey::of_talent(&fields, hero);
+        let counting = match &fields.quest {
+            Some(counter) => Counting::of_talent(data, hero, talent, counter, &text)?,
+            None => None,
+        };
         Ok(Self {
             name,
             short,
             hotkey,
             ability,
             text,
+            counting,
         })
     }
 }

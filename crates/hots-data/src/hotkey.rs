@@ -80,7 +80,8 @@ pub(crate) struct TalentFields {
     /// Whether it is an ability of its own (`Active`): a heroic, or a new active.
     pub(crate) active: bool,
     is_trait: bool,
-    quest: bool,
+    /// The behavior that counts the quest it is (`QuestData`).
+    pub(crate) quest: Option<String>,
 }
 
 impl TalentFields {
@@ -102,8 +103,7 @@ impl TalentFields {
             quest: text(&FieldPath::of(&[
                 ("QuestData", None),
                 ("StackBehavior", None),
-            ]))?
-            .is_some(),
+            ]))?,
         })
     }
 }
@@ -126,7 +126,7 @@ impl Hotkey {
             None if talent.active => Label::Active,
             None => Label::Passive,
         };
-        let mark = if talent.quest {
+        let mark = if talent.quest.is_some() {
             Some(Mark::Quest)
         } else if !talent.active && (talent.is_trait || key.is_some()) {
             Some(Mark::Upgrade)

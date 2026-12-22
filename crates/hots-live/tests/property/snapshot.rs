@@ -1,6 +1,7 @@
 use bolero::check;
 use hots_live::game::Game;
-use hots_live::snapshot::{Phase, PlayerView, Snapshot};
+use hots_live::snapshot::{Added, Origin, Phase, PlayerView, Snapshot};
+use hots_live::tracker::Vehicle;
 use serde_json::{Map, Value, json};
 
 use crate::game_support::Session;
@@ -41,6 +42,10 @@ fn player(view: &PlayerView) -> Value {
         "k",
         (view.takedowns > 0).then(|| Value::from(view.takedowns)),
     );
+    put(
+        "sk",
+        (view.solo_kills > 0).then(|| Value::from(view.solo_kills)),
+    );
     put("d", (view.deaths > 0).then(|| Value::from(view.deaths)));
     put(
         "x",
@@ -50,11 +55,38 @@ fn player(view: &PlayerView) -> Value {
                 s.siege_damage,
                 s.healing,
                 s.damage_taken,
-                s.experience
+                s.experience,
+                s.self_healing
             ])
         }),
     );
+    put(
+        "v",
+        view.vehicle.map(|ride| {
+            let unit = match ride.vehicle {
+                Vehicle::DragonKnight => "VehicleDragon",
+                Vehicle::TriglavPilot => "VolskayaVehicle",
+                Vehicle::TriglavGunner => "VolskayaVehicleGunner",
+            };
+            json!([unit, ride.level])
+        }),
+    );
+    let counters: Vec<Value> = view.counters.iter().map(added).collect();
+    put("q", (!counters.is_empty()).then(|| Value::from(counters)));
     Value::Object(keys)
+}
+
+/// `[0 or the talent's place in tl from 1 on, then type and count by turns]`.
+fn added(added: &Added) -> Value {
+    let origin = match added.origin {
+        Origin::Hero => 0,
+        Origin::Talent(index) => u32::from(index) + 1,
+    };
+    let counts = added
+        .counts
+        .iter()
+        .flat_map(|(kind, count)| [json!(kind), json!(count)]);
+    std::iter::once(json!(origin)).chain(counts).collect()
 }
 
 #[test]

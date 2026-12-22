@@ -5,6 +5,7 @@
 //! or a clock, so a whole match can be replayed from its inputs.
 
 mod roster;
+mod units;
 
 use std::collections::BTreeSet;
 use std::mem;
@@ -14,9 +15,10 @@ use crate::player::PlayerId;
 use crate::save::RejoinSave;
 use crate::snapshot::{Phase, PlayerView, Snapshot};
 use crate::toon::ToonHandle;
-use crate::tracker::TrackerEvent;
+use crate::tracker::{GameLoop, TrackerEvent};
 
 use roster::Roster;
+use units::Units;
 
 /// What the shell reports.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -25,7 +27,12 @@ pub enum Input {
     /// could not be read, so the players go without names.
     NewMatch(Option<Lobby>),
     /// An event of the match's tracker stream.
-    Tracker(TrackerEvent),
+    Tracker {
+        /// When it happened.
+        at: GameLoop,
+        /// What happened.
+        event: TrackerEvent,
+    },
     /// The game wrote a rejoin save.
     Save(RejoinSave),
     /// The accounts that have a folder on the streamer's machine, as they are now: the
@@ -65,16 +72,17 @@ pub enum TransitionError {
 /// use hots_live::game::{Game, Input, TransitionError};
 /// use hots_live::player::{PlayerId, Team};
 /// use hots_live::snapshot::Phase;
-/// use hots_live::tracker::TrackerEvent;
+/// use hots_live::tracker::{GameLoop, TrackerEvent};
 ///
 /// let mut game = Game::default();
 /// let player = PlayerId::new(1).unwrap();
-/// let seat = TrackerEvent::PlayerInit { player, team: Team::Order, toon: None };
-/// assert_eq!(game.on(Input::Tracker(seat.clone())), Err(TransitionError::NoMatch));
+/// let tracker = |at, event| Input::Tracker { at: GameLoop::new(at), event };
+/// let seat = tracker(0, TrackerEvent::PlayerInit { player, team: Team::Order, toon: None });
+/// assert_eq!(game.on(seat.clone()), Err(TransitionError::NoMatch));
 ///
 /// game.on(Input::NewMatch(None))?;
-/// game.on(Input::Tracker(seat))?;
-/// game.on(Input::Tracker(TrackerEvent::LevelUp { player, level: 2 }))?;
+/// game.on(seat)?;
+/// game.on(tracker(1600, TrackerEvent::LevelUp { player, level: 2 }))?;
 /// let snapshot = game.snapshot();
 /// assert_eq!(snapshot.phase, Phase::Playing);
 /// assert_eq!(snapshot.players[0].level, 2);
@@ -92,9 +100,11 @@ enum State {
     /// No match seen yet.
     #[default]
     Idle,
-    /// On the loading screen: the lobby is known, nobody is seated yet.
+    /// On the loading screen: the lobby is known, nobody is seated yet. The map's units
+    /// already appear.
     Loading {
         lobby: Option<Lobby>,
+        units: Units,
     },
     Playing(Roster),
     /// The end-of-match scoreboard was written; the final save may still come.
@@ -110,10 +120,13 @@ impl Game {
     pub fn on(&mut self, input: Input) -> Result<(), TransitionError> {
         match input {
             Input::NewMatch(lobby) => {
-                self.state = State::Loading { lobby };
+                self.state = State::Loading {
+                    lobby,
+                    units: Units::default(),
+                };
                 Ok(())
             }
-            Input::Tracker(event) => self.on_event(event),
+            Input::Tracker { at, event } => self.on_event(at, event),
             Input::Accounts(accounts) => {
                 self.accounts = accounts;
                 Ok(())
@@ -125,15 +138,26 @@ impl Game {
         }
     }
 
-    fn on_event(&mut self, event: TrackerEvent) -> Result<(), TransitionError> {
+    fn on_event(&mut self, at: GameLoop, event: TrackerEvent) -> Result<(), TransitionError> {
         match (&mut self.state, event) {
             (State::Idle, _) => Err(TransitionError::NoMatch),
+            (State::Ended(_), TrackerEvent::Unit(_)) => Ok(()),
             (State::Ended(_), _) => Err(TransitionError::Over),
-            (State::Loading { lobby }, TrackerEvent::PlayerInit { player, team, toon }) => {
-                self.state = State::Playing(Roster::new(lobby.take(), player, team, toon));
+            (State::Loading { units, .. }, TrackerEvent::Unit(event)) => {
+                units.on(at, event);
                 Ok(())
             }
+            (State::Loading { lobby, units }, TrackerEvent::PlayerInit { player, team, toon }) => {
+                let mut roster = Roster::new(lobby.take(), mem::take(units));
+                let seated = roster.seat(player, team, toon);
+                self.state = State::Playing(roster);
+                seated
+            }
             (State::Loading { .. }, _) => Err(TransitionError::NotStarted),
+            (State::Playing(roster), TrackerEvent::Unit(event)) => {
+                roster.on_unit(at, event);
+                Ok(())
+            }
             (State::Playing(roster), TrackerEvent::MatchEnded) => {
                 self.state = State::Ended(mem::take(roster));
                 Ok(())
@@ -142,16 +166,16 @@ impl Game {
                 roster.seat(player, team, toon)
             }
             (State::Playing(roster), TrackerEvent::PlayerSpawned { player, hero }) => {
-                roster.spawn(player, hero)
+                roster.spawn(at, player, hero)
             }
             (State::Playing(roster), TrackerEvent::TalentChosen { player, talent }) => {
-                roster.pick(player, talent)
+                roster.pick(at, player, talent)
             }
             (State::Playing(roster), TrackerEvent::LevelUp { player, level }) => {
                 roster.level_up(player, level)
             }
             (State::Playing(roster), TrackerEvent::PlayerDeath { victim, killers }) => {
-                roster.death(victim, &killers)
+                roster.death(at, victim, &killers)
             }
         }
     }
@@ -161,7 +185,7 @@ impl Game {
     pub fn snapshot(&self) -> Snapshot {
         let (phase, players) = match &self.state {
             State::Idle => (Phase::Idle, Vec::new()),
-            State::Loading { lobby } => (Phase::Loading, roster::listed(lobby.as_ref())),
+            State::Loading { lobby, .. } => (Phase::Loading, roster::listed(lobby.as_ref())),
             State::Playing(roster) => (Phase::Playing, roster.views()),
             State::Ended(roster) => (Phase::Ended, roster.views()),
         };

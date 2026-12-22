@@ -1,8 +1,9 @@
 use hots_data::ability::Ability;
 use hots_data::button::TextError;
 use hots_data::data::{GameData, LookupError};
-use hots_data::hero::{Hero, HeroAbility};
+use hots_data::hero::Hero;
 use hots_data::layout::Key;
+use hots_data::listed::ListedAbility;
 use hots_data::strings::GameStrings;
 use hots_data::tooltip::{Rendered, Run};
 
@@ -12,7 +13,7 @@ fn plain(rendered: &Rendered) -> String {
     crate::plain_support::plain(&rendered.runs)
 }
 
-fn listed<'a>(hero: &'a Hero, button: &str) -> &'a HeroAbility {
+fn listed<'a>(hero: &'a Hero, button: &str) -> &'a ListedAbility {
     hero.abilities()
         .iter()
         .find(|ability| ability.button == button)

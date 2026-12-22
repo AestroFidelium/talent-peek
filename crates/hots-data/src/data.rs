@@ -31,6 +31,9 @@ pub struct GameData {
     /// Each class's id-less default entry, by class (`CEffectDamage`).
     defaults: HashMap<Box<str>, Vec<Node>>,
     constants: HashMap<Box<str>, Constant>,
+    /// Each behavior's place in the order the game gives them their indices in: that of
+    /// the files, and in each first those it defines, then those it only refers to.
+    behaviors: HashMap<Box<str>, usize>,
 }
 
 /// Why a catalog file cannot be read.
@@ -191,6 +194,9 @@ impl GameData {
             let node = Node::from_xml(element).map_err(|TooDeep| CatalogFileError::TooDeep)?;
             match element.attribute("id") {
                 Some(id) => {
+                    if catalog == Catalog::Behavior {
+                        self.place_behavior(id);
+                    }
                     let entries = self.catalogs.entry(catalog).or_default();
                     entries
                         .entry(id.into())
@@ -206,7 +212,32 @@ impl GameData {
                 None => {}
             }
         }
+        // `Reference="Behavior,XalatathVoidVolleyQuestTokenCounter,Min"`: the shared data
+        // refers to a behavior that a hero's mod defines much later.
+        for reference in document
+            .descendants()
+            .filter_map(|element| element.attribute("Reference"))
+        {
+            let mut parts = reference.split(',');
+            if parts.next() == Some(Catalog::Behavior.name())
+                && let Some(id) = parts.next()
+            {
+                self.place_behavior(id);
+            }
+        }
         Ok(())
+    }
+
+    /// Gives the behavior `id` the next place, if it has none yet.
+    fn place_behavior(&mut self, id: &str) {
+        if !self.behaviors.contains_key(id) {
+            self.behaviors.insert(id.into(), self.behaviors.len());
+        }
+    }
+
+    /// The place of the behavior `id` in the order the game loads them.
+    pub(crate) fn position(&self, id: &str) -> Option<usize> {
+        self.behaviors.get(id).copied()
     }
 
     /// A numeric field: `Effect,OrpheaDreadLineDamage,Amount`.
@@ -237,6 +268,12 @@ impl GameData {
         Ok(self
             .raw(catalog, id, path)?
             .map(|value| value.replace("##id##", id)))
+    }
+
+    /// The number that a field with the value `text` holds: `text` is one, or the name of
+    /// a constant.
+    pub(crate) fn value_of(&self, text: &str) -> Result<f64, LookupError> {
+        self.value(text, 0)
     }
 
     /// A constant's value: `$YrelSacredGroundArmorBonus`.

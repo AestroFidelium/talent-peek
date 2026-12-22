@@ -120,6 +120,7 @@ fn the_talents_module_writes_heroics_and_what_a_talent_requires() {
         },
         ability: Some("SeerNova".to_owned()),
         text: Rendered::default(),
+        counting: None,
     };
     let tier = Tier {
         level: 10,

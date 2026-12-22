@@ -3,11 +3,13 @@
 use bolero::TypeGenerator;
 use hots_live::player::{PlayerId, Team};
 use hots_live::toon::ToonHandle;
-use hots_live::tracker::TrackerEvent;
+use hots_live::tracker::{TrackerEvent, UnitEvent};
 
+use crate::counters_support::{AnyCount, CounterScenario, Limit};
 use crate::ids_support::ToonParts;
 use crate::lobby_support::LobbyScenario;
 use crate::save_support::Totals;
+use crate::tracker_support::{AnyUnit, AnyVehicle};
 
 const HEROES: &[&str] = &["Muradin", "Barbarian", "FaerieDragon"];
 const TALENTS: &[&str] = &[
@@ -49,6 +51,85 @@ pub(crate) enum Side {
     Chaos,
 }
 
+/// Whose a unit is.
+#[derive(Debug, Clone, Copy, TypeGenerator)]
+pub(crate) enum Holder {
+    Seat(Who),
+    /// The computer player that owns a team's minions, never seated.
+    Minions,
+    /// The map.
+    Nobody,
+}
+
+impl Holder {
+    fn player(self) -> Option<PlayerId> {
+        match self {
+            Self::Seat(who) => Some(who.id()),
+            Self::Minions => PlayerId::new(11),
+            Self::Nobody => None,
+        }
+    }
+}
+
+/// What happens to a unit.
+#[derive(Debug, Clone, Copy, TypeGenerator)]
+pub(crate) enum UnitStep {
+    HeroBorn {
+        unit: AnyUnit,
+        who: Who,
+    },
+    VehicleBorn {
+        unit: AnyUnit,
+        vehicle: AnyVehicle,
+    },
+    OwnerChanged {
+        unit: AnyUnit,
+        owner: Holder,
+    },
+    Died {
+        unit: AnyUnit,
+        killer: Holder,
+    },
+    VehicleUpgraded {
+        who: Who,
+        vehicle: AnyVehicle,
+        #[generator(0u8..=9)]
+        count: u8,
+    },
+}
+
+impl UnitStep {
+    fn decoded(self) -> UnitEvent {
+        match self {
+            Self::HeroBorn { unit, who } => UnitEvent::HeroBorn {
+                unit: unit.tag(),
+                player: who.id(),
+            },
+            Self::VehicleBorn { unit, vehicle } => UnitEvent::VehicleBorn {
+                unit: unit.tag(),
+                vehicle: vehicle.vehicle(),
+            },
+            Self::OwnerChanged { unit, owner } => UnitEvent::OwnerChanged {
+                unit: unit.tag(),
+                owner: owner.player(),
+            },
+            Self::Died { unit, killer } => UnitEvent::Died {
+                unit: unit.tag(),
+                killer: killer.player(),
+            },
+            Self::VehicleUpgraded {
+                who,
+                vehicle,
+                count,
+            } => UnitEvent::VehicleUpgraded {
+                player: who.id(),
+                vehicle: vehicle.vehicle(),
+                count,
+            },
+        }
+    }
+}
+
 /// A tracker event about the three players.
 #[derive(Debug, Clone, TypeGenerator)]
 pub(crate) enum Event {
@@ -78,6 +159,7 @@ pub(crate) enum Event {
         #[generator(bolero::produce::<Vec<Who>>().with().len(0usize..=3))]
         killers: Vec<Who>,
     },
+    Unit(UnitStep),
     MatchOver,
 }
 
@@ -114,6 +196,7 @@ impl Event {
                     killers: killers.into(),
                 }
             }
+            Self::Unit(step) => TrackerEvent::Unit(step.decoded()),
             Self::MatchOver => TrackerEvent::MatchEnded,
         }
     }
@@ -128,23 +211,71 @@ pub(crate) enum Whose {
     Stranger,
 }
 
+/// When a counter was added.
+#[derive(Debug, Clone, Copy, TypeGenerator)]
+pub(crate) enum Moment {
+    /// With the hero.
+    Spawn,
+    /// With the player's nth talent.
+    Pick(#[generator(0usize..=2)] usize),
+    /// Some time else: by an ability, say.
+    Loop(#[generator(0u32..=9)] u32),
+}
+
+/// A token counter in a rejoin save.
+#[derive(Debug, Clone, Copy, TypeGenerator)]
+pub(crate) struct CounterStep {
+    pub(crate) who: Who,
+    pub(crate) moment: Moment,
+    #[generator(1u16..=5)]
+    kind: u16,
+    count: AnyCount,
+}
+
+impl CounterStep {
+    /// The counter, added at game loop `added`.
+    pub(crate) fn at(self, added: u32) -> CounterScenario {
+        CounterScenario {
+            owner: self.who.id().get(),
+            added,
+            kind: self.kind,
+            count: self.count,
+            limit: Limit::Between,
+        }
+    }
+}
+
+/// What was read of a rejoin save's counters.
+#[derive(Debug, Clone, TypeGenerator)]
+pub(crate) enum SavedCounters {
+    /// They could not be.
+    Unread,
+    Read(
+        #[generator(bolero::produce::<Vec<CounterStep>>().with().len(0usize..=8))] Vec<CounterStep>,
+    ),
+}
+
 /// One thing the shell reports.
 #[derive(Debug, Clone, TypeGenerator)]
 pub(crate) enum Step {
     /// A new match is loading; `None` when its lobby could not be read.
-    NewMatch {
-        lobby: Option<LobbyScenario>,
-    },
+    NewMatch { lobby: Option<LobbyScenario> },
     /// The accounts with a folder on the streamer's machine.
     Accounts {
         #[generator(bolero::produce::<Vec<Account>>().with().len(0usize..=3))]
         accounts: Vec<Account>,
     },
-    Event(Event),
+    /// An event of the tracker stream, some game loops after the last one.
+    Event {
+        #[generator(0u32..=2)]
+        after: u32,
+        event: Event,
+    },
     /// A rejoin save, with these totals for the players in id order.
     Save {
         whose: Whose,
         totals: [Totals; 4],
+        counters: SavedCounters,
     },
 }
 

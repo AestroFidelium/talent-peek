@@ -19,8 +19,12 @@
     -->
     <main class="stage">
       <div class="screen">
-        <!-- The command card, centred at the bottom: the ability buttons and the mount. -->
+        <!--
+          The command card, centred at the bottom: another hero's buttons, drawn while their
+          talents are open, and the zones over the ability buttons and the mount.
+        -->
         <div class="hud hud-bottom" data-tip-side="corner">
+          <div class="command-card" aria-hidden="true" hidden></div>
           <div class="zone zone-ability" data-key="Q" hidden></div>
           <div class="zone zone-ability" data-key="W" hidden></div>
           <div class="zone zone-ability" data-key="E" hidden></div>
@@ -29,7 +33,10 @@
           <div class="zone zone-mount" data-key="Z" hidden></div>
         </div>
 
-        <!-- The portrait in the bottom left corner, and the talent panel it opens. -->
+        <!--
+          The portrait in the bottom left corner with the talent panel it opens, the hero's
+          own widget right of it, and the buffs under the health bar.
+        -->
         <div class="hud hud-left">
           <section class="talent-panel" aria-label="Talents" data-tip-side="right" hidden>
             <p class="t talent-owner"></p>
@@ -37,13 +44,16 @@
             <div class="talent-base"></div>
             <ol class="talent-rows"></ol>
             <div class="talent-tiers" role="toolbar" aria-label="Talent tiers"></div>
+            <div class="talent-widgets"></div>
           </section>
-          <button class="zone zone-portrait" type="button" aria-label="Talents" hidden></button>
+          <div class="zone zone-status" data-tip-side="corner" hidden></div>
+          <div class="zone zone-buffs" data-tip-side="corner" hidden></div>
+          <button class="zone zone-portrait" type="button" aria-label="Talents" data-tip-side="right" hidden></button>
         </div>
 
-        <!-- The score at the top: the scoreboard. -->
+        <!-- The score at the top: the scoreboard; the heroes beside it (hud.js): their talents. -->
         <div class="hud hud-top">
-          <button class="zone zone-score" type="button" aria-label="Scoreboard" hidden></button>
+          <button class="zone zone-score" type="button" aria-label="Scoreboard" data-note="score" hidden></button>
         </div>
 
         <!--
@@ -139,7 +149,7 @@
         <div class="row-self"></div>
         <div class="portrait"><img alt="" /></div>
         <span class="t hero-name"></span>
-        <a class="t player-name" target="_blank" rel="noopener noreferrer" title="Open on Heroes Profile"></a>
+        <a class="t player-name" target="_blank" rel="noopener noreferrer"></a>
         <div class="row-stats">
           <span class="t value"></span><span class="t value"></span>
           <span class="t value"></span><span class="t value"></span>

@@ -205,3 +205,83 @@ fn a_scoreboard_without_levels_is_an_error() {
         Err(EventError::Missing { key: "Level", .. })
     ));
 }
+
+/// A tracker event's bytes, from its id and its fields.
+fn event(id: i64, fields: Vec<(i64, Node)>) -> Vec<u8> {
+    frame(&delta(), &Node::Vint(id), &Node::Struct(fields))
+}
+
+fn name(name: &str) -> Node {
+    Node::Blob(name.as_bytes().to_vec())
+}
+
+#[test]
+fn a_unit_event_without_its_data_is_an_error() {
+    let tag = || vec![(0, Node::Vint(7)), (1, Node::Vint(1))];
+    let with = |field: (i64, Node)| tag().into_iter().chain([field]).collect::<Vec<_>>();
+    for (event, missing) in [
+        (event(1, tag()), "type"),
+        (event(1, vec![(2, name("HeroMuradin"))]), "index"),
+        (event(1, with((2, name("HeroMuradin")))), "owner"),
+        (event(1, vec![(2, name("VehicleDragon"))]), "index"),
+        (event(2, vec![(0, Node::Vint(7))]), "recycle"),
+        (event(3, tag()), "owner"),
+        (event(3, vec![(2, Node::Vint(1))]), "index"),
+        (event(5, vec![(1, name("VehicleDragonUpgrade"))]), "player"),
+        (
+            event(
+                5,
+                vec![(0, Node::Vint(1)), (1, name("VehicleDragonUpgrade"))],
+            ),
+            "count",
+        ),
+    ] {
+        assert!(
+            matches!(decode(&event), Err(EventError::Missing { key, .. }) if key == missing),
+            "{missing}: {:?}",
+            decode(&event)
+        );
+    }
+}
+
+#[test]
+fn unit_data_out_of_range_is_an_error() {
+    for (event, invalid) in [
+        (
+            event(2, vec![(0, Node::Vint(-1)), (1, Node::Vint(1))]),
+            "index",
+        ),
+        (
+            event(2, vec![(0, Node::Vint(1)), (1, Node::Vint(1 << 40))]),
+            "recycle",
+        ),
+        (
+            event(
+                5,
+                vec![
+                    (0, Node::Vint(16)),
+                    (1, name("VehicleDragonUpgrade")),
+                    (2, Node::Vint(1)),
+                ],
+            ),
+            "player",
+        ),
+        (
+            event(
+                5,
+                vec![
+                    (0, Node::Vint(1)),
+                    (1, name("VehicleDragonUpgrade")),
+                    (2, Node::Vint(-1)),
+                ],
+            ),
+            "count",
+        ),
+    ] {
+        assert!(
+            matches!(decode(&event), Err(EventError::Invalid { key, .. }) if key == invalid),
+            "{invalid}: {:?}",
+            decode(&event)
+        );
+    }
+}

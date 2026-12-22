@@ -6,6 +6,7 @@ use crate::hero::LevelScaling;
 use crate::markup::{Markup, Piece, ValueSource, ValueTag};
 use crate::number::Precision;
 use crate::palette::{Color, Palette};
+use crate::upgrade::Upgrade;
 
 /// The only image talent tooltips show: the quest marker.
 const QUEST_ICON: &str = "@UI/StormTalentInTextQuestIcon";
@@ -20,8 +21,17 @@ pub struct Context<'a> {
     pub data: &'a GameData,
     /// The colours the markup names.
     pub palette: &'a Palette,
-    /// The hero's level scaling: which numbers grow with its level.
-    pub scaling: &'a LevelScaling,
+    /// Which numbers grow, and with what.
+    pub scaling: Scaling<'a>,
+}
+
+/// What makes the numbers of a tooltip grow.
+#[derive(Debug, Clone, Copy)]
+pub enum Scaling<'a> {
+    /// The hero's level.
+    Levels(&'a LevelScaling),
+    /// The upgrades of a vehicle.
+    Upgrades(&'a Upgrade),
 }
 
 /// The game's numbers are fixed-point, in steps of 1/4096.
@@ -56,6 +66,25 @@ impl Growing {
     }
 }
 
+/// A number that grows with a vehicle's upgrades, unrounded.
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub struct Upgraded {
+    /// Its value without an upgrade.
+    pub value: f64,
+    /// What each upgrade adds.
+    pub per_upgrade: f64,
+    /// The decimals it shows.
+    pub precision: Precision,
+}
+
+impl Upgraded {
+    /// The number after that many upgrades.
+    #[must_use]
+    pub fn at(&self, upgrades: u16) -> f64 {
+        self.value + self.per_upgrade * f64::from(upgrades)
+    }
+}
+
 /// A run of the drawn tooltip.
 #[derive(Debug, Clone, PartialEq)]
 pub enum Run {
@@ -70,6 +99,13 @@ pub enum Run {
     Growing {
         /// The number.
         number: Growing,
+        /// Its colour, if the markup sets one.
+        color: Option<Color>,
+    },
+    /// A number that grows with a vehicle's upgrades.
+    Upgraded {
+        /// The number.
+        number: Upgraded,
         /// Its colour, if the markup sets one.
         color: Option<Color>,
     },
@@ -127,6 +163,15 @@ pub fn render(markup: &Markup, context: &Context<'_>) -> Rendered {
 }
 
 impl Rendered {
+    /// Whether the text has `number` in it, written as a whole number.
+    pub(crate) fn names(&self, number: f64) -> bool {
+        self.runs.iter().any(|run| {
+            matches!(run, Run::Text { text, .. } if text
+                .split(|c: char| !c.is_ascii_digit())
+                .any(|digits| digits.parse() == Ok(number)))
+        })
+    }
+
     fn walk(&mut self, markup: &Markup, color: Option<Color>, context: &Context<'_>) {
         for piece in markup.pieces() {
             match piece {
@@ -144,6 +189,9 @@ impl Rendered {
                 Piece::Value(tag) => match number(tag, context) {
                     Ok(Number::Fixed(shown)) => self.push_text(&shown, color),
                     Ok(Number::Growing(number)) => self.runs.push(Run::Growing { number, color }),
+                    Ok(Number::Upgraded(number)) => {
+                        self.runs.push(Run::Upgraded { number, color });
+                    }
                     Err(failure) => {
                         self.failures.push(failure);
                         self.push_text(UNKNOWN, color);
@@ -175,17 +223,25 @@ impl Rendered {
     }
 }
 
-/// A computed number, and the fraction it grows by per level.
+/// A computed number, and how it grows.
 struct Computed {
     value: f64,
-    per_level: Option<f64>,
+    growth: Option<Growth>,
+}
+
+enum Growth {
+    /// By this fraction with each level.
+    PerLevel(f64),
+    /// By this much with each upgrade.
+    PerUpgrade(f64),
 }
 
 /// A value tag's number.
 enum Number {
-    /// The same at every level, as shown.
+    /// The same at all times, as shown.
     Fixed(String),
     Growing(Growing),
+    Upgraded(Upgraded),
 }
 
 fn number(tag: &ValueTag, context: &Context<'_>) -> Result<Number, Failure> {
@@ -198,7 +254,7 @@ fn number(tag: &ValueTag, context: &Context<'_>) -> Result<Number, Failure> {
                 .constant(name)
                 .map(|value| Computed {
                     value,
-                    per_level: None,
+                    growth: None,
                 })
                 .map_err(ValueError::from),
         ),
@@ -208,42 +264,84 @@ fn number(tag: &ValueTag, context: &Context<'_>) -> Result<Number, Failure> {
         written: source.to_string(),
         error,
     };
-    let Computed { value, per_level } = computed.map_err(failure)?;
+    let Computed { value, growth } = computed.map_err(failure)?;
     let precision = tag.precision();
     let shown = precision
         .format(value)
         .ok_or_else(|| failure(ValueError::NotFinite))?;
-    Ok(match per_level {
-        Some(per_level) => Number::Growing(Growing {
+    Ok(match growth {
+        Some(Growth::PerLevel(per_level)) => Number::Growing(Growing {
             value,
             per_level,
+            precision,
+        }),
+        Some(Growth::PerUpgrade(per_upgrade)) => Number::Upgraded(Upgraded {
+            value,
+            per_upgrade,
             precision,
         }),
         None => Number::Fixed(shown),
     })
 }
 
-/// A formula's value, and how it grows with the hero's level: by a field's fraction when
-/// it reads a growing field and grows by that much with it. Evaluated again with every
-/// growing field grown, `Amount * 2` grows by 4 % with its `Amount`; a ratio of two growing
-/// fields does not grow at all, and shows no scaling.
+/// How far two computations of one number may differ.
+const TOLERANCE: f64 = 1e-9;
+
+/// A formula's value, and how it grows.
 fn compute(text: &str, context: &Context<'_>) -> Result<Computed, ValueError> {
     let formula: Formula = text.parse().map_err(|error| match error {
         FormulaError::Statistic(_) => ValueError::Statistic,
         error => ValueError::Formula(error),
     })?;
     let value = formula.evaluate(&mut |field| context.data.number(field))?;
-    let per_level = formula
+    let growth = match context.scaling {
+        Scaling::Levels(scaling) => {
+            per_level(&formula, value, context.data, scaling).map(Growth::PerLevel)
+        }
+        Scaling::Upgrades(upgrade) => {
+            per_upgrade(&formula, value, context.data, upgrade).map(Growth::PerUpgrade)
+        }
+    };
+    Ok(Computed { value, growth })
+}
+
+/// How a formula's value grows with the hero's level: by a field's fraction when it reads
+/// a growing field and grows by that much with it. Evaluated again with every growing
+/// field grown, `Amount * 2` grows by 4 % with its `Amount`; a ratio of two growing fields
+/// does not grow at all, and shows no scaling.
+fn per_level(
+    formula: &Formula,
+    value: f64,
+    data: &GameData,
+    scaling: &LevelScaling,
+) -> Option<f64> {
+    formula
         .refs()
-        .find_map(|field| context.scaling.per_level(field))
+        .find_map(|field| scaling.per_level(field))
         .filter(|fraction| {
             let grown = formula.evaluate(&mut |field| {
-                let growth = 1.0 + context.scaling.per_level(field).unwrap_or(0.0);
-                context.data.number(field).map(|value| value * growth)
+                let growth = 1.0 + scaling.per_level(field).unwrap_or(0.0);
+                data.number(field).map(|value| value * growth)
             });
             grown.is_ok_and(|grown| {
-                (grown - value * (1.0 + fraction)).abs() <= 1e-9 * value.abs().max(1.0)
+                (grown - value * (1.0 + fraction)).abs() <= TOLERANCE * value.abs().max(1.0)
             })
-        });
-    Ok(Computed { value, per_level })
+        })
+}
+
+/// What each upgrade adds to a formula's value: the formula evaluated again with one
+/// upgrade and with two, which must add the same.
+fn per_upgrade(formula: &Formula, value: f64, data: &GameData, upgrade: &Upgrade) -> Option<f64> {
+    let after = |upgrades: f64| {
+        formula
+            .evaluate(&mut |field| {
+                let added = upgrade.adds(field) * upgrades;
+                data.number(field).map(|value| value + added)
+            })
+            .ok()
+    };
+    let (one, two) = (after(1.0)?, after(2.0)?);
+    let added = one - value;
+    let tolerance = TOLERANCE * value.abs().max(1.0);
+    (added.abs() > tolerance && (two - one - added).abs() <= tolerance).then_some(added)
 }

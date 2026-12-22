@@ -1,8 +1,10 @@
 // The scoreboard: the game's leader panel (the Tab screen) filled from a snapshot
 // (crates/hots-live/src/snapshot.rs).
 
+import { tellPlayer } from "./anchor.js";
 import { CATALOG } from "./catalog.js";
 import { colorize, filterSet, tint } from "./filters.js";
+import { questProgress, talentProgress } from "./progress.js";
 
 /** The levels a talent tier opens at, as the panel's header shows them. */
 const TIERS = [1, 4, 7, 10, 13, 16, 20];
@@ -84,15 +86,23 @@ export function view(snapshot) {
       name: p.n ?? "",
       profile: profileUrl(p.n, p.a),
       level: p.l ?? 0,
-      talents: (p.tl ?? []).map((id) => ({ id, icon: CATALOG.talents[id] ?? null })),
-      // The icons of the quests its hero has without a talent, for the panel's quest column.
-      quests: CATALOG.quests[p.h] ?? [],
-      // The snapshot has no solo kills, assists or self healing (yet).
+      talents: (p.tl ?? []).map((id) => ({
+        id,
+        icon: CATALOG.talents[id] ?? null,
+        progress: talentProgress(p, id),
+      })),
+      // The quests its hero has without a talent, for the panel's quest column.
+      quests: (CATALOG.quests[p.h] ?? []).map((icon, i) => ({ icon, progress: questProgress(p, i) })),
       stats: {
+        // Every takedown is a kill of one's own or an assist. A solo kill may be known a
+        // moment before its takedown is.
+        kills: p.sk ?? 0,
+        assists: Math.max(0, (p.k ?? 0) - (p.sk ?? 0)),
         deaths: p.d ?? 0,
         siegeDamage: x[1] ?? 0,
         heroDamage: x[0] ?? 0,
         healing: x[2] ?? 0,
+        selfHealing: x[5] ?? 0,
         experience: x[4] ?? 0,
       },
     };
@@ -131,14 +141,42 @@ function fitHeroName(element) {
   if (width > 155) element.style.setProperty("--h", String((20 * 155) / width));
 }
 
+/**
+ * Marks a talent's or a quest's slot with how far its quest is, as the game does: a gold
+ * frame filled from below (QuestProgressBar), whole when it is done (QuestCompleteImage),
+ * and the count at the bottom, but for a quest that is done for good.
+ */
+function markQuest(slot, progress) {
+  if (progress) slot.dataset.progress = progress.state;
+  else delete slot.dataset.progress;
+  slot.querySelectorAll(".quest-frame, .quest-count").forEach((element) => element.remove());
+  if (!progress || progress.state === "unknown") return;
+  const { state, count, goal, goesOn } = progress;
+  if (state !== "endless") {
+    const frame = document.createElement("i");
+    frame.className = "quest-frame";
+    if (state === "open") frame.style.setProperty("--progress", String(count / goal));
+    slot.append(frame);
+  }
+  if (state !== "done" || goesOn) {
+    const label = document.createElement("span");
+    label.className = "quest-count";
+    label.textContent = String(count);
+    slot.append(label);
+  }
+}
+
 function fillRow(li, row, model) {
   const { rows } = model;
+  li.dataset.player = String(row.index);
   li.dataset.side = row.side;
   li.toggleAttribute("data-self", row.self);
   li.dataset.level = String(row.level);
 
-  li.querySelector(".portrait").dataset.player = String(row.index);
-  const portrait = li.querySelector(".portrait img");
+  const frame = li.querySelector(".portrait");
+  frame.dataset.player = String(row.index);
+  tellPlayer(frame, { n: row.name }, row.hero.name);
+  const portrait = frame.querySelector("img");
   if (row.hero.portrait) portrait.src = row.hero.portrait;
   else portrait.removeAttribute("src");
 
@@ -147,8 +185,16 @@ function fillRow(li, row, model) {
   fitHeroName(heroName);
   const playerName = li.querySelector(".player-name");
   playerName.textContent = row.name;
-  if (row.profile) playerName.href = row.profile;
-  else playerName.removeAttribute("href");
+  if (row.profile) {
+    playerName.href = row.profile;
+    playerName.dataset.note = "profile";
+    playerName.dataset.title = row.name;
+    playerName.setAttribute("aria-label", `${row.name} on Heroes Profile`);
+  } else {
+    playerName.removeAttribute("href");
+    playerName.removeAttribute("aria-label");
+    delete playerName.dataset.note;
+  }
 
   li.querySelectorAll(".value").forEach((cell, i) => {
     const { stat, best, dash } = COLUMNS[i];
@@ -169,12 +215,13 @@ function fillRow(li, row, model) {
     slot.dataset.state = talent ? "picked" : level >= TIERS[i] ? "open" : "locked";
     if (talent) slot.dataset.talent = talent.id;
     else delete slot.dataset.talent;
+    markQuest(slot, talent?.progress);
     const src = talent ? talent.icon : "img/ui/storm_ui_ingame_leader_talent_unselected.png";
     if (src) icon.src = src;
     else icon.removeAttribute("src");
   });
   li.querySelector(".row-quests").replaceChildren(
-    ...row.quests.slice(0, 2).map((src, i) => {
+    ...row.quests.slice(0, 2).map(({ icon: src, progress }, i) => {
       const slot = document.createElement("div");
       slot.className = "quest-slot";
       slot.dataset.hero = row.heroId;
@@ -183,6 +230,7 @@ function fillRow(li, row, model) {
       icon.alt = "";
       if (src) icon.src = src;
       slot.append(icon);
+      markQuest(slot, progress);
       return slot;
     }),
   );

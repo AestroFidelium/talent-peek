@@ -4,8 +4,9 @@
 //!
 //! The save is an MPQ archive. `save.details` lists the players with their accounts
 //! and slots; `save.ioSync22` holds a record of totals for each of the engine's 16
-//! player slots, in slot order.
+//! player slots, in slot order. `save.ioSync34` holds the counters of the players' quests.
 
+mod counters;
 mod details;
 mod scores;
 
@@ -13,7 +14,8 @@ use crate::format::mpq::{Archive, MpqError};
 use crate::player::PlayerId;
 use crate::toon::ToonHandle;
 
-pub use scores::PlayerStats;
+pub use counters::{Count, Counters, CountersError};
+pub use scores::{PlayerStats, Score};
 
 /// One seated player of a save.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -24,6 +26,8 @@ pub struct SavePlayer {
     pub toon: Option<ToonHandle>,
     /// Their totals so far.
     pub stats: PlayerStats,
+    /// Their kills and deaths so far.
+    pub score: Score,
 }
 
 /// The players of a rejoin save, with their totals at the time it was written.
@@ -41,6 +45,7 @@ pub struct SavePlayer {
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct RejoinSave {
     players: Box<[SavePlayer]>,
+    counters: Option<Counters>,
 }
 
 /// Why a save could not be read.
@@ -99,14 +104,34 @@ impl RejoinSave {
         let players = seats
             .into_iter()
             .map(|(player, toon)| {
+                let record = records.of(player);
                 Ok(SavePlayer {
                     player,
                     toon,
-                    stats: records.of(player).stats()?,
+                    stats: record.stats()?,
+                    score: record.score()?,
                 })
             })
             .collect::<Result<_, SaveError>>()?;
-        Ok(Self { players })
+        Ok(Self {
+            players,
+            counters: None,
+        })
+    }
+
+    /// The save with its [`Counters`], which are read apart: the totals do not need them.
+    #[must_use]
+    pub fn with_counters(self, counters: Counters) -> Self {
+        Self {
+            counters: Some(counters),
+            ..self
+        }
+    }
+
+    /// The counters of the players' quests, if they were read.
+    #[must_use]
+    pub fn counters(&self) -> Option<&Counters> {
+        self.counters.as_ref()
     }
 
     /// The seated players, in id order.

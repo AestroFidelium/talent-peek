@@ -59,7 +59,7 @@ pub(crate) struct Placed {
     /// The button it shows (`CButton`).
     pub(crate) face: Option<Box<str>>,
     /// The ability its command uses (`AbilCmd="SeerBolt,Execute"`).
-    abil: Option<Box<str>>,
+    pub(crate) abil: Option<Box<str>>,
     /// Whether it only shows what the hero has: pressing it does nothing.
     pub(crate) passive: bool,
 }
@@ -86,6 +86,11 @@ impl Layout {
                 })
                 .collect(),
         )
+    }
+
+    /// The buttons on `key`, in the order the card lists them.
+    pub(crate) fn on(&self, key: Key) -> impl Iterator<Item = &Placed> {
+        self.0.iter().filter(move |placed| placed.key == key)
     }
 
     /// The button `face`; for one only the hero-select screen has, the button of its
