@@ -4,9 +4,16 @@
 #[cfg(test)]
 #[path = "../support/corpus.rs"]
 mod corpus;
+#[cfg(test)]
+#[path = "../support/plain.rs"]
+mod plain_support;
 
 #[cfg(test)]
 mod abilities;
+#[cfg(test)]
+mod levels;
+#[cfg(test)]
+mod quests;
 #[cfg(test)]
 mod talents;
 #[cfg(test)]

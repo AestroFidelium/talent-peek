@@ -16,6 +16,8 @@ pub struct Hero {
     tree: Box<[Tier]>,
     abilities: Box<[HeroAbility]>,
     scaling: LevelScaling,
+    /// The units the hero is played as (`Unit`, `AlternateUnitArray`).
+    units: Box<[String]>,
 }
 
 /// An ability the hero-select screen lists.
@@ -29,6 +31,12 @@ pub struct HeroAbility {
     /// Its key: where the hero's command card puts its button or ability, else what its
     /// flags make it (heroic, trait, mount); `None` for one the game binds to no key.
     pub key: Option<Key>,
+    /// Whether it cannot be pressed: the command card shows it as passive or, off the
+    /// card, it uses no ability.
+    pub passive: bool,
+    /// The button the command card shows for it, when that is another in the data: the
+    /// hero-select screen has its own for some (`TracerBlinkHeroSelect`).
+    pub(crate) card_button: Option<String>,
 }
 
 /// A tier of a talent tree: the talents a hero picks one of at a level.
@@ -52,7 +60,8 @@ pub struct TreeTalent {
     pub requires: Box<[String]>,
 }
 
-/// The fields of a hero's data that grow with its level, by the fraction per level.
+/// The fields of a hero's data that grow with its level, by the fraction per level; their
+/// paths [without zeros](FieldPath::without_zeros).
 #[derive(Debug, Clone, Default)]
 pub struct LevelScaling(HashMap<DataRef, f64>);
 
@@ -65,13 +74,18 @@ impl Hero {
     pub fn read(data: &GameData, id: &str) -> Result<Self, LookupError> {
         let definitions = data.definitions(Catalog::Hero, id)?;
         let tree = tree(data, id, definitions)?;
-        let layout = match data.text(Catalog::Hero, id, &FieldPath::named("Unit"))? {
-            Some(unit) => data
-                .definitions(Catalog::Unit, &unit)
-                .map(Layout::of_unit)
-                .unwrap_or_default(),
-            None => Layout::default(),
-        };
+        let unit = data.text(Catalog::Hero, id, &FieldPath::named("Unit"))?;
+        let layout = unit
+            .as_deref()
+            .and_then(|unit| data.definitions(Catalog::Unit, unit).ok())
+            .map(Layout::of_unit)
+            .unwrap_or_default();
+        let alternates = definitions
+            .iter()
+            .flat_map(|definition| definition.children_named("AlternateUnitArray"))
+            .filter_map(|unit| unit.attribute("value"))
+            .map(str::to_owned);
+        let units = unit.into_iter().chain(alternates).collect();
         // So are its abilities.
         let abilities = latest_list(definitions, "HeroAbilArray", |entry| {
             if !flag(entry, "ShowInHeroSelect") {
@@ -79,16 +93,27 @@ impl Hero {
             }
             let button = entry.attribute("Button").filter(|id| !id.is_empty())?;
             let abil = entry.attribute("Abil").filter(|id| !id.is_empty());
+            let placed = layout.placed(button, abil);
             Some(HeroAbility {
                 button: button.to_owned(),
                 abil: abil.map(str::to_owned),
-                key: layout.key(button, abil).or_else(|| flagged_key(entry)),
+                key: placed
+                    .map(|placed| placed.key)
+                    .or_else(|| flagged_key(entry)),
+                passive: placed.map_or(abil.is_none(), |placed| placed.passive),
+                card_button: placed
+                    .and_then(|placed| placed.face.as_deref())
+                    .filter(|&face| {
+                        face != button && data.definitions(Catalog::Button, face).is_ok()
+                    })
+                    .map(str::to_owned),
             })
         });
         Ok(Self {
             tree,
             abilities,
             scaling: LevelScaling::of_definitions(definitions),
+            units,
         })
     }
 
@@ -118,6 +143,40 @@ impl Hero {
     #[must_use]
     pub fn abilities(&self) -> &[HeroAbility] {
         &self.abilities
+    }
+
+    /// The quests it has from the start, by their buttons (`Face`), each once: the
+    /// behaviors of its units that the data marks as quests
+    /// (`BehaviorCategories[Quest]`). They are what the game's scoreboard lists.
+    ///
+    /// # Errors
+    ///
+    /// When the parents of a behavior are missing or go round in a circle.
+    pub fn quests(&self, data: &GameData) -> Result<Vec<String>, LookupError> {
+        let is_quest = FieldPath::of(&[("BehaviorCategories", Some("Quest"))]);
+        let face = FieldPath::named("Face");
+        let mut quests = Vec::new();
+        for behavior in self
+            .units
+            .iter()
+            .filter_map(|unit| data.definitions(Catalog::Unit, unit).ok())
+            .flatten()
+            .flat_map(|definition| definition.children_named("BehaviorArray"))
+            .filter_map(|behavior| behavior.attribute("Link"))
+            // A unit may link a behavior the data does not have.
+            .filter(|behavior| data.definitions(Catalog::Behavior, behavior).is_ok())
+        {
+            let field = |path| data.text(Catalog::Behavior, behavior, path);
+            if field(&is_quest)?.as_deref() != Some("1") {
+                continue;
+            }
+            if let Some(button) = field(&face)?
+                && !quests.contains(&button)
+            {
+                quests.push(button);
+            }
+        }
+        Ok(quests)
     }
 
     /// How its numbers grow.
@@ -221,7 +280,8 @@ impl LevelScaling {
     /// The fraction `field` grows by per level (`0.04`), if it grows.
     #[must_use]
     pub fn per_level(&self, field: &DataRef) -> Option<f64> {
-        self.0.get(field).copied()
+        let field = DataRef::new(field.catalog(), field.entry(), field.path().without_zeros());
+        self.0.get(&field).copied()
     }
 
     /// Every modification that names a catalog, entry, field and value the way the data
@@ -235,9 +295,9 @@ impl LevelScaling {
                 .filter_map(|modification| {
                     let catalog = child_value(modification, "Catalog")?.parse().ok()?;
                     let entry = child_value(modification, "Entry")?;
-                    let path = child_value(modification, "Field")?.parse().ok()?;
+                    let path: FieldPath = child_value(modification, "Field")?.parse().ok()?;
                     let fraction = child_value(modification, "Value")?.trim().parse().ok()?;
-                    Some((DataRef::new(catalog, entry, path), fraction))
+                    Some((DataRef::new(catalog, entry, path.without_zeros()), fraction))
                 })
                 .collect(),
         )

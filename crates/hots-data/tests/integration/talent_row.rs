@@ -49,6 +49,7 @@ const CATALOG: &str = r###"<Catalog>
   </CTalent>
   <CTalent id="OracleFocus"><Trait value="1"/></CTalent>
   <CTalent id="OracleSharp"><Abil value="OracleBolt"/></CTalent>
+  <CTalent id="OracleFaith"><Trait value="1"/><Abil value="OracleBolt"/></CTalent>
   <CTalent id="OracleNova"><Abil value="OracleNova"/><Active value="1"/></CTalent>
   <CTalent id="OracleNovaEcho"><Abil value="OracleNova"/></CTalent>
   <CTalent id="OracleBarrier"><Abil value="OracleBarrier"/><Active value="1"/></CTalent>
@@ -56,16 +57,18 @@ const CATALOG: &str = r###"<Catalog>
   <CTalent id="OracleClearSight"><Abil value="OracleSight"/></CTalent>
   <CTalent id="OracleLoneQuest"><QuestData StackBehavior="OracleLoneToken"/></CTalent>
   <CButton id="OracleQuest"/><CButton id="OracleFocus"/><CButton id="OracleSharp"/>
+  <CButton id="OracleFaith"/>
   <CButton id="OracleNova"/><CButton id="OracleNovaEcho"/><CButton id="OracleBarrier"/>
   <CButton id="OracleTough"/><CButton id="OracleClearSight"/><CButton id="OracleLoneQuest"/>
   <CTalent id="OracleQuiet"><Face value="OracleQuietButton"/></CTalent>
   <CButton id="OracleQuietButton"><SimpleDisplayText value=""/></CButton>
 </Catalog>"###;
 
-const TALENTS: [&str; 9] = [
+const TALENTS: [&str; 10] = [
     "OracleQuest",
     "OracleFocus",
     "OracleSharp",
+    "OracleFaith",
     "OracleNova",
     "OracleNovaEcho",
     "OracleBarrier",
@@ -117,13 +120,19 @@ fn the_hotkey_names_the_ability_a_talent_belongs_to_or_its_kind() {
             "OracleSharp",
             hotkey(Label::Key(Key::Q), Some(Mark::Upgrade)),
         ),
+        // One of the trait that names another ability is on that ability's key (Uther's
+        // Armor of Faith).
+        (
+            "OracleFaith",
+            hotkey(Label::Key(Key::Q), Some(Mark::Upgrade)),
+        ),
         // The trait's own key reads Trait, as the hero-select screen names it.
         (
             "OracleClearSight",
             hotkey(Label::Trait, Some(Mark::Upgrade)),
         ),
         // A heroic is the ability itself; its upgrade is an upgrade.
-        ("OracleNova", hotkey(Label::Key(Key::R), None)),
+        ("OracleNova", hotkey(Label::Heroic, None)),
         (
             "OracleNovaEcho",
             hotkey(Label::Key(Key::R), Some(Mark::Upgrade)),
@@ -139,9 +148,10 @@ fn the_hotkey_names_the_ability_a_talent_belongs_to_or_its_kind() {
 
 #[test]
 fn a_label_reads_as_the_games_strings_write_it() {
-    // UI/Trait, UI/Active, UI/Passive; a key is its letter.
+    // UI/Heroic, UI/Trait, UI/Active, UI/Passive; a key is its letter.
     for (label, text) in [
         (Label::Key(Key::Q), "Q"),
+        (Label::Heroic, "Heroic (R)"),
         (Label::Trait, "Trait"),
         (Label::Active, "Active"),
         (Label::Passive, "Passive"),

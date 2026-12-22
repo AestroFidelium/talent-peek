@@ -6,7 +6,8 @@
 // corner (the stylesheet places them); the panel is scaled with the rest of the HUD.
 
 import { CATALOG } from "./catalog.js";
-import { hotkeyFrame, describe } from "./tips.js";
+import { hotkeyFrame } from "./hotkey.js";
+import { describe } from "./runs.js";
 import { TALENTS, TREES } from "./talents.js";
 
 /** The rows the panel has room for (TalentTreeButton0 … 4). */
@@ -23,8 +24,9 @@ export function openingTier(tree, level, picked) {
 }
 
 /**
- * Each talent of a tier with how its row looks: `picked`, `available` (the tier is open
- * and nothing in it picked, the talent's requirement met) or `unavailable`.
+ * Each talent of a tier with how its row looks: `picked`; `unavailable`, when another is
+ * picked or its requirement is not met; `available`, when the player may pick it; or
+ * `preview`, when the tier is not open yet.
  */
 export function tierRows(tree, index, level, picked) {
   const tier = tree[index];
@@ -33,9 +35,8 @@ export function tierRows(tree, index, level, picked) {
   const all = new Set(picked.filter(Boolean));
   return tier.talents.map((talent) => {
     const met = !talent.requires || talent.requires.some((id) => all.has(id));
-    const state =
-      chosen === talent.id ? "picked" : !chosen && tier.level <= level && met ? "available" : "unavailable";
-    return { id: talent.id, state };
+    const open = tier.level <= level ? "available" : "preview";
+    return { id: talent.id, state: chosen === talent.id ? "picked" : chosen || !met ? "unavailable" : open };
   });
 }
 
@@ -100,14 +101,15 @@ export class TalentPanel {
 
     const rows = tierRows(tree, this.tier, level, picked).slice(0, ROWS);
     this.element.style.setProperty("--rows", String(rows.length));
-    this.rows.replaceChildren(...rows.map((row, i) => this.row(row, rows.length - 1 - i)));
+    this.element.dataset.level = String(level);
+    this.rows.replaceChildren(...rows.map((row, i) => this.row(row, rows.length - 1 - i, level)));
     this.tiers.replaceChildren(
       ...tree.map((tier, i) => this.tierButton(tier, i, level, picked[i])),
     );
   }
 
   /** A talent's row, `slot` rows above the bottom one. */
-  row({ id, state }, slot) {
+  row({ id, state }, slot, level) {
     const talent = TALENTS[id];
     const li = document.createElement("li");
     li.className = "talent-row";
@@ -125,19 +127,23 @@ export class TalentPanel {
     name.textContent = talent?.name ?? id;
     const short = document.createElement("span");
     short.className = "talent-row-short";
-    short.append(...describe(talent?.short ?? []));
+    short.append(...describe(talent?.short ?? [], level));
     li.append(icon, frame, name, short);
     if (talent?.hotkey) li.append(hotkeyFrame(talent.hotkey));
     return li;
   }
 
-  /** A tier's button: its level, or the icon of the talent picked in it. */
+  /**
+   * A tier's button: its level, or the icon of the talent picked in it, framed as a quest
+   * if it is one. One the player may pick in calls for it (`data-open`).
+   */
   tierButton(tier, index, level, pick) {
     const button = document.createElement("button");
     button.type = "button";
     button.className = "talent-tier";
     button.dataset.tier = String(index);
-    button.dataset.state = index === this.tier ? "shown" : tier.level <= level ? "open" : "locked";
+    button.toggleAttribute("data-shown", index === this.tier);
+    button.toggleAttribute("data-open", !pick && tier.level <= level);
     button.style.setProperty("--tier", String(index));
     button.setAttribute("aria-label", `Level ${tier.level}`);
     button.setAttribute("aria-pressed", String(index === this.tier));
@@ -147,6 +153,7 @@ export class TalentPanel {
       icon.alt = "";
       icon.src = CATALOG.talents[pick];
       button.append(icon);
+      button.toggleAttribute("data-quest", TALENTS[pick]?.hotkey.mark === "quest");
     } else {
       const label = document.createElement("span");
       label.className = "t talent-tier-level";

@@ -127,3 +127,31 @@ fn the_program_writes_the_module_of_the_heroes_abilities() {
         "{log}"
     );
 }
+
+#[test]
+fn the_module_of_the_abilities_holds_the_quests_it_can_read() {
+    let dir = tempfile::tempdir().unwrap();
+    extracted(dir.path());
+    let output = hero_texts("abilities")
+        .arg("--extracted")
+        .arg(dir.path())
+        .arg("Seer")
+        .arg("Zeal")
+        .output()
+        .unwrap();
+    assert!(output.status.success());
+    let module = String::from_utf8(output.stdout).unwrap();
+    let (_, quests) = module.split_once("export const QUESTS = {").unwrap();
+    assert!(quests.contains("\"Broken\""), "{quests}");
+    assert!(!quests.contains("\"Seer\""), "{quests}");
+    // One quest's formula is wrong, the other has no strings: both are said so.
+    let log = String::from_utf8_lossy(&output.stderr);
+    assert!(
+        log.contains("ZealBrokenButton") && log.contains("left out of the text"),
+        "{log}"
+    );
+    assert!(
+        log.contains("ZealMuteButton") && log.contains("no text"),
+        "{log}"
+    );
+}

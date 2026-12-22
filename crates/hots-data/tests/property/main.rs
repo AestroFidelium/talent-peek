@@ -15,7 +15,12 @@ mod markup_support;
 #[cfg(test)]
 #[path = "../support/path.rs"]
 mod path_support;
+#[cfg(test)]
+#[path = "../support/plain.rs"]
+mod plain_support;
 
+#[cfg(test)]
+mod appended;
 #[cfg(test)]
 mod catalog;
 #[cfg(test)]
@@ -24,6 +29,8 @@ mod constant;
 mod cooldown;
 #[cfg(test)]
 mod formula;
+#[cfg(test)]
+mod growing;
 #[cfg(test)]
 mod markup;
 #[cfg(test)]

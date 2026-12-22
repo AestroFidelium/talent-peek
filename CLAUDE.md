@@ -43,9 +43,11 @@ machine; the game's memory is never read.
   defaults, constants); `formula` (`<d ref>`) and `constant` (prefix expressions);
   `markup` (the strings' tags), `strings`, `palette` (FontStyles colours); `hero` (talent
   tree, hero-select abilities, level scaling), `layout` (the command card's keys),
-  `tooltip` (markup → coloured runs), `button` (a button's strings and icon), `talent`,
-  `ability` with `cost` and `cooldown` (its tooltip's lines); `game` loads the extracted
-  mods; `export` and the binary `hero-texts` write the JS modules.
+  `tooltip` (markup → coloured runs, growing numbers), `button` (a button's strings and
+  icon), `face` (its texts drawn), `talent` with `hotkey` (its row's frame), `quest`,
+  `ability` with `cost` and `cooldown` (its tooltip's lines) and `appended` (the talents
+  it tells of); `game` loads the extracted mods; `export` and the binary `hero-texts`
+  write the JS modules.
 - `extension/` — the extension's pages. `video_overlay.html` (`overlay.js` is its main,
   `overlay.css` + `scoreboard.css`) lies over the stream's 16:9 video, in the game's
   layout units scaled by height / 1200:
@@ -54,17 +56,20 @@ machine; the game's memory is never read.
     the top the scoreboard.
   - `talent-panel.js` — the game's talent panel (`HeroTalentTreeSelectionPanel`), drawn
     and clickable: a player's whole tree, a tier's rows over the tier buttons, picks
-    marked. The streamer's portrait opens theirs, a scoreboard portrait anyone's.
+    marked. The streamer's portrait opens theirs, a scoreboard portrait anyone's. A row is
+    `picked`, `available`, `unavailable` (another is picked, or its requirement is not
+    met) or `preview` (the tier is not open yet: as an open one, its icon dimmed).
   - `scoreboard.js` — the game's leader panel (the Tab screen) rebuilt from
     `HeroLeaderPanel.StormLayout`, with the baseline quest column.
   - `tooltip.js` places the game's tooltip, `tips.js` fills it (a talent's
-    `HeroTalentTooltip`, an ability's name, hotkey, cost, cooldown and text, the game's
-    lines from `catalog.js` `tips`) and draws the hotkey frame; `keys.js` the game's
-    keys for the panels; `filters.js` the SVG colour filters; `live.js` takes the
-    snapshots the channel broadcasts (Twitch's helper), `demo.js` holds sample ones.
-  - `catalog.js`, `talents.js` (texts and `TREES`), `abilities.js`, `img/` and `fonts/`
-    come from the game, written by `tools/extension-assets.py` (not by hand), for every
-    hero.
+    `HeroTalentTooltip`, an ability's name, hotkey, cost, cooldown, text and what the
+    picked talents add, a quest's, the game's lines from `catalog.js` `tips`), `runs.js`
+    draws a text at a level; `hotkey.js` the hotkey frame; `keys.js` the game's keys for
+    the panels; `filters.js` the SVG colour filters; `live.js` takes the snapshots the
+    channel broadcasts (Twitch's helper), `demo.js` holds sample ones.
+  - `catalog.js`, `talents.js` (texts and `TREES`), `abilities.js` (abilities and
+    `QUESTS`), `img/` and `fonts/` come from the game, written by
+    `tools/extension-assets.py` (not by hand), for every hero.
 - `docs/` — privacy policy and terms (GitHub Pages); `assets/` — listing images.
 
 ## The game's files (facts verified on the corpus)
@@ -129,30 +134,43 @@ Paths inside the Wine prefix, user `steamuser`:
   than one charge); else `Cost.Cooldown.TimeUse`. An override names a string or is the
   text itself (Tychus's `10 Seconds`). The charge rule follows HeroesDataParser and is not
   yet checked in the game (Tracer's Blink reads 9 s, Genji's Shuriken 12 s).
-- Level scaling: the hero's `LevelScalingArray`. " (+4% per level)" is our wording (the
-  game's strings do not have it), shown only when the number grows with its field: the
-  formula is evaluated again with the fields grown, so a ratio of two growing fields
-  shows none.
+- Level scaling: the hero's `LevelScalingArray`, by fields (`Amount[0]` is `Amount`). The
+  data holds the numbers of level 0: a hero of level n reads value × (1 + growth)^n, the
+  growth in fixed point (4 % is 164/4096). Checked on the owner's screenshots of Uther
+  (2026-12-22): Holy Light 362 → 376 at level 1, Holy Radiance 194 → 202 → 210, his
+  Health 1975 → 2222 at level 3 and 2500 at 6 (exactly 4 % would give 2499). The modules
+  hold value and growth, the page computes the number at the player's level. A formula
+  grows as a whole: it is evaluated again with the fields grown, so a ratio of two
+  growing fields does not (908 grow in proportion, 48 not at all; Probius's Shield
+  Capacitor, neither, is shown constant). What talents change in a number is not applied.
+- What an ability's tooltip adds for picked talents: its command card button's
+  `TooltipAppender`s, `Validator` (`CValidatorPlayerTalent`, combined by
+  `CValidatorCombine`) → `Face`, a talent's button. In short (`SimpleDisplayText`) with the
+  hint `Hold (Alt) for more information`, whole while Alt is held. A text that also needs
+  a state of the match counts as the talent's.
+- A passive ability (its card button is of type `Passive`) shows no key in its tooltip.
 - The talent tree: the hero's latest `TalentTreeArray` grouped by `Tier`, each tier's
   talents by `Column`; `PrerequisiteTalentArray` is what a talent requires. A tier's
   level and whether it holds the heroics: `TalentTierArray[tier - 1]` `Level` /
   `ContainsHeroic`, an array heroes override by index (Chromie 1 2 5 8 11 14 18, the
   rest 1 4 7 10 13 16 20; the heroics at 10, Varian's at 4).
 - A talent row's short text: its button's `SimpleDisplayText` string (all 1931 have one).
-- A talent row's hotkey frame, our rules fitted on Orphea's first tier and checked on her
-  tree: the label is `Trait` when `Trait` is set, else the key of the hero-select ability
-  the talent's `Abil` is (D reads `Trait`), else `Active` when `Active` is set, else
-  `Passive`. The mark: a quest with `QuestData` `StackBehavior`, else the upgrade arrow
-  when the talent is not `Active` and is a trait or sits on a key, else none. An
-  `Active` talent whose `Abil` is a hero-select ability is that ability (the heroics):
-  its row links to it, and the R zone shows the picked one.
-- A hero's built-in quest (Jaina's Frostbite, Muradin's Storm Bolt): an ability whose
-  text holds the quest icon or `Quest:`; a heroic's only once picked. The scoreboard
-  shows up to two in the quest column (`BaseQuestIcon0`/`1`).
-  A reward by level alone is a quest too (owner, 2026-12-22: Stitches's Hook at 13,
-  Maiev's Vault at 20): an ability on a key whose text says "After reaching level N"
-  (Stitches's Helping Hand, on no key, is not shown). The data has no mark for them:
-  a trigger hands the reward out.
+- A talent row's hotkey frame, our rules fitted on Orphea's first tier and Uther's rows
+  (14 talents on the owner's screenshots): the label is the key of the hero-select
+  ability the talent's `Abil` is (D reads `Trait`, an `Active` one on R `Heroic (R)`),
+  else `Trait` when `Trait` is set, else `Active` when `Active` is set, else `Passive`.
+  The key goes first: Uther's Armor of Faith is flagged `Trait` and names Holy Light,
+  the game says `Q`. The mark: a quest with `QuestData` `StackBehavior`, else the
+  upgrade arrow when the talent is not `Active` and is a trait or sits on a key, else
+  none. An `Active` talent whose `Abil` is a hero-select ability is that ability (the
+  heroics): its row links to it, and the R zone shows the picked one.
+- A hero's quest from the start (the scoreboard's quest column, `BaseQuestIcon0`/`1`): a
+  behavior its units (`Unit`, `AlternateUnitArray`) link in `BehaviorArray` with
+  `BehaviorCategories[Quest]` 1 (inherited from the quest tokens; Leoric's swing counter
+  sets it back to 0). Its `Face` button has the name and icon: Zul'jin's is `You Want
+  Axe?`, not Berserker (owner, 2026-12-22). 23 heroes have one each, the rewards by level
+  (Stitches's Hook at 13, Maiev's Vault at 20) among them; heroics' quests are none. The
+  text shown is the button's `SimpleDisplayText`: its tooltip counts the running match.
 
 ## Corpus (local, git-ignored)
 
@@ -188,12 +206,14 @@ from the corpus, at run time.
   write `extension/catalog.js`, `extension/talents.js` and `extension/abilities.js`;
   every hero with a talent tree when no HERO is given.
 - `cargo run -p hots-data -- talents|abilities [--extracted DIR] HERO...` — the heroes'
-  talent or ability texts as a JS module on stdout; what it cannot compute it logs and
-  shows as `?`. Heroes by their `CHero` id (Gazlowe is `Tinker`).
-- `python3 -m http.server -d extension` and open
-  `video_overlay.html#demo=try|match&board=stats|talents&talents=<player index>&palette=colorblind|default`
+  talent texts, or their abilities' and quests', as a JS module on stdout; what it
+  cannot compute it logs and shows as `?`. Heroes by their `CHero` id (Gazlowe is
+  `Tinker`).
+- `python3 tools/serve-extension.py [PORT]` (default 8766) and open
+  `video_overlay.html#demo=try|uther|match&board=stats|talents&talents=<player index>&palette=colorblind|default`
   (`board` opens the scoreboard on a tab, `talents` a player's talent panel) — the page
-  uses ES modules, which do not load from `file://`.
+  uses ES modules, which do not load from `file://`. Not `python3 -m http.server`:
+  the browser then keeps old scripts and mixes them with the new page.
 - `cargo run -p talent-peek -- --prefix <wine prefix>`; add `--channel <id> --client-id
   <id>` to send to Twitch (the KeePassXC entry must exist, see below;
   `tools/store-secret.sh` asks for the secret and creates it).
@@ -253,16 +273,19 @@ from the corpus, at run time.
   The watcher reports the set whenever it changes; the snapshot's `m` is the streamer's
   index in `p`. None while loading (the lobby has no accounts), in an observed match,
   or if two accounts of the machine play.
+- A growing number keeps its growth, ` (+4% per level)`, though the game shows the number
+  alone (owner's decision, 2026-12-22): `210 (+4% per level)`.
 - Over the game's HUD the overlay draws nothing: the abilities are only hover zones
   over the game's buttons in the stream. The talent panel the portrait opens is drawn
   and clickable (owner's decision, 2026-12-07). The game blurs the screen under the
   panel's rows; a backdrop filter would blur Firefox's text as a blend mode does, so a
-  dark glass stands in.
+  faint veil stands in.
 - The game's keys (owner's request, 2026-12-07): Tab, F1 and F2 open and close the
   scoreboard, Ctrl alone the streamer's talent panel, Escape closes both. The page hears
   keys only while it has the focus, after the viewer clicked one of its zones or panels.
 - Stacking: the talent panel lies over the scoreboard and the tooltip over everything;
-  the talent panel's tooltips stand right of the whole panel, level with the anchor.
+  the talent panel's tooltips stand right of the whole panel, level with the anchor. An
+  ability zone's stands as the game's: its bottom left corner at the zone's top right.
 - The overlay must look the same in Firefox and in Chromium (viewers use both; the
   owner uses Firefox): no WebKit-only CSS such as `-webkit-mask-box-image`, and no blend
   modes (`mix-`/`background-blend-mode`) inside the scaled panel: Firefox then draws the

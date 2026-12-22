@@ -5,9 +5,14 @@
 #[cfg(test)]
 #[path = "../support/game.rs"]
 mod game_support;
+#[cfg(test)]
+#[path = "../support/plain.rs"]
+mod plain_support;
 
 #[cfg(test)]
 mod ability;
+#[cfg(test)]
+mod appended;
 #[cfg(test)]
 mod cli;
 #[cfg(test)]
@@ -15,9 +20,17 @@ mod data;
 #[cfg(test)]
 mod export;
 #[cfg(test)]
+mod export_abilities;
+#[cfg(test)]
 mod game;
 #[cfg(test)]
+mod growing;
+#[cfg(test)]
 mod palette;
+#[cfg(test)]
+mod passive;
+#[cfg(test)]
+mod quest;
 #[cfg(test)]
 mod strings;
 #[cfg(test)]

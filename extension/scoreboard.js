@@ -3,7 +3,7 @@
 
 import { CATALOG } from "./catalog.js";
 import { colorize, filterSet, tint } from "./filters.js";
-import { baselineQuests } from "./tips.js";
+import { questsOf } from "./tips.js";
 
 /** The levels a talent tier opens at, as the panel's header shows them. */
 const TIERS = [1, 4, 7, 10, 13, 16, 20];
@@ -87,7 +87,7 @@ export function view(snapshot) {
       level: p.l ?? 0,
       talents: (p.tl ?? []).map((id) => ({ id, icon: CATALOG.talents[id] ?? null })),
       // The quests its hero has without a talent, as the panel's quest column shows them.
-      quests: baselineQuests(p.h, p.tl ?? []),
+      quests: questsOf(p.h),
       // The snapshot has no solo kills, assists or self healing (yet).
       stats: {
         deaths: p.d ?? 0,
@@ -141,6 +141,7 @@ function fillRow(li, row, model) {
   const { rows } = model;
   li.dataset.side = row.side;
   li.toggleAttribute("data-self", row.self);
+  li.dataset.level = String(row.level);
 
   li.querySelector(".portrait").dataset.player = String(row.index);
   const portrait = li.querySelector(".portrait img");
@@ -179,14 +180,14 @@ function fillRow(li, row, model) {
     else icon.removeAttribute("src");
   });
   li.querySelector(".row-quests").replaceChildren(
-    ...row.quests.slice(0, 2).map((ability) => {
+    ...row.quests.slice(0, 2).map((quest, i) => {
       const slot = document.createElement("div");
       slot.className = "quest-slot";
       slot.dataset.hero = row.heroId;
-      slot.dataset.abilities = ability.id;
+      slot.dataset.quest = String(i);
       const icon = document.createElement("img");
       icon.alt = "";
-      if (ability.icon) icon.src = `img/abilities/${ability.icon}.png`;
+      if (quest.icon) icon.src = `img/abilities/${quest.icon}.png`;
       slot.append(icon);
       return slot;
     }),
@@ -216,9 +217,6 @@ export function render(panel, model, sort) {
   fillTeam(panel.querySelector(".team.ally"), model.ally);
   fillTeam(panel.querySelector(".team.enemy"), model.enemy);
 }
-
-/** What has a tooltip in the panel: a picked talent, a quest, the buttons the game gives one. */
-export const TIPPED = ".talent[data-talent], .quest-slot, [data-tip]";
 
 /**
  * The panel's own controls: the sort buttons and the tabs. The sort belongs to the Stats

@@ -8,9 +8,8 @@
 // &talents=<player index> opens a player's talent panel, &palette=<default|colorblind>
 // picks the team colours.
 
-import { CATALOG } from "./catalog.js";
 import { DEMOS } from "./demo.js";
-import { colorize, filterSet } from "./filters.js";
+import { add, desaturate, filterSet, recolor, tint } from "./filters.js";
 import { Hud } from "./hud.js";
 import { listenForKeys } from "./keys.js";
 import { listenForSnapshots } from "./live.js";
@@ -23,8 +22,8 @@ import { Tooltip } from "./tooltip.js";
 const ASPECT = 16 / 9;
 
 /**
- * The hotkey frame's arrow, Colorize with each look's AdjustmentColor (the frame's
- * HotkeyAbility … states), light end halfway to white.
+ * The hotkey frame's arrow: Colorize with each look's AdjustmentColor (the frame's
+ * HotkeyAbility … states).
  */
 const ARROWS = {
   ability: [104, 77, 202],
@@ -33,15 +32,41 @@ const ARROWS = {
   active: [205, 85, 142],
 };
 
-/** What answers the pointer with a tooltip. */
-const TIPPED = "[data-talent], [data-abilities], [data-tip]";
+/** The hotkey frame's DesaturationColor, a682dc. */
+const DISABLED = [166, 130, 220];
+/** The color="B48E4C" the texts give their quest icon. */
+const QUEST = [180, 142, 76];
+/** The even middle of the tier buttons' HoverImage (ShopButtonHover), which the game adds. */
+const HOVER = [33, 14, 96];
 
-function arrowFilters() {
-  return filterSet(
-    Object.entries(ARROWS).map(([look, color]) =>
-      colorize(`arrow-${look}`, color, color.map((c) => Math.round((c + 255) / 2))),
-    ),
-  );
+/** What answers the pointer with a tooltip. */
+const TIPPED = "[data-talent], [data-abilities], [data-quest], [data-tip]";
+
+function panelFilters() {
+  return filterSet([
+    ...Object.entries(ARROWS).map(([look, color]) => recolor(`arrow-${look}`, color)),
+    desaturate("disabled", DISABLED),
+    add("hover", HOVER),
+    tint("tint-quest", QUEST),
+  ]);
+}
+
+/**
+ * The game's Alt: held, the tooltip reads whole. The pointer's events carry it even while
+ * the page has no focus; the keys are heard with it. The browser's menu must not open
+ * for an Alt meant for the tooltip.
+ */
+function listenForAlt(tooltip) {
+  const byPointer = (event) => tooltip.setFull(event.altKey);
+  const byKey = (event) => {
+    if (event.key !== "Alt") return;
+    if (tooltip.shown) event.preventDefault();
+    tooltip.setFull(event.type === "keydown");
+  };
+  document.addEventListener("pointermove", byPointer);
+  document.addEventListener("keydown", byKey);
+  document.addEventListener("keyup", byKey);
+  window.addEventListener("blur", () => tooltip.setFull(false));
 }
 
 /**
@@ -64,7 +89,7 @@ function main() {
   const params = new URLSearchParams(location.hash.slice(1));
   const palette = params.get("palette") === "default" ? "default" : "colorblind";
   document.documentElement.dataset.palette = palette;
-  document.body.append(teamFilters(palette), arrowFilters());
+  document.body.append(teamFilters(palette), panelFilters());
   const screen = document.querySelector(".screen");
   fitScreen(screen);
   window.addEventListener("resize", () => fitScreen(screen));
@@ -76,9 +101,11 @@ function main() {
   // Whose talents the panel shows: their index in `players`.
   let shownTalents;
 
-  const tooltip = new Tooltip(document.querySelector(".tooltip"), (anchor, element) =>
-    fill(anchor, element, CATALOG.tips),
-  );
+  const tooltip = new Tooltip(document.querySelector(".tooltip"), fill);
+  listenForAlt(tooltip);
+  // The tooltip's text is measured to place it, so the font must be there before the first.
+  document.fonts.load('18px "Metronic"');
+  document.fonts.addEventListener("loadingdone", () => tooltip.refresh());
   const talents = new TalentPanel(document.querySelector(".talent-panel"));
   const scoreboard = new Scoreboard(document.querySelector(".panel"), {
     sort: demo?.sort ?? null,

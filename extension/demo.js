@@ -13,6 +13,21 @@ export const DEMOS = {
     },
   },
 
+  // Try mode again: a quest talent that Holy Radiance's tooltip tells of, a plain one, and
+  // a tier open to pick in.
+  uther: {
+    snapshot: {
+      s: "playing",
+      m: 0,
+      p: [
+        {
+          n: "Aestro", t: 1, a: "2-Hero-1-11700908", h: "Uther", l: 7,
+          tl: ["UtherMasteryWaveofLightHolyRadiance", "UtherHammerOfJusticePursuitOfJustice"],
+        },
+      ],
+    },
+  },
+
   // A match fourteen minutes in.
   match: {
     snapshot: {

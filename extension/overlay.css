@@ -164,11 +164,13 @@
 }
 
 .talent-base {
-  left: 25px;
+  /* Half a unit left of the rows: the hexagons drawn on it lie half a unit off the buttons'. */
+  left: 24.5px;
   bottom: 212px;
   width: 452px;
   height: 86px;
-  background: url("img/ui/storm_ui_ingame_talentpanelbase.png") 0 0 / 452px 200px no-repeat;
+  /* A nine-slice 200 high of a texture of 216: its top third keeps its size. */
+  background: url("img/ui/storm_ui_ingame_talentpanelbase.png") 0 0 / 452px 216px no-repeat;
   pointer-events: auto;
 }
 
@@ -188,15 +190,15 @@
 
 /*
  * Under the rows the game blurs the screen (GlassBlur: from 7 into the top row down to
- * the tier buttons, 5 in from the rows' sides). A blur of the video would need a backdrop
- * filter, which blurs Firefox's text as a blend mode does; a dark glass stands in.
+ * the tier buttons, 5 in from the rows' sides). A page over the video cannot blur it; a
+ * faint veil calms what shows through the rows, which stay as light as the game's.
  */
 .talent-glass {
   left: 30px;
   bottom: 237px;
   width: 442px;
   height: calc(139px + (var(--rows, 1) - 1) * 86px);
-  background: rgb(9 7 24 / 0.6);
+  background: rgb(9 7 24 / 0.15);
 }
 
 /*
@@ -239,7 +241,7 @@
 /* The icon (52 x 52, HUD_BTN_BG_Ability_AlphaMask) in its frame (55 x 61, 17 in). */
 .talent-row-icon {
   left: 18.5px;
-  top: 20px;
+  top: 19.5px;
   width: 52px;
   height: 52px;
   mask: url("img/ui/hud_btn_bg_ability_alphamask.png") 0 0 / 100% 100%;
@@ -247,20 +249,24 @@
 
 .talent-row-frame {
   left: 17px;
-  top: 15.5px;
+  top: 15px;
   width: 55px;
   height: 61px;
   background: url("img/ui/storm_ui_talentborder.png") 0 0 / 100% 100%;
 }
 
-.talent-row[data-state="unavailable"] .talent-row-frame {
+/*
+ * Over the talents out of reach and those of a tier not open yet (preview), which else
+ * read as open ones: the texture's middle dims the icon by half.
+ */
+.talent-row:is([data-state="unavailable"], [data-state="preview"]) .talent-row-frame {
   background-image: url("img/ui/storm_ui_talentborder_unavailable.png");
 }
 
 /* IngameTalentName: 18 units, cbe8ff to white; up to the hotkey frame. */
 .talent-row-name {
-  left: 77px;
-  top: 16.5px;
+  left: 78px;
+  top: 18.5px;
   max-width: 270px;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -272,8 +278,8 @@
 
 /* IngameTalentDescription: 15 units of the standard font in 7999f5, two lines at most. */
 .talent-row-short {
-  left: 77px;
-  top: 39px;
+  left: 78px;
+  top: 43px;
   right: 15px;
   font: 400 15px / 1.2 "Metronic", sans-serif;
   color: #7999f5;
@@ -283,6 +289,11 @@
   -webkit-line-clamp: 2;
   line-clamp: 2;
   overflow: hidden;
+}
+
+/* The picked talent's text is as light as its name. */
+.talent-row[data-state="picked"] .talent-row-short {
+  color: #d5ebff;
 }
 
 /* A talent that cannot be picked reads in the styles' disabledcolor, 6f638d. */
@@ -296,8 +307,13 @@
   color: #6f638d !important;
 }
 
-.talent-row[data-state="unavailable"] .talent-row-icon {
-  filter: grayscale(0.6) brightness(0.6);
+/* So does its hotkey frame, whole: its label is white under the filter. */
+.talent-row[data-state="unavailable"] .hotkey {
+  filter: url("#disabled");
+}
+
+.talent-row[data-state="unavailable"] .hotkey .hotkey-label {
+  color: #fff;
 }
 
 /* The hotkey frame: 5 + 2 down from the row's top, 7 + 2 in from its right. */
@@ -340,16 +356,54 @@
   background: url("img/ui/storm_ui_ingame_shop_shopbuttonnormal.png") 0 0 / 100% 100%;
 }
 
-.talent-tier[data-state="open"]::before {
-  background-image: url("img/ui/storm_ui_ingame_shop_shopbuttonavailable.png");
-}
-
-.talent-tier[data-state="shown"]::before {
+.talent-tier[data-shown]::before {
   background-image: url("img/ui/storm_ui_ingame_shop_shopbuttonselected.png");
 }
 
-.talent-tier:not([data-state="shown"]):hover::before {
+/* A tier to pick in glows on and off over 1.6 s (AvailableImage). */
+.talent-tier[data-open]:not([data-shown], :hover)::after {
+  content: "";
+  position: absolute;
+  left: -20px;
+  top: -19px;
+  width: 76px;
+  height: 76px;
+  background: url("img/ui/storm_ui_ingame_shop_shopbuttonavailable.png") 0 0 / 100% 100%;
+  animation: tier-open 1.6s linear infinite;
+}
+
+@keyframes tier-open {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+/*
+ * Under the pointer the game adds HoverImage over the whole button: its rim shows around
+ * an icon, its even middle lightens what is there.
+ */
+.talent-tier:hover:not([data-shown])::before {
   background-image: url("img/ui/storm_ui_ingame_shop_shopbuttonhover.png");
+}
+
+.talent-tier[data-shown]:hover::before,
+.talent-tier:hover img {
+  filter: url("#hover");
+}
+
+/* A picked quest's frame (QuestIconBorder, 64 x 72), a unit above the button's bottom. */
+.talent-tier[data-quest]::after {
+  content: "";
+  position: absolute;
+  left: -14px;
+  top: -16px;
+  width: 64px;
+  height: 72px;
+  background: url("img/ui/storm_ui_ingame_talentpanel_questiconborder.png") 0 0 / 100% 100%;
 }
 
 /* The picked talent's icon (47 x 47, masked), in place of the level. */
@@ -362,9 +416,13 @@
   mask: url("img/ui/hud_btn_bg_ability_alphamask.png") 0 0 / 100% 100%;
 }
 
-/* Storm_Talents_TalentTierLabel_Small: 18 units in 4e3f75, white on the tier shown. */
+/*
+ * Storm_Talents_TalentTierLabel_Small: 18 units in 4e3f75, light on the tier shown or
+ * under the pointer. It lies over the glow of an open tier.
+ */
 .talent-tier-level {
   position: absolute;
+  z-index: 1;
   inset: 0;
   display: flex;
   align-items: center;
@@ -373,19 +431,15 @@
   --top: #4e3f75;
 }
 
-.talent-tier[data-state="shown"] .talent-tier-level {
+.talent-tier:is([data-shown], :hover) .talent-tier-level {
   --top: #cbe8ff;
   --bottom: #fff;
 }
 
-.talent-tier[data-state="open"] .talent-tier-level {
-  --top: #a682dc;
-}
-
 /*
  * The hotkey frame (HeroAbilHotkeyFrameTemplate): a nine-slice border 34 units high, the
- * label (HeroSelectPanelHotkeyLabel, 16 units) 7 in from its right, the arrow or quest
- * mark before it in a 32-unit shim, else a 10-unit one.
+ * label (HeroSelectPanelHotkeyLabel, 16 units) 9 in from its right, before it the quest
+ * mark or the arrow, which sticks out of the frame, in a 32-unit shim, else a 10-unit one.
  */
 .hotkey {
   position: relative;
@@ -394,7 +448,7 @@
   align-items: center;
   box-sizing: border-box;
   height: 34px;
-  padding: 0 7px 0 8px;
+  padding: 0 9px 0 8px;
   border: 0 solid;
   border-image: url("img/ui/storm_ui_heroselect_customizepanel_hotkeyborder_ability.png") 10 fill / 10px;
 }
@@ -434,15 +488,19 @@
   display: none;
   position: absolute;
   left: 7px;
-  top: 6px;
-  width: 22px;
-  height: 22px;
+  top: 5px;
+  width: 20px;
+  height: 24px;
   background: center / contain no-repeat;
 }
 
 .hotkey[data-mark="upgrade"] i {
   display: block;
-  background-image: url("img/ui/storm_ui_heroselect_customizepanel_abilityframe_traitupgradearrow.png");
+  left: -4px;
+  top: 1px;
+  width: 36px;
+  height: 28px;
+  background-image: url("img/ui/storm_ui_heroselect_customizepanel_abilityframe_upgradearrow.png");
   filter: url("#arrow-ability");
 }
 .hotkey[data-look="heroic"][data-mark="upgrade"] i {
@@ -460,36 +518,46 @@
   background-image: url("img/ui/storm_ui_ingame_talentpanel_upgrade_quest_icon.png");
 }
 
-/* An ability's tooltip: as wide as a talent's, its hotkey frame right of its name. */
+/*
+ * An ability's tooltip (CommandTooltip): 450 units wide, its texts 20 in from the frame
+ * (whose 12 are part of that). The heights are measured on the game's tooltips.
+ */
 .tooltip[data-kind="ability"] {
   width: 450px;
-  padding: 18px 18px 13px;
+  padding: 7px 8px 12px;
 }
 
 .tooltip[data-kind="ability"] .tooltip-name {
   display: flex;
-  align-items: center;
   justify-content: space-between;
   gap: 12px;
+  margin-bottom: 10px;
 }
 
-/* The cost and cooldown lines, in the light blue of the game's StandardTooltipDetails. */
-.tooltip-lines:empty {
-  display: none;
+.tooltip[data-kind="ability"] .tooltip-text {
+  margin: 5px 0 0 1px;
 }
 
+/* The cost, the cooldown and the hint: StandardTooltipDetails, bfd4fd, 32 units a line. */
 .tooltip-line {
-  margin: 6px 0 0 1px;
-  font: 400 18px / normal "Metronic", sans-serif;
+  margin: 0;
+  font: 400 18px / 32px "Metronic", sans-serif;
   color: #bfd4fd;
   text-shadow: 1px 1px 0 rgb(0 0 0 / 0.75);
 }
 
+/* What a picked talent adds, a line apart, and the hint about it. */
+.tooltip[data-kind="ability"] .tooltip-appended {
+  margin-top: 28px;
+}
+
+.tooltip-hint {
+  margin: 17px 0 -11px;
+}
+
 /* Each further ability of a key (both heroics before one is picked). */
-.tooltip-more {
+* + .tooltip-name {
   margin-top: 18px;
-  white-space: nowrap;
-  text-shadow: none;
 }
 
 /*

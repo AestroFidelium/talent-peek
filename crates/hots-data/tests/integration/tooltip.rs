@@ -94,26 +94,6 @@ fn a_number_that_cannot_be_computed_shows_as_a_question_mark() {
 }
 
 #[test]
-fn a_number_that_grows_with_the_hero_level_says_so() {
-    let data = data();
-    let scaling = LevelScaling::of_hero(&data, "Seer").unwrap();
-    let shown = rendered(
-        &data,
-        &scaling,
-        "<d ref=\"Effect,SeerDreadDamage,Amount\"/> and <d ref=\"Effect,SeerDreadDamage,Amount*2\"/> but \
-         <d ref=\"Behavior,SeerQuick,Duration\"/>, <d ref=\"Effect,SeerDreadDamage,Amount/Effect,SeerDreadDamage,Amount*100\"/>",
-    );
-    // A ratio of two growing fields does not grow.
-    assert_eq!(
-        shown.runs,
-        [run(
-            "85 (+4% per level) and 170 (+4% per level) but 4, 100",
-            None
-        )]
-    );
-}
-
-#[test]
 fn a_statistic_of_the_running_match_shows_as_a_question_mark() {
     let data = data();
     let shown = rendered(

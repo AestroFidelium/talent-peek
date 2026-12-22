@@ -1042,6 +1042,9 @@ a.t[href]:hover {
    */
   border: 12px solid transparent;
   border-image: url("img/ui/storm_ui_tooltip_topborder.png") 12 fill;
+  /* The game fills the middle twice: there the screen behind does not show at all. */
+  background: linear-gradient(rgb(19 9 54 / 0.95) 0 0) center / calc(100% - 20px) calc(100% - 20px)
+    no-repeat border-box;
   transform: scale(var(--k));
   transform-origin: 0 0;
   pointer-events: none;
@@ -1078,10 +1081,6 @@ a.t[href]:hover {
   padding: 8px;
 }
 
-.tooltip[data-kind="text"] .tooltip-name {
-  display: none;
-}
-
 .tooltip[data-kind="text"] .tooltip-text {
   margin: 0;
 }
@@ -1089,8 +1088,6 @@ a.t[href]:hover {
 /* StandardTooltipHeader: 18 units, cbe8ff to white. Its Glow is left out, as elsewhere. */
 .tooltip-name {
   margin: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
   --h: 18;
   --top: #cbe8ff;
   --bottom: #fff;
@@ -1098,17 +1095,28 @@ a.t[href]:hover {
 
 /* StandardTooltip: 18 units of the standard font in #TooltipBody, with a shadow. */
 .tooltip-text {
-  margin: 8px 0 0 1px;
+  /* The game wraps a talent's text 7 short of the edge. */
+  margin: 8px 7px 0 1px;
   font: 400 18px / normal "Metronic", sans-serif;
   color: #8783e6;
   white-space: pre-line;
   text-shadow: 1px 1px 0 rgb(0 0 0 / 0.75);
 }
 
-/* <img path="@UI/StormTalentInTextQuestIcon" alignment="uppermiddle" width="20" height="22"/> */
+.tooltip-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/*
+ * <img path="@UI/StormTalentInTextQuestIcon" alignment="uppermiddle" color="B48E4C"
+ * width="20" height="22"/>
+ */
 .tooltip-text img {
+  filter: url("#tint-quest");
   width: 20px;
   height: 22px;
-  margin-right: 3px;
-  vertical-align: top;
+  margin: 0 3px 0 5px;
+  /* It stands above the middle of the text and makes its line a little taller. */
+  vertical-align: -2px;
 }

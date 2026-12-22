@@ -1,4 +1,4 @@
-//! hero-texts: writes the texts of the given heroes' talents or abilities, as the
+//! hero-texts: writes the texts of the given heroes' talents, or abilities and quests, as the
 //! JavaScript module the extension imports (`extension/talents.js`,
 //! `extension/abilities.js`), to stdout. A number that cannot be computed shows as `?`, a
 //! text that cannot be read is left out, and both are logged to stderr.
@@ -16,6 +16,7 @@ use hots_data::ability::Ability;
 use hots_data::export::{abilities_module, talents_module};
 use hots_data::game::Game;
 use hots_data::hero::Tier;
+use hots_data::quest::Quest;
 use hots_data::talent::TalentText;
 use hots_data::tooltip::Rendered;
 
@@ -60,7 +61,7 @@ fn main() -> anyhow::Result<()> {
             let (texts, trees) = talents(&game, &heroes)?;
             talents_module(&texts, &trees)
         }
-        Kind::Abilities => abilities_module(&abilities(&game, &heroes)?),
+        Kind::Abilities => abilities_module(&abilities(&game, &heroes)?, &quests(&game, &heroes)?),
     };
     io::stdout().lock().write_all(module.as_bytes())?;
     Ok(())
@@ -108,6 +109,25 @@ fn abilities(game: &Game, heroes: &[String]) -> anyhow::Result<BTreeMap<String, 
                         lines.into_iter().flatten().chain([&ability.text]),
                     );
                     read.push(ability);
+                }
+                Err(error) => tracing::warn!(id = listed.id, %error, "no text"),
+            }
+        }
+        texts.insert(id.clone(), read);
+    }
+    Ok(texts)
+}
+
+fn quests(game: &Game, heroes: &[String]) -> anyhow::Result<BTreeMap<String, Vec<Quest>>> {
+    let mut texts = BTreeMap::new();
+    for id in heroes {
+        let hero = game.hero(id).with_context(|| format!("hero {id}"))?;
+        let mut read = Vec::new();
+        for listed in game.quests(&hero)? {
+            match listed.quest {
+                Ok(quest) => {
+                    warn_failures(&listed.id, [&quest.text]);
+                    read.push(quest);
                 }
                 Err(error) => tracing::warn!(id = listed.id, %error, "no text"),
             }
